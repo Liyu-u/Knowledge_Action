@@ -1,0 +1,75 @@
+{
+  "schema_version": "strategy.v1",
+  "task_id": "70e69e04-0598-4de0-9144-38512484e61d",
+  "steps": [
+    {
+      "step_id": "70e69e04-0598-4de0-9144-38512484e61d-detect",
+      "action": "detect_object",
+      "arguments": {
+        "object_id": "blue_cube_right"
+      }
+    },
+    {
+      "step_id": "70e69e04-0598-4de0-9144-38512484e61d-approach",
+      "action": "move_to_object",
+      "arguments": {
+        "object_id": "$70e69e04-0598-4de0-9144-38512484e61d-detect.object_id"
+      }
+    },
+    {
+      "step_id": "70e69e04-0598-4de0-9144-38512484e61d-grasp",
+      "action": "grasp",
+      "arguments": {
+        "object_id": "$70e69e04-0598-4de0-9144-38512484e61d-detect.object_id"
+      },
+      "on_failure": {
+        "max_attempts": 1,
+        "steps": [
+          {
+            "step_id": "70e69e04-0598-4de0-9144-38512484e61d-retry-grasp",
+            "action": "grasp",
+            "arguments": {
+              "object_id": "$70e69e04-0598-4de0-9144-38512484e61d-detect.object_id"
+            }
+          }
+        ],
+        "on_exhausted": "stop"
+      }
+    },
+    {
+      "step_id": "70e69e04-0598-4de0-9144-38512484e61d-move-target",
+      "action": "move_to_target",
+      "arguments": {
+        "destination_id": "zone_right"
+      }
+    },
+    {
+      "step_id": "70e69e04-0598-4de0-9144-38512484e61d-release",
+      "action": "release",
+      "arguments": {}
+    }
+  ],
+  "code": null,
+  "success": true,
+  "blocked": false,
+  "message": "pick_and_place 已转换为五步原子策略",
+  "mode": "primitive_plan",
+  "validation": {
+    "passed": true,
+    "errors": []
+  },
+  "provenance": {
+    "source": "local_rules",
+    "agent": "primitive_planner",
+    "model": null,
+    "request_id": "70e69e04-0598-4de0-9144-38512484e61d",
+    "run_id": "70e69e04-0598-4de0-9144-38512484e61d",
+    "latency_ms": 0,
+    "fallback": false,
+    "validation": {
+      "passed": true,
+      "errors": []
+    }
+  },
+  "input_perception_sha256": "ec1d7861f7cf7eed1575817646355ee91ebf6f693f990449341ac0e15a5e0bc6"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "run-7e9f964092b348c28885a0a72cb262e6",
+  "target": "blue_cube_right",
+  "zone": "zone_right",
+  "steps": [
+    "detect_object SUCCESS",
+    "move_to_object SUCCESS",
+    "grasp SUCCESS",
+    "move_to_target SUCCESS",
+    "release SUCCESS"
+  ],
+  "status": "SUCCEEDED",
+  "passed": true,
+  "inside": true,
+  "pose": {
+    "x": 0.4265687510371209,
+    "y": 0.211961227980527,
+    "z": 0.025750010490417526
+  }
+}

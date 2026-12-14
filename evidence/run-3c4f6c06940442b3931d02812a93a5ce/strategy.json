@@ -1,0 +1,75 @@
+{
+  "schema_version": "strategy.v1",
+  "task_id": "e09b59f2-5d25-4efd-9ad4-c2faa230bebc",
+  "steps": [
+    {
+      "step_id": "e09b59f2-5d25-4efd-9ad4-c2faa230bebc-detect",
+      "action": "detect_object",
+      "arguments": {
+        "object_id": "blue_cube_right"
+      }
+    },
+    {
+      "step_id": "e09b59f2-5d25-4efd-9ad4-c2faa230bebc-approach",
+      "action": "move_to_object",
+      "arguments": {
+        "object_id": "$e09b59f2-5d25-4efd-9ad4-c2faa230bebc-detect.object_id"
+      }
+    },
+    {
+      "step_id": "e09b59f2-5d25-4efd-9ad4-c2faa230bebc-grasp",
+      "action": "grasp",
+      "arguments": {
+        "object_id": "$e09b59f2-5d25-4efd-9ad4-c2faa230bebc-detect.object_id"
+      },
+      "on_failure": {
+        "max_attempts": 1,
+        "steps": [
+          {
+            "step_id": "e09b59f2-5d25-4efd-9ad4-c2faa230bebc-retry-grasp",
+            "action": "grasp",
+            "arguments": {
+              "object_id": "$e09b59f2-5d25-4efd-9ad4-c2faa230bebc-detect.object_id"
+            }
+          }
+        ],
+        "on_exhausted": "stop"
+      }
+    },
+    {
+      "step_id": "e09b59f2-5d25-4efd-9ad4-c2faa230bebc-move-target",
+      "action": "move_to_target",
+      "arguments": {
+        "destination_id": "zone_right"
+      }
+    },
+    {
+      "step_id": "e09b59f2-5d25-4efd-9ad4-c2faa230bebc-release",
+      "action": "release",
+      "arguments": {}
+    }
+  ],
+  "code": null,
+  "success": true,
+  "blocked": false,
+  "message": "pick_and_place 已转换为五步原子策略",
+  "mode": "primitive_plan",
+  "validation": {
+    "passed": true,
+    "errors": []
+  },
+  "provenance": {
+    "source": "local_rules",
+    "agent": "primitive_planner",
+    "model": null,
+    "request_id": "e09b59f2-5d25-4efd-9ad4-c2faa230bebc",
+    "run_id": "e09b59f2-5d25-4efd-9ad4-c2faa230bebc",
+    "latency_ms": 0,
+    "fallback": false,
+    "validation": {
+      "passed": true,
+      "errors": []
+    }
+  },
+  "input_perception_sha256": "8f7e2d35b7df50ee186f42a55aa1cce1040e9be9394bb7df4abf363da369db92"
+}

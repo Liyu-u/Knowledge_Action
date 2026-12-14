@@ -1,0 +1,72 @@
+{
+  "schema_version": "feedback.v1",
+  "task_id": "fd355ca3-47a9-4d68-8a18-0d3ac4f59585",
+  "execution_status": "SUCCEEDED",
+  "final_passed": true,
+  "safety_stop": false,
+  "stop_reason": null,
+  "diagnosis": "{\"verification_status\": \"EXECUTION_EVIDENCE_ANALYZED\", \"final_passed\": true, \"execution_status\": \"SUCCEEDED\", \"execution_passed\": true, \"simulation_final_passed\": true, \"execution_evidence\": {\"task_id\": \"fd355ca3-47a9-4d68-8a18-0d3ac4f59585\", \"status\": \"SUCCEEDED\", \"failed_steps\": [], \"safety_events\": []}, \"status\": \"PASSED\", \"stopped_reason\": \"初始策略已通过全部检查。\", \"patch_valid\": true, \"patch_changed\": false, \"retry_reason\": \"EXECUTION_NOT_FAILED\", \"repair_rounds\": 0, \"repair_log\": [], \"hllm_stats\": {\"hits\": 0, \"misses\": 0, \"source\": \"none\"}, \"llm\": {\"stats\": {\"mode\": \"off\", \"calls\": 0, \"ok_calls\": 0, \"fallback_calls\": 0, \"failed_calls\": 0, \"total_latency_ms\": 0.0, \"prompt_tokens\": 0, \"completion_tokens\": 0, \"reasoning_tokens\": 0, \"total_tokens\": 0}, \"required_failed\": false, \"calls\": []}, \"quality\": {\"score\": 94.1, \"dimensions\": {\"safety\": 1.0, \"smoothness\": 0.8025, \"efficiency\": 1.0}}}",
+  "retryable": false,
+  "patch": null,
+  "provenance": {
+    "source": "tracecoder_rules",
+    "agent": "TraceCoder",
+    "mode": "off",
+    "profile": "normal",
+    "routing_mode": "adaptive",
+    "trigger_reasons": [
+      "live_acceptance"
+    ],
+    "model": null,
+    "request_id": "run-7984374b6d7a4b6094810de3ea690899",
+    "run_id": "run-7984374b6d7a4b6094810de3ea690899",
+    "latency_ms": 0,
+    "request_ids": [],
+    "fallback": false,
+    "llm_stats": {
+      "mode": "off",
+      "calls": 0,
+      "ok_calls": 0,
+      "fallback_calls": 0,
+      "failed_calls": 0,
+      "total_latency_ms": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "total_tokens": 0
+    },
+    "calls": [],
+    "safety_events": [],
+    "validation": {
+      "passed": true,
+      "errors": [],
+      "capabilities": {
+        "allowed_actions": [
+          "detect_object",
+          "grasp",
+          "move_to_object",
+          "move_to_target",
+          "release"
+        ],
+        "max_recovery_attempts": 3,
+        "max_retries": 2
+      }
+    },
+    "patch_validation": {
+      "passed": true,
+      "errors": [],
+      "capabilities": {
+        "allowed_actions": [
+          "detect_object",
+          "grasp",
+          "move_to_object",
+          "move_to_target",
+          "release"
+        ],
+        "max_recovery_attempts": 3,
+        "max_retries": 2
+      }
+    },
+    "verification_status": "EXECUTION_EVIDENCE_ANALYZED"
+  }
+}

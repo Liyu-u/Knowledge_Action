@@ -1,0 +1,23 @@
+{
+  "c_execution_status": "SUCCEEDED",
+  "destination_id": "zone_right",
+  "goal_reached": null,
+  "object_id": "blue_cube_right",
+  "pose": {
+    "x": 0.4262049198150635,
+    "y": 0.21304897964000702,
+    "z": 0.025749914348125458
+  },
+  "post_perception_sha256": "09c2a6e08a06c836441f7859bf258386cfea0fefba4f5e84f18c4f45a418cdae",
+  "pre_perception_sha256": "8f7e2d35b7df50ee186f42a55aa1cce1040e9be9394bb7df4abf363da369db92",
+  "provenance": {
+    "backend": "isaac",
+    "kit_instance_id": "kit-05e91cc3d7bd49faa454f52565d6cae4",
+    "scene_id": "complex_tabletop_v2",
+    "source": "live_usd_physx_driver",
+    "worker_instance_id": "kit-05e91cc3d7bd49faa454f52565d6cae4",
+    "world_id": "world-c7b0a9b8b1b74c20a96c6ad2e4af5973"
+  },
+  "run_id": "run-3c4f6c06940442b3931d02812a93a5ce",
+  "task_id": "e09b59f2-5d25-4efd-9ad4-c2faa230bebc"
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": "task.v1",
+  "task_id": "fd355ca3-47a9-4d68-8a18-0d3ac4f59585",
+  "action": "pick_and_place",
+  "target_ids": [
+    "red_cube_left"
+  ],
+  "target_object": "左边的红色方块",
+  "destination_id": "zone_center",
+  "constraints": [],
+  "status": "READY",
+  "blocking_reasons": [],
+  "execution_allowed": true,
+  "clarification": null,
+  "diagnostics": {
+    "engine": "rule",
+    "requested_engine": "rule",
+    "actual_engine": "RuleEngine",
+    "engine_trace": {
+      "requested_engine": "rule",
+      "actual_engine": "RuleEngine",
+      "llm_call_attempted": false,
+      "llm_call_succeeded": false,
+      "response_schema_valid": false,
+      "fallback_used": false,
+      "fallback_reason": null,
+      "final_semantics_source": "grounded_rule_graph",
+      "llm_transport_succeeded": false,
+      "llm_json_parsed": false,
+      "llm_candidate_valid": false,
+      "llm_candidate_partially_repaired": false,
+      "llm_cache_hit": false,
+      "llm_network_calls": 0,
+      "llm_candidate_selection": [],
+      "semantic_engine": "RuleSemanticCompiler",
+      "semantic_candidate_contract": "semantic-candidate-1.0",
+      "llm_fusion": {
+        "accepted_fields": [],
+        "protected_fields": [
+          "conditions",
+          "constraints",
+          "entity_id",
+          "execution_allowed",
+          "grounding_decisions",
+          "plan_status",
+          "prohibitions",
+          "relations"
+        ],
+        "final_authority": "grounded_semantic_graph"
+      },
+      "llm_candidate_accepted": false,
+      "llm_effective": false,
+      "llm_fields_changed": [],
+      "llm_no_effect": false
+    },
+    "execution_allowed": true,
+    "task_id_note": "generated_uuid",
+    "execution_capability_errors": [],
+    "confidence": {
+      "parse": 0.9,
+      "grounding": 1.0,
+      "constraint": 0.5
+    },
+    "issues": []
+  }
+}

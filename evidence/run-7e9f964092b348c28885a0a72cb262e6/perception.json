@@ -1,0 +1,902 @@
+{
+  "coordinate_frame": "world",
+  "execution_context": {
+    "backend": "external_observation",
+    "camera_quality": {
+      "center_correction": "top_surface_nadir",
+      "depth_valid_ratio": 1.0,
+      "intrinsics_check": true,
+      "notes": [
+        "OBJECT_PARTIALLY_OCCLUDED:zone_center"
+      ],
+      "observation_id": "tabletop_rgbd-1797172593881730403",
+      "occluded_objects": [
+        "zone_center"
+      ],
+      "reasons": [],
+      "severely_occluded_objects": [],
+      "status": "READY",
+      "visible_objects": 9
+    },
+    "clock_domain": "isaac_sim",
+    "observation_id": "tabletop_rgbd-1797172593881730403",
+    "orientation_order": "xyzw",
+    "scene_static_metadata": {
+      "destinations": [
+        "zone_left",
+        "zone_center",
+        "zone_right"
+      ],
+      "objects": {
+        "blue_cube_left": {
+          "aliases": [
+            "蓝色方块",
+            "蓝方块",
+            "左侧蓝色方块"
+          ],
+          "category": "蓝色方块",
+          "color": "blue",
+          "execution": {
+            "graspable": true,
+            "movable": true,
+            "stackable_destination": false,
+            "valid_destination": false
+          },
+          "nominal_pose": {
+            "x": 0.65,
+            "y": 0.1,
+            "z": 0.02575
+          },
+          "semantic_labels": [
+            "blue_cube_left"
+          ],
+          "shape": "cube"
+        },
+        "blue_cube_right": {
+          "aliases": [
+            "蓝色方块",
+            "蓝方块",
+            "右侧蓝色方块"
+          ],
+          "category": "蓝色方块",
+          "color": "blue",
+          "execution": {
+            "graspable": true,
+            "movable": true,
+            "stackable_destination": false,
+            "valid_destination": false
+          },
+          "nominal_pose": {
+            "x": 0.58,
+            "y": 0.19,
+            "z": 0.02575
+          },
+          "semantic_labels": [
+            "blue_cube_right"
+          ],
+          "shape": "cube"
+        },
+        "green_cube_far": {
+          "aliases": [
+            "绿色方块",
+            "绿方块",
+            "较远的绿色方块"
+          ],
+          "category": "绿色方块",
+          "color": "green",
+          "execution": {
+            "graspable": true,
+            "movable": true,
+            "stackable_destination": false,
+            "valid_destination": false
+          },
+          "nominal_pose": {
+            "x": 0.65,
+            "y": 0.0,
+            "z": 0.02575
+          },
+          "semantic_labels": [
+            "green_cube_far"
+          ],
+          "shape": "cube"
+        },
+        "green_cube_near": {
+          "aliases": [
+            "绿色方块",
+            "绿方块",
+            "较近的绿色方块"
+          ],
+          "category": "绿色方块",
+          "color": "green",
+          "execution": {
+            "graspable": true,
+            "movable": true,
+            "stackable_destination": false,
+            "valid_destination": false
+          },
+          "nominal_pose": {
+            "x": 0.56,
+            "y": 0.0,
+            "z": 0.02575
+          },
+          "semantic_labels": [
+            "green_cube_near"
+          ],
+          "shape": "cube"
+        },
+        "red_cube_left": {
+          "aliases": [
+            "红色方块",
+            "红方块",
+            "左侧红色方块",
+            "左边那个红色方块"
+          ],
+          "category": "红色方块",
+          "color": "red",
+          "execution": {
+            "graspable": true,
+            "movable": true,
+            "stackable_destination": false,
+            "valid_destination": false
+          },
+          "nominal_pose": {
+            "x": 0.65,
+            "y": -0.19,
+            "z": 0.02575
+          },
+          "semantic_labels": [
+            "red_cube_left"
+          ],
+          "shape": "cube"
+        },
+        "red_cube_right": {
+          "aliases": [
+            "红色方块",
+            "红方块",
+            "右侧红色方块",
+            "右边那个红色方块"
+          ],
+          "category": "红色方块",
+          "color": "red",
+          "execution": {
+            "graspable": true,
+            "movable": true,
+            "stackable_destination": false,
+            "valid_destination": false
+          },
+          "nominal_pose": {
+            "x": 0.6,
+            "y": -0.1,
+            "z": 0.02575
+          },
+          "semantic_labels": [
+            "red_cube_right"
+          ],
+          "shape": "cube"
+        },
+        "zone_center": {
+          "aliases": [
+            "中间区域",
+            "中央区域",
+            "中心区域",
+            "中区",
+            "中间放置区",
+            "中间放置区域"
+          ],
+          "category": "中间区域",
+          "color": "gray",
+          "execution": {
+            "graspable": false,
+            "movable": false,
+            "stackable_destination": false,
+            "valid_destination": true
+          },
+          "nominal_pose": {
+            "x": 0.42,
+            "y": 0.0,
+            "z": 0.01
+          },
+          "semantic_labels": [
+            "zone_center"
+          ],
+          "shape": "box"
+        },
+        "zone_left": {
+          "aliases": [
+            "左侧区域",
+            "左边区域",
+            "左区",
+            "左侧放置区",
+            "左侧放置区域",
+            "左边放置区"
+          ],
+          "category": "左侧区域",
+          "color": "gray",
+          "execution": {
+            "graspable": false,
+            "movable": false,
+            "stackable_destination": false,
+            "valid_destination": true
+          },
+          "nominal_pose": {
+            "x": 0.42,
+            "y": -0.22,
+            "z": 0.01
+          },
+          "semantic_labels": [
+            "zone_left"
+          ],
+          "shape": "box"
+        },
+        "zone_right": {
+          "aliases": [
+            "右侧区域",
+            "右边区域",
+            "右区",
+            "右侧放置区",
+            "右侧放置区域",
+            "右边放置区"
+          ],
+          "category": "右侧区域",
+          "color": "gray",
+          "execution": {
+            "graspable": false,
+            "movable": false,
+            "stackable_destination": false,
+            "valid_destination": true
+          },
+          "nominal_pose": {
+            "x": 0.42,
+            "y": 0.22,
+            "z": 0.01
+          },
+          "semantic_labels": [
+            "zone_right"
+          ],
+          "shape": "box"
+        }
+      },
+      "scene_id": "complex_tabletop_v2",
+      "scene_version": "v2.0-complex-tabletop"
+    },
+    "simulation_metadata": {
+      "evaluation_only": true,
+      "ground_truth_objects": []
+    },
+    "source": {
+      "module": "isaac_sim_camera",
+      "pipeline_version": "camera-perception.v1",
+      "sensor_ids": [
+        "tabletop_rgbd"
+      ]
+    },
+    "timestamp": 1797172593881730403
+  },
+  "objects": [
+    {
+      "attributes": {
+        "category_candidates": [
+          {
+            "name": "红色方块",
+            "score": 0.99
+          }
+        ],
+        "color": "red",
+        "color_candidates": [
+          {
+            "name": "red",
+            "score": 0.99
+          }
+        ],
+        "display_name": "红色方块",
+        "geometry_type": "box",
+        "shape": "cube",
+        "shape_candidates": [
+          {
+            "name": "cube",
+            "score": 0.9
+          }
+        ],
+        "texture": "smooth",
+        "texture_candidates": [
+          {
+            "name": "smooth",
+            "score": 0.7
+          }
+        ],
+        "tracking": {
+          "track_age_frames": 10,
+          "velocity": {
+            "x": -2.5544330167126036e-09,
+            "y": 9.743770384832559e-09,
+            "z": -9.32661627521929e-09
+          },
+          "velocity_confidence": 0.9
+        }
+      },
+      "category": "红色方块",
+      "dimensions": {
+        "depth": 0.05113214403390884,
+        "height": 0.0515,
+        "width": 0.051364456577734474
+      },
+      "execution": {
+        "graspable": true,
+        "movable": true,
+        "stackable_destination": false,
+        "valid_destination": false
+      },
+      "id": "red_cube_left",
+      "orientation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "pose": {
+        "x": 0.6495957594161684,
+        "y": -0.18812438030134548,
+        "z": 0.025748103141784714
+      }
+    },
+    {
+      "attributes": {
+        "category_candidates": [
+          {
+            "name": "红色方块",
+            "score": 0.99
+          }
+        ],
+        "color": "red",
+        "color_candidates": [
+          {
+            "name": "red",
+            "score": 0.99
+          }
+        ],
+        "display_name": "红色方块",
+        "geometry_type": "box",
+        "shape": "cube",
+        "shape_candidates": [
+          {
+            "name": "cube",
+            "score": 0.9
+          }
+        ],
+        "texture": "smooth",
+        "texture_candidates": [
+          {
+            "name": "smooth",
+            "score": 0.7
+          }
+        ],
+        "tracking": {
+          "track_age_frames": 10,
+          "velocity": {
+            "x": -3.2621960105148554e-09,
+            "y": 5.952076932019376e-09,
+            "z": -8.083067438523385e-09
+          },
+          "velocity_confidence": 0.9
+        }
+      },
+      "category": "红色方块",
+      "dimensions": {
+        "depth": 0.05089430849660527,
+        "height": 0.0515,
+        "width": 0.049559303901412166
+      },
+      "execution": {
+        "graspable": true,
+        "movable": true,
+        "stackable_destination": false,
+        "valid_destination": false
+      },
+      "id": "red_cube_right",
+      "orientation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "pose": {
+        "x": 0.5997906242717397,
+        "y": -0.09959510800513353,
+        "z": 0.025748460769653366
+      }
+    },
+    {
+      "attributes": {
+        "category_candidates": [
+          {
+            "name": "蓝色方块",
+            "score": 0.99
+          }
+        ],
+        "color": "blue",
+        "color_candidates": [
+          {
+            "name": "blue",
+            "score": 0.99
+          }
+        ],
+        "display_name": "蓝色方块",
+        "geometry_type": "box",
+        "shape": "cube",
+        "shape_candidates": [
+          {
+            "name": "cube",
+            "score": 0.9
+          }
+        ],
+        "texture": "smooth",
+        "texture_candidates": [
+          {
+            "name": "smooth",
+            "score": 0.7
+          }
+        ],
+        "tracking": {
+          "track_age_frames": 10,
+          "velocity": {
+            "x": 8.928115395857542e-10,
+            "y": 6.596885266285283e-09,
+            "z": 1.3679037203654959e-08
+          },
+          "velocity_confidence": 0.9
+        }
+      },
+      "category": "蓝色方块",
+      "dimensions": {
+        "depth": 0.051206893135200854,
+        "height": 0.0515,
+        "width": 0.051206775036725216
+      },
+      "execution": {
+        "graspable": true,
+        "movable": true,
+        "stackable_destination": false,
+        "valid_destination": false
+      },
+      "id": "blue_cube_left",
+      "orientation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "pose": {
+        "x": 0.6495962491631508,
+        "y": 0.09959624916315078,
+        "z": 0.025749891281127976
+      }
+    },
+    {
+      "attributes": {
+        "category_candidates": [
+          {
+            "name": "蓝色方块",
+            "score": 0.99
+          }
+        ],
+        "color": "blue",
+        "color_candidates": [
+          {
+            "name": "blue",
+            "score": 0.99
+          }
+        ],
+        "display_name": "蓝色方块",
+        "geometry_type": "box",
+        "shape": "cube",
+        "shape_candidates": [
+          {
+            "name": "cube",
+            "score": 0.9
+          }
+        ],
+        "texture": "smooth",
+        "texture_candidates": [
+          {
+            "name": "smooth",
+            "score": 0.7
+          }
+        ],
+        "tracking": {
+          "track_age_frames": 10,
+          "velocity": {
+            "x": 0.0007991942214668405,
+            "y": -0.00011543946843801698,
+            "z": 6.217744183479527e-10
+          },
+          "velocity_confidence": 0.9
+        }
+      },
+      "category": "蓝色方块",
+      "dimensions": {
+        "depth": 0.051116445958614365,
+        "height": 0.0515,
+        "width": 0.05107926680283115
+      },
+      "execution": {
+        "graspable": true,
+        "movable": true,
+        "stackable_destination": false,
+        "valid_destination": false
+      },
+      "id": "blue_cube_right",
+      "orientation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "pose": {
+        "x": 0.5797937469048934,
+        "y": 0.18812621249393982,
+        "z": 0.025750129699707077
+      }
+    },
+    {
+      "attributes": {
+        "category_candidates": [
+          {
+            "name": "绿色方块",
+            "score": 0.99
+          }
+        ],
+        "color": "green",
+        "color_candidates": [
+          {
+            "name": "green",
+            "score": 0.99
+          }
+        ],
+        "display_name": "绿色方块",
+        "geometry_type": "box",
+        "shape": "cube",
+        "shape_candidates": [
+          {
+            "name": "cube",
+            "score": 0.9
+          }
+        ],
+        "texture": "smooth",
+        "texture_candidates": [
+          {
+            "name": "smooth",
+            "score": 0.7
+          }
+        ],
+        "tracking": {
+          "track_age_frames": 10,
+          "velocity": {
+            "x": 5.935119404699594e-11,
+            "y": -1.9077169655430756e-12,
+            "z": -1.2435488366959053e-09
+          },
+          "velocity_confidence": 0.9
+        }
+      },
+      "category": "绿色方块",
+      "dimensions": {
+        "depth": 0.049372509013522754,
+        "height": 0.0515,
+        "width": 0.04937250429933726
+      },
+      "execution": {
+        "graspable": true,
+        "movable": true,
+        "stackable_destination": false,
+        "valid_destination": false
+      },
+      "id": "green_cube_near",
+      "orientation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "pose": {
+        "x": 0.5602150003612042,
+        "y": 0.0,
+        "z": 0.025749891281127976
+      }
+    },
+    {
+      "attributes": {
+        "category_candidates": [
+          {
+            "name": "绿色方块",
+            "score": 0.99
+          }
+        ],
+        "color": "green",
+        "color_candidates": [
+          {
+            "name": "green",
+            "score": 0.99
+          }
+        ],
+        "display_name": "绿色方块",
+        "geometry_type": "box",
+        "shape": "cube",
+        "shape_candidates": [
+          {
+            "name": "cube",
+            "score": 0.9
+          }
+        ],
+        "texture": "smooth",
+        "texture_candidates": [
+          {
+            "name": "smooth",
+            "score": 0.7
+          }
+        ],
+        "tracking": {
+          "track_age_frames": 10,
+          "velocity": {
+            "x": 2.5266651357037594e-10,
+            "y": 4.2393710345401685e-13,
+            "z": 8.704841856871337e-09
+          },
+          "velocity_confidence": 0.9
+        }
+      },
+      "category": "绿色方块",
+      "dimensions": {
+        "depth": 0.05066463898528706,
+        "height": 0.0515,
+        "width": 0.05088386072353879
+      },
+      "execution": {
+        "graspable": true,
+        "movable": true,
+        "stackable_destination": false,
+        "valid_destination": false
+      },
+      "id": "green_cube_far",
+      "orientation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "pose": {
+        "x": 0.6487449990890244,
+        "y": 0.0,
+        "z": 0.025750010490417526
+      }
+    },
+    {
+      "attributes": {
+        "category_candidates": [
+          {
+            "name": "左侧区域",
+            "score": 0.99
+          }
+        ],
+        "color": "gray",
+        "color_candidates": [
+          {
+            "name": "gray",
+            "score": 0.65
+          }
+        ],
+        "display_name": "左侧区域",
+        "geometry_type": "box",
+        "shape": "box",
+        "shape_candidates": [
+          {
+            "name": "box",
+            "score": 0.9
+          }
+        ],
+        "texture": "smooth",
+        "texture_candidates": [
+          {
+            "name": "smooth",
+            "score": 0.7
+          }
+        ],
+        "tracking": {
+          "track_age_frames": 10,
+          "velocity": {
+            "x": 7.532944749709688e-06,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "velocity_confidence": 0.9
+        }
+      },
+      "category": "左侧区域",
+      "dimensions": {
+        "depth": 0.1593454765189778,
+        "height": 0.02,
+        "width": 0.1585818151994185
+      },
+      "execution": {
+        "graspable": false,
+        "movable": false,
+        "stackable_destination": false,
+        "valid_destination": true
+      },
+      "id": "zone_left",
+      "orientation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "pose": {
+        "x": 0.42170908182859423,
+        "y": -0.2190545405582948,
+        "z": 0.010000028610229536
+      }
+    },
+    {
+      "attributes": {
+        "category_candidates": [
+          {
+            "name": "中间区域",
+            "score": 0.99
+          }
+        ],
+        "color": "gray",
+        "color_candidates": [
+          {
+            "name": "gray",
+            "score": 0.65
+          }
+        ],
+        "display_name": "中间区域",
+        "geometry_type": "box",
+        "shape": "box",
+        "shape_candidates": [
+          {
+            "name": "box",
+            "score": 0.9
+          }
+        ],
+        "texture": "smooth",
+        "texture_candidates": [
+          {
+            "name": "smooth",
+            "score": 0.7
+          }
+        ],
+        "tracking": {
+          "track_age_frames": 10,
+          "velocity": {
+            "x": 0.00012745577401485956,
+            "y": 1.8207960812289956e-05,
+            "z": 0.0
+          },
+          "velocity_confidence": 0.9
+        }
+      },
+      "category": "中间区域",
+      "dimensions": {
+        "depth": 0.15964917946945537,
+        "height": 0.02,
+        "width": 0.16
+      },
+      "execution": {
+        "graspable": false,
+        "movable": false,
+        "stackable_destination": false,
+        "valid_destination": true
+      },
+      "id": "zone_center",
+      "orientation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "pose": {
+        "x": 0.4566181839054282,
+        "y": 0.0026181820034980774,
+        "z": 0.010000028610229536
+      }
+    },
+    {
+      "attributes": {
+        "category_candidates": [
+          {
+            "name": "右侧区域",
+            "score": 0.99
+          }
+        ],
+        "color": "gray",
+        "color_candidates": [
+          {
+            "name": "gray",
+            "score": 0.65
+          }
+        ],
+        "display_name": "右侧区域",
+        "geometry_type": "box",
+        "shape": "box",
+        "shape_candidates": [
+          {
+            "name": "box",
+            "score": 0.9
+          }
+        ],
+        "texture": "smooth",
+        "texture_candidates": [
+          {
+            "name": "smooth",
+            "score": 0.7
+          }
+        ],
+        "tracking": {
+          "track_age_frames": 10,
+          "velocity": {
+            "x": 1.820802270710699e-05,
+            "y": 9.103871666277948e-06,
+            "z": 0.0
+          },
+          "velocity_confidence": 0.9
+        }
+      },
+      "category": "右侧区域",
+      "dimensions": {
+        "depth": 0.1593455152890899,
+        "height": 0.02,
+        "width": 0.1585818151994185
+      },
+      "execution": {
+        "graspable": false,
+        "movable": false,
+        "stackable_destination": false,
+        "valid_destination": true
+      },
+      "id": "zone_right",
+      "orientation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "pose": {
+        "x": 0.42345454828305684,
+        "y": 0.22254542884501544,
+        "z": 0.010000028610229536
+      }
+    }
+  ],
+  "provenance": {
+    "backend": "isaac_camera_rgbd",
+    "camera_frames_attempted": 10,
+    "ground_truth_used_for_online_pose": false,
+    "kit_instance_id": "kit-05e91cc3d7bd49faa454f52565d6cae4",
+    "online_pose_source": "rgbd_depth_backprojection",
+    "run_id": "run-7e9f964092b348c28885a0a72cb262e6",
+    "scene_id": "complex_tabletop_v2",
+    "scene_version": "v2.0-complex-tabletop",
+    "source": "persistent_live_worker",
+    "worker_instance_id": "kit-05e91cc3d7bd49faa454f52565d6cae4",
+    "world_id": "world-c7b0a9b8b1b74c20a96c6ad2e4af5973"
+  },
+  "quality": {
+    "center_correction": "top_surface_nadir",
+    "depth_valid_ratio": 1.0,
+    "intrinsics_check": true,
+    "notes": [
+      "OBJECT_PARTIALLY_OCCLUDED:zone_center"
+    ],
+    "observation_id": "tabletop_rgbd-1797172593881730403",
+    "occluded_objects": [
+      "zone_center"
+    ],
+    "reasons": [],
+    "severely_occluded_objects": [],
+    "status": "READY",
+    "visible_objects": 9
+  },
+  "scene_id": "complex_tabletop_v2",
+  "schema_version": "perception.v1"
+}

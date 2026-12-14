@@ -1,0 +1,20 @@
+{
+  "id": "run-bef69020938043c8a6825fccc352124a",
+  "target": "green_cube_near",
+  "zone": "zone_left",
+  "steps": [
+    "detect_object SUCCESS",
+    "move_to_object SUCCESS",
+    "grasp SUCCESS",
+    "move_to_target SUCCESS",
+    "release SUCCESS"
+  ],
+  "status": "SUCCEEDED",
+  "passed": true,
+  "inside": true,
+  "pose": {
+    "x": 0.4231736823103645,
+    "y": -0.22047374814748763,
+    "z": 0.025750010490417526
+  }
+}
