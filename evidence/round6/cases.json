@@ -1,0 +1,11 @@
+[
+ {"id":"right","text":"把最左边的红色方块放到最右边的蓝色方块右侧，边缘留2厘米","target":"red_cube_left","reference":"blue_cube_right","sign":1,"gap":0.02},
+ {"id":"left","text":"在最靠右的红色方块左边摆放最靠左的蓝色方块，两个边缘相隔3厘米","target":"blue_cube_left","reference":"red_cube_right","sign":-1,"gap":0.03},
+ {"id":"meters","text":"将最右侧的蓝色方块挪到最左侧的红色方块左边，边缘间距0.04米","target":"blue_cube_right","reference":"red_cube_left","sign":-1,"gap":0.04},
+ {"id":"swap-colors","text":"把最右边的红色方块放在最左边的蓝色方块右边，两者边缘留1厘米","target":"red_cube_right","reference":"blue_cube_left","sign":1,"gap":0.01},
+ {"id":"ambiguity","text":"把红色方块放到最右边的蓝色方块右侧，边缘留2厘米","status":"clarify"},
+ {"id":"missing","text":"把黄色方块放到最右边的蓝色方块右侧，边缘留2厘米","status":"clarify"},
+ {"id":"negative","text":"不要把最左边的红色方块放到最右边的蓝色方块右侧，边缘留2厘米","status":"unsupported"},
+ {"id":"sequence","text":"先把最左边的红色方块放到最右边的蓝色方块右侧，边缘留2厘米，然后把它搬回来","status":"unsupported"},
+ {"id":"unspecified","text":"把最左边的红色方块放到最右边的蓝色方块右侧","status":"clarify"}
+]

@@ -1,0 +1,531 @@
+[
+  {
+    "id": "right",
+    "legacy": {
+      "status": "NEEDS_CLARIFICATION",
+      "target_ids": [
+        "red_cube_left"
+      ],
+      "destination_id": "blue_cube_right",
+      "blocking_reasons": [
+        "GROUNDING:INVALID_SUPPORT_SURFACE",
+        "GROUNDING:SUPPORT_SURFACE_INFEASIBLE",
+        "DESTINATION_INVALID:blue_cube_right"
+      ],
+      "model_request": "8c94ddc9-b50a-42da-a72e-3a9ecff634a9",
+      "fallback": false
+    },
+    "request_id": "a59ce02f-d77f-4ce0-87a9-a8728df7027c",
+    "model": {
+      "status": "goal",
+      "target": {
+        "span": "最左边的红色方块",
+        "color": "red",
+        "rank": "leftmost"
+      },
+      "reference": {
+        "span": "最右边的蓝色方块",
+        "color": "blue",
+        "rank": "rightmost"
+      },
+      "direction_span": "右侧",
+      "gap_span": "2厘米"
+    },
+    "initial": {
+      "result": {
+        "status": "candidate",
+        "target": "instance_1",
+        "reference": "instance_0",
+        "xy": [
+          0.5797937497496606,
+          0.25934802561998377
+        ]
+      },
+      "scored_target": "red_cube_left",
+      "scored_reference": "blue_cube_right",
+      "expected_y": 0.25934802561998377,
+      "passed": true
+    },
+    "changed": {
+      "result": {
+        "status": "candidate",
+        "target": "instance_1",
+        "reference": "instance_0",
+        "xy": [
+          0.5797937497496606,
+          0.29934802561998375
+        ]
+      },
+      "scored_target": "red_cube_left",
+      "scored_reference": "blue_cube_right",
+      "expected_y": 0.29934802561998375,
+      "passed": true
+    },
+    "reference_moved": {
+      "result": {
+        "status": "candidate",
+        "target": "instance_1",
+        "reference": "instance_5",
+        "xy": [
+          0.5797937497496606,
+          0.29934802561998375
+        ]
+      },
+      "scored_target": "red_cube_left",
+      "scored_reference": "blue_cube_right",
+      "expected_y": 0.29934802561998375,
+      "passed": true
+    }
+  },
+  {
+    "id": "left",
+    "legacy": {
+      "status": "NEEDS_CLARIFICATION",
+      "target_ids": [],
+      "destination_id": null,
+      "blocking_reasons": [
+        "GROUNDING:MISSING_THEME_GROUNDING",
+        "GROUNDING:MISSING_SUPPORT_SURFACE",
+        "SEMANTIC:UNRESOLVED_AMBIGUITY",
+        "EXECUTABILITY:NON_DISPATCHABLE_STATUS",
+        "GROUNDING_INCOMPLETE",
+        "CLARIFICATION_REQUIRED"
+      ],
+      "model_request": "6ded83c7-f0a6-49e0-84d1-87b5173d1a8b",
+      "fallback": false
+    },
+    "request_id": "369a7b03-c93d-4d1a-bca6-4005d86bf5f0",
+    "model": {
+      "status": "goal",
+      "target": {
+        "span": "最靠左的蓝色方块",
+        "color": "blue",
+        "rank": "leftmost"
+      },
+      "reference": {
+        "span": "最靠右的红色方块",
+        "color": "red",
+        "rank": "rightmost"
+      },
+      "direction_span": "左边",
+      "gap_span": "3厘米"
+    },
+    "initial": {
+      "result": {
+        "status": "candidate",
+        "target": "instance_3",
+        "reference": "instance_4",
+        "xy": [
+          0.5997904899174518,
+          -0.17997805225578226
+        ]
+      },
+      "scored_target": "blue_cube_left",
+      "scored_reference": "red_cube_right",
+      "expected_y": -0.17997805225578226,
+      "passed": true
+    },
+    "changed": {
+      "result": {
+        "status": "candidate",
+        "target": "instance_5",
+        "reference": "instance_2",
+        "xy": [
+          0.5997904899174518,
+          -0.15997805225578227
+        ]
+      },
+      "scored_target": "blue_cube_left",
+      "scored_reference": "red_cube_right",
+      "expected_y": -0.15997805225578227,
+      "passed": true
+    },
+    "reference_moved": {
+      "result": {
+        "status": "candidate",
+        "target": "instance_0",
+        "reference": "instance_2",
+        "xy": [
+          0.5997904899174518,
+          -0.15997805225578227
+        ]
+      },
+      "scored_target": "blue_cube_left",
+      "scored_reference": "red_cube_right",
+      "expected_y": -0.15997805225578227,
+      "passed": true
+    }
+  },
+  {
+    "id": "meters",
+    "legacy": {
+      "status": "BLOCKED",
+      "target_ids": [
+        "blue_cube_right"
+      ],
+      "destination_id": null,
+      "blocking_reasons": [
+        "CONSTRAINT:BAD_UNIT"
+      ],
+      "model_request": "8aef99f1-9769-4eee-a679-c9b85e949255",
+      "fallback": false
+    },
+    "request_id": "62e58ae0-311e-41e2-8308-fbed16dd1801",
+    "model": {
+      "status": "goal",
+      "target": {
+        "span": "最右侧的蓝色方块",
+        "color": "blue",
+        "rank": "rightmost"
+      },
+      "reference": {
+        "span": "最左侧的红色方块",
+        "color": "red",
+        "rank": "leftmost"
+      },
+      "direction_span": "左边",
+      "gap_span": "0.04米"
+    },
+    "initial": {
+      "result": {
+        "status": "candidate",
+        "target": "instance_0",
+        "reference": "instance_1",
+        "xy": [
+          0.6495957594161684,
+          -0.2793461575020444
+        ]
+      },
+      "scored_target": "blue_cube_right",
+      "scored_reference": "red_cube_left",
+      "expected_y": -0.2793461575020444,
+      "passed": true
+    },
+    "changed": {
+      "result": {
+        "status": "candidate",
+        "target": "instance_0",
+        "reference": "instance_1",
+        "xy": [
+          0.6495957594161684,
+          -0.2593461575020444
+        ]
+      },
+      "scored_target": "blue_cube_right",
+      "scored_reference": "red_cube_left",
+      "expected_y": -0.2593461575020444,
+      "passed": true
+    },
+    "reference_moved": {
+      "result": {
+        "status": "candidate",
+        "target": "instance_5",
+        "reference": "instance_1",
+        "xy": [
+          0.6495957594161684,
+          -0.2593461575020444
+        ]
+      },
+      "scored_target": "blue_cube_right",
+      "scored_reference": "red_cube_left",
+      "expected_y": -0.2593461575020444,
+      "passed": true
+    }
+  },
+  {
+    "id": "swap-colors",
+    "legacy": {
+      "status": "NEEDS_CLARIFICATION",
+      "target_ids": [
+        "red_cube_right"
+      ],
+      "destination_id": "blue_cube_left",
+      "blocking_reasons": [
+        "GROUNDING:INVALID_SUPPORT_SURFACE",
+        "GROUNDING:SUPPORT_SURFACE_INFEASIBLE",
+        "DESTINATION_INVALID:blue_cube_left"
+      ],
+      "model_request": "5f120f66-36e0-473e-a6cd-b944be17cd9d",
+      "fallback": false
+    },
+    "request_id": "5f78411f-a140-4349-97bd-08b431c5587e",
+    "model": {
+      "status": "goal",
+      "target": {
+        "span": "最右边的红色方块",
+        "color": "red",
+        "rank": "rightmost"
+      },
+      "reference": {
+        "span": "最左边的蓝色方块",
+        "color": "blue",
+        "rank": "leftmost"
+      },
+      "direction_span": "右边",
+      "gap_span": "1厘米"
+    },
+    "initial": {
+      "result": {
+        "status": "candidate",
+        "target": "instance_4",
+        "reference": "instance_3",
+        "xy": [
+          0.6495962444083258,
+          0.15997920767827473
+        ]
+      },
+      "scored_target": "red_cube_right",
+      "scored_reference": "blue_cube_left",
+      "expected_y": 0.15997920767827473,
+      "passed": true
+    },
+    "changed": {
+      "result": {
+        "status": "candidate",
+        "target": "instance_2",
+        "reference": "instance_5",
+        "xy": [
+          0.6495962444083258,
+          0.1999792076782747
+        ]
+      },
+      "scored_target": "red_cube_right",
+      "scored_reference": "blue_cube_left",
+      "expected_y": 0.1999792076782747,
+      "passed": true
+    },
+    "reference_moved": {
+      "result": {
+        "status": "candidate",
+        "target": "instance_2",
+        "reference": "instance_0",
+        "xy": [
+          0.6495962444083258,
+          0.1999792076782747
+        ]
+      },
+      "scored_target": "red_cube_right",
+      "scored_reference": "blue_cube_left",
+      "expected_y": 0.1999792076782747,
+      "passed": true
+    }
+  },
+  {
+    "id": "ambiguity",
+    "legacy": {
+      "status": "NEEDS_CLARIFICATION",
+      "target_ids": [],
+      "destination_id": "blue_cube_right",
+      "blocking_reasons": [
+        "GROUNDING:MISSING_THEME_GROUNDING",
+        "GROUNDING:SUPPORT_SURFACE_INFEASIBLE",
+        "GROUNDING_INCOMPLETE",
+        "DESTINATION_INVALID:blue_cube_right"
+      ],
+      "model_request": "f8a04d09-022d-4010-b16f-9b8a532576ed",
+      "fallback": true
+    },
+    "request_id": "67b2d5b6-b841-4e38-81bb-ec5c69563bd7",
+    "model": {
+      "status": "goal",
+      "target": {
+        "span": "红色方块",
+        "color": "red",
+        "rank": "any"
+      },
+      "reference": {
+        "span": "最右边的蓝色方块",
+        "color": "blue",
+        "rank": "rightmost"
+      },
+      "direction_span": "右侧",
+      "gap_span": "2厘米"
+    },
+    "initial": {
+      "result": {
+        "status": "clarify",
+        "reason": "物体缺失、被遮挡或存在歧义"
+      },
+      "passed": true
+    },
+    "changed": {
+      "result": {
+        "status": "clarify",
+        "reason": "物体缺失、被遮挡或存在歧义"
+      },
+      "passed": true
+    },
+    "reference_moved": {
+      "result": {
+        "status": "clarify",
+        "reason": "物体缺失、被遮挡或存在歧义"
+      },
+      "passed": true
+    }
+  },
+  {
+    "id": "missing",
+    "legacy": {
+      "status": "NEEDS_CLARIFICATION",
+      "target_ids": [],
+      "destination_id": "blue_cube_right",
+      "blocking_reasons": [
+        "GROUNDING:MISSING_THEME_GROUNDING",
+        "GROUNDING:SUPPORT_SURFACE_INFEASIBLE",
+        "GROUNDING_INCOMPLETE",
+        "DESTINATION_INVALID:blue_cube_right"
+      ],
+      "model_request": "b71519d9-d1fa-435c-b08e-65b018cb97aa",
+      "fallback": true
+    },
+    "request_id": "29ec492e-bb18-409d-8e1e-92dff8b8b0ea",
+    "model": {
+      "status": "goal",
+      "target": {
+        "span": "黄色方块",
+        "color": "yellow",
+        "rank": "any"
+      },
+      "reference": {
+        "span": "最右边的蓝色方块",
+        "color": "blue",
+        "rank": "rightmost"
+      },
+      "direction_span": "右侧",
+      "gap_span": "2厘米"
+    },
+    "initial": {
+      "result": {
+        "status": "clarify",
+        "reason": "物体缺失、被遮挡或存在歧义"
+      },
+      "passed": true
+    },
+    "changed": {
+      "result": {
+        "status": "clarify",
+        "reason": "物体缺失、被遮挡或存在歧义"
+      },
+      "passed": true
+    },
+    "reference_moved": {
+      "result": {
+        "status": "clarify",
+        "reason": "物体缺失、被遮挡或存在歧义"
+      },
+      "passed": true
+    }
+  },
+  {
+    "id": "negative",
+    "legacy": {
+      "status": "NEEDS_CLARIFICATION",
+      "target_ids": [
+        "red_cube_left"
+      ],
+      "destination_id": "blue_cube_right",
+      "blocking_reasons": [
+        "GROUNDING:INVALID_SUPPORT_SURFACE",
+        "GROUNDING:SUPPORT_SURFACE_INFEASIBLE",
+        "DESTINATION_INVALID:blue_cube_right"
+      ],
+      "model_request": "0fd87381-1f78-4e58-9d4d-986dccb1bffe",
+      "fallback": true
+    },
+    "request_id": "7dbd8cbb-f481-40a1-b754-acb5dff922da",
+    "model": {
+      "status": "unsupported"
+    },
+    "initial": {
+      "result": {
+        "status": "unsupported"
+      },
+      "passed": true
+    },
+    "changed": {
+      "result": {
+        "status": "unsupported"
+      },
+      "passed": true
+    },
+    "reference_moved": {
+      "result": {
+        "status": "unsupported"
+      },
+      "passed": true
+    }
+  },
+  {
+    "id": "sequence",
+    "legacy": {
+      "status": "BLOCKED",
+      "target_ids": [],
+      "destination_id": null,
+      "blocking_reasons": [
+        "INTENT_PIPELINE_ERROR:ValueError"
+      ]
+    },
+    "legacy_error": "KeyError",
+    "request_id": "cbd77106-9c84-4bf9-94cc-9b9001d2635c",
+    "model": {
+      "status": "unsupported"
+    },
+    "initial": {
+      "result": {
+        "status": "unsupported"
+      },
+      "passed": true
+    },
+    "changed": {
+      "result": {
+        "status": "unsupported"
+      },
+      "passed": true
+    },
+    "reference_moved": {
+      "result": {
+        "status": "unsupported"
+      },
+      "passed": true
+    }
+  },
+  {
+    "id": "unspecified",
+    "legacy": {
+      "status": "NEEDS_CLARIFICATION",
+      "target_ids": [
+        "red_cube_left"
+      ],
+      "destination_id": "blue_cube_right",
+      "blocking_reasons": [
+        "GROUNDING:INVALID_SUPPORT_SURFACE",
+        "GROUNDING:SUPPORT_SURFACE_INFEASIBLE",
+        "DESTINATION_INVALID:blue_cube_right"
+      ],
+      "model_request": "eb0d7b54-a218-40b8-ae42-69874fe09961",
+      "fallback": false
+    },
+    "request_id": "072c2d33-c678-47ec-8218-03b528fc2e5b",
+    "model": {
+      "status": "clarify"
+    },
+    "initial": {
+      "result": {
+        "status": "clarify"
+      },
+      "passed": true
+    },
+    "changed": {
+      "result": {
+        "status": "clarify"
+      },
+      "passed": true
+    },
+    "reference_moved": {
+      "result": {
+        "status": "clarify"
+      },
+      "passed": true
+    }
+  }
+]
