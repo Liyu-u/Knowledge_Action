@@ -1,0 +1,199 @@
+[
+  {
+    "id": "visible",
+    "old": {
+      "status": "candidate",
+      "xy": [
+        -0.1,
+        -0.009999999999999995
+      ],
+      "lateral_shift": 0.0,
+      "target": "piece_01",
+      "reference": "piece_02"
+    },
+    "new": {
+      "status": "candidate",
+      "xy": [
+        -0.1,
+        -0.009999999999999995
+      ],
+      "lateral_shift": 0.0,
+      "target": "piece_01",
+      "reference": "piece_02"
+    },
+    "expected": "candidate",
+    "passed": true
+  },
+  {
+    "id": "rotated_camera",
+    "old": {
+      "status": "candidate",
+      "xy": [
+        -0.1,
+        -0.009999999999999995
+      ],
+      "lateral_shift": 0.0,
+      "target": "piece_01",
+      "reference": "piece_02"
+    },
+    "new": {
+      "status": "candidate",
+      "xy": [
+        -0.1,
+        -0.009999999999999995
+      ],
+      "lateral_shift": 0.0,
+      "target": "piece_01",
+      "reference": "piece_02"
+    },
+    "expected": "candidate",
+    "passed": true
+  },
+  {
+    "id": "blind_spot",
+    "old": {
+      "status": "candidate",
+      "xy": [
+        -0.1,
+        -0.009999999999999995
+      ],
+      "lateral_shift": 0.0,
+      "target": "piece_01",
+      "reference": "piece_02"
+    },
+    "new": {
+      "status": "unverified",
+      "reason": "候选落点缺少连续可见的桌面证据"
+    },
+    "expected": "unverified",
+    "passed": true
+  },
+  {
+    "id": "untracked_high_surface",
+    "old": {
+      "status": "candidate",
+      "xy": [
+        -0.1,
+        -0.009999999999999995
+      ],
+      "lateral_shift": 0.0,
+      "target": "piece_01",
+      "reference": "piece_02"
+    },
+    "new": {
+      "status": "unverified",
+      "reason": "候选落点缺少连续可见的桌面证据"
+    },
+    "expected": "unverified",
+    "passed": true
+  },
+  {
+    "id": "narrow_gap_in_depth",
+    "old": {
+      "status": "candidate",
+      "xy": [
+        -0.1,
+        -0.009999999999999995
+      ],
+      "lateral_shift": 0.0,
+      "target": "piece_01",
+      "reference": "piece_02"
+    },
+    "new": {
+      "status": "candidate",
+      "xy": [
+        -0.10833333333333334,
+        -0.009999999999999995
+      ],
+      "lateral_shift": 0.008333333333333331,
+      "target": "piece_01",
+      "reference": "piece_02"
+    },
+    "expected": "candidate",
+    "passed": true
+  },
+  {
+    "id": "different_observation",
+    "old": {
+      "status": "candidate",
+      "xy": [
+        -0.1,
+        -0.009999999999999995
+      ],
+      "lateral_shift": 0.0,
+      "target": "piece_01",
+      "reference": "piece_02"
+    },
+    "new": {
+      "status": "unverified",
+      "reason": "物体列表和深度观测编号不一致"
+    },
+    "expected": "unverified",
+    "passed": true
+  },
+  {
+    "id": "missing_border",
+    "old": {
+      "status": "candidate",
+      "xy": [
+        -0.1,
+        -0.009999999999999995
+      ],
+      "lateral_shift": 0.0,
+      "target": "piece_01",
+      "reference": "piece_02"
+    },
+    "new": {
+      "status": "unverified",
+      "reason": "桌面边缘缺少连续观测",
+      "edge_axis": 0,
+      "edge_side": 1
+    },
+    "expected": "unverified",
+    "passed": true
+  },
+  {
+    "id": "below_table",
+    "old": {
+      "status": "candidate",
+      "xy": [
+        -0.1,
+        -0.009999999999999995
+      ],
+      "lateral_shift": 0.0,
+      "target": "piece_01",
+      "reference": "piece_02"
+    },
+    "new": {
+      "status": "unverified",
+      "reason": "候选落点缺少连续可见的桌面证据"
+    },
+    "expected": "unverified",
+    "passed": true
+  },
+  {
+    "id": "one_bad_pixel",
+    "old": {
+      "status": "candidate",
+      "xy": [
+        -0.1,
+        -0.009999999999999995
+      ],
+      "lateral_shift": 0.0,
+      "target": "piece_01",
+      "reference": "piece_02"
+    },
+    "new": {
+      "status": "candidate",
+      "xy": [
+        -0.10833333333333334,
+        -0.009999999999999995
+      ],
+      "lateral_shift": 0.008333333333333331,
+      "target": "piece_01",
+      "reference": "piece_02"
+    },
+    "expected": "candidate",
+    "passed": true
+  }
+]

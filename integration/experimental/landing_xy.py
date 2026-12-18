@@ -15,7 +15,7 @@ def _half_size(item, *, obstacle=False):
     raise ValueError("障碍物的投影范围未验证")
 
 
-def assess_landing(scene, target, reference, axis, sign, gap, *, bounds, margin):
+def assess_landing(scene, target, reference, axis, sign, gap, *, bounds, margin, surface=None):
     """Return a geometric candidate. Bounds must be independently measured."""
     if bounds is None:
         return {"status":"unverified","reason":"缺少桌面边界"}
@@ -59,9 +59,17 @@ def assess_landing(scene, target, reference, axis, sign, gap, *, bounds, margin)
         if not intervals:
             return {"status":"blocked","reason":"指定落点周围空间不足"}
         center = point[cross]
-        point[cross] = min((min(max(center,a),b) for a,b in intervals),
-                           key=lambda v:(abs(v-center), v))
-        return {"status":"candidate","xy":point, "lateral_shift":abs(point[cross]-center)}
+        candidates = {min(max(center,a),b) for a,b in intervals}
+        if surface is not None:
+            from math import ceil
+            for a,b in intervals:
+                steps = max(1,ceil((b-a)/(surface.grid_m/2)))
+                candidates.update(a+(b-a)*i/steps for i in range(steps+1))
+        for value in sorted(candidates,key=lambda v:(abs(v-center),v)):
+            point[cross] = value
+            if surface is None or surface.inspect(point,half,margin) == "clear":
+                return {"status":"candidate","xy":point,"lateral_shift":abs(value-center)}
+        return {"status":"unverified","reason":"候选落点缺少连续可见的桌面证据"}
     except (ValueError, TypeError, KeyError, IndexError):
         return {"status":"unverified","reason":"观测或几何信息不完整"}
 
