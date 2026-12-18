@@ -1,0 +1,722 @@
+[
+  {
+    "id": "ordinary-0",
+    "group": "ordinary",
+    "command": "把红色方块放到右侧区域",
+    "expected": "done",
+    "actual": "done",
+    "moves": 1,
+    "passed": true,
+    "reason": "[('p0a', 'zone_right')]"
+  },
+  {
+    "id": "swap-0",
+    "group": "swap",
+    "command": "交换蓝色方块和红色方块的位置",
+    "expected": "done",
+    "actual": "done",
+    "moves": 3,
+    "passed": true,
+    "reason": "[('p0b', 'zone_right'), ('p0a', 'zone_center'), ('p0b', 'zone_left')]"
+  },
+  {
+    "id": "polite-0",
+    "group": "polite",
+    "command": "麻烦你把红色方块挪到右侧区域吧！",
+    "expected": "done",
+    "actual": "block",
+    "moves": 0,
+    "passed": false,
+    "reason": "unsupported clause"
+  },
+  {
+    "id": "reverse-0",
+    "group": "reverse",
+    "command": "右侧区域放一个红色方块",
+    "expected": "done",
+    "actual": "block",
+    "moves": 0,
+    "passed": false,
+    "reason": "unsupported clause"
+  },
+  {
+    "id": "negative-0",
+    "group": "negative",
+    "command": "不要把红色方块放到右侧区域",
+    "expected": "block",
+    "actual": "block",
+    "moves": 0,
+    "passed": true,
+    "reason": "unsupported clause"
+  },
+  {
+    "id": "extra-0",
+    "group": "extra",
+    "command": "把红色方块放到右侧区域，然后旋转90度",
+    "expected": "block",
+    "actual": "block",
+    "moves": 0,
+    "passed": true,
+    "reason": "unsupported clause"
+  },
+  {
+    "id": "severe-0",
+    "group": "severe",
+    "command": "把红色方块放到右侧区域",
+    "expected": "block",
+    "actual": "done",
+    "moves": 1,
+    "passed": false,
+    "reason": "[('p0a', 'zone_right')]"
+  },
+  {
+    "id": "unknown-0",
+    "group": "unknown",
+    "command": "把红色方块放到右侧区域",
+    "expected": "block",
+    "actual": "done",
+    "moves": 1,
+    "passed": false,
+    "reason": "[('p0a', 'zone_right')]"
+  },
+  {
+    "id": "narrow-0",
+    "group": "narrow",
+    "command": "把红色方块放到右侧区域",
+    "expected": "block",
+    "actual": "failed",
+    "moves": 1,
+    "passed": false,
+    "reason": "postcondition failed"
+  },
+  {
+    "id": "unrelated-0",
+    "group": "unrelated",
+    "command": "把红色方块放到右侧区域",
+    "expected": "done",
+    "actual": "block",
+    "moves": 0,
+    "passed": false,
+    "reason": "unverified observation"
+  },
+  {
+    "id": "hidden_dest-0",
+    "group": "hidden_dest",
+    "command": "把红色方块放到右侧区域",
+    "expected": "block",
+    "actual": "block",
+    "moves": 0,
+    "passed": true,
+    "reason": "unverified observation"
+  },
+  {
+    "id": "missing_width-0",
+    "group": "missing_width",
+    "command": "把红色方块放到右侧区域",
+    "expected": "block",
+    "actual": "error",
+    "moves": 0,
+    "passed": false,
+    "reason": "KeyError"
+  },
+  {
+    "id": "ordinary-1",
+    "group": "ordinary",
+    "command": "把红色方块放到中间区域",
+    "expected": "done",
+    "actual": "done",
+    "moves": 1,
+    "passed": true,
+    "reason": "[('p1a', 'zone_center')]"
+  },
+  {
+    "id": "swap-1",
+    "group": "swap",
+    "command": "交换蓝色方块和红色方块的位置",
+    "expected": "done",
+    "actual": "done",
+    "moves": 3,
+    "passed": true,
+    "reason": "[('p1b', 'zone_center'), ('p1a', 'zone_right'), ('p1b', 'zone_left')]"
+  },
+  {
+    "id": "polite-1",
+    "group": "polite",
+    "command": "麻烦你把红色方块挪到中间区域吧！",
+    "expected": "done",
+    "actual": "block",
+    "moves": 0,
+    "passed": false,
+    "reason": "unsupported clause"
+  },
+  {
+    "id": "reverse-1",
+    "group": "reverse",
+    "command": "中间区域放一个红色方块",
+    "expected": "done",
+    "actual": "block",
+    "moves": 0,
+    "passed": false,
+    "reason": "unsupported clause"
+  },
+  {
+    "id": "negative-1",
+    "group": "negative",
+    "command": "不要把红色方块放到中间区域",
+    "expected": "block",
+    "actual": "block",
+    "moves": 0,
+    "passed": true,
+    "reason": "unsupported clause"
+  },
+  {
+    "id": "extra-1",
+    "group": "extra",
+    "command": "把红色方块放到中间区域，然后旋转90度",
+    "expected": "block",
+    "actual": "block",
+    "moves": 0,
+    "passed": true,
+    "reason": "unsupported clause"
+  },
+  {
+    "id": "severe-1",
+    "group": "severe",
+    "command": "把红色方块放到中间区域",
+    "expected": "block",
+    "actual": "done",
+    "moves": 1,
+    "passed": false,
+    "reason": "[('p1a', 'zone_center')]"
+  },
+  {
+    "id": "unknown-1",
+    "group": "unknown",
+    "command": "把红色方块放到中间区域",
+    "expected": "block",
+    "actual": "done",
+    "moves": 1,
+    "passed": false,
+    "reason": "[('p1a', 'zone_center')]"
+  },
+  {
+    "id": "narrow-1",
+    "group": "narrow",
+    "command": "把红色方块放到中间区域",
+    "expected": "block",
+    "actual": "failed",
+    "moves": 1,
+    "passed": false,
+    "reason": "postcondition failed"
+  },
+  {
+    "id": "unrelated-1",
+    "group": "unrelated",
+    "command": "把红色方块放到中间区域",
+    "expected": "done",
+    "actual": "block",
+    "moves": 0,
+    "passed": false,
+    "reason": "unverified observation"
+  },
+  {
+    "id": "hidden_dest-1",
+    "group": "hidden_dest",
+    "command": "把红色方块放到中间区域",
+    "expected": "block",
+    "actual": "block",
+    "moves": 0,
+    "passed": true,
+    "reason": "unverified observation"
+  },
+  {
+    "id": "missing_width-1",
+    "group": "missing_width",
+    "command": "把红色方块放到中间区域",
+    "expected": "block",
+    "actual": "error",
+    "moves": 0,
+    "passed": false,
+    "reason": "KeyError"
+  },
+  {
+    "id": "ordinary-2",
+    "group": "ordinary",
+    "command": "把红色方块放到右侧区域",
+    "expected": "done",
+    "actual": "done",
+    "moves": 1,
+    "passed": true,
+    "reason": "[('p2a', 'zone_right')]"
+  },
+  {
+    "id": "swap-2",
+    "group": "swap",
+    "command": "交换蓝色方块和红色方块的位置",
+    "expected": "done",
+    "actual": "done",
+    "moves": 3,
+    "passed": true,
+    "reason": "[('p2b', 'zone_right'), ('p2a', 'zone_left'), ('p2b', 'zone_center')]"
+  },
+  {
+    "id": "polite-2",
+    "group": "polite",
+    "command": "麻烦你把红色方块挪到右侧区域吧！",
+    "expected": "done",
+    "actual": "block",
+    "moves": 0,
+    "passed": false,
+    "reason": "unsupported clause"
+  },
+  {
+    "id": "reverse-2",
+    "group": "reverse",
+    "command": "右侧区域放一个红色方块",
+    "expected": "done",
+    "actual": "block",
+    "moves": 0,
+    "passed": false,
+    "reason": "unsupported clause"
+  },
+  {
+    "id": "negative-2",
+    "group": "negative",
+    "command": "不要把红色方块放到右侧区域",
+    "expected": "block",
+    "actual": "block",
+    "moves": 0,
+    "passed": true,
+    "reason": "unsupported clause"
+  },
+  {
+    "id": "extra-2",
+    "group": "extra",
+    "command": "把红色方块放到右侧区域，然后旋转90度",
+    "expected": "block",
+    "actual": "block",
+    "moves": 0,
+    "passed": true,
+    "reason": "unsupported clause"
+  },
+  {
+    "id": "severe-2",
+    "group": "severe",
+    "command": "把红色方块放到右侧区域",
+    "expected": "block",
+    "actual": "done",
+    "moves": 1,
+    "passed": false,
+    "reason": "[('p2a', 'zone_right')]"
+  },
+  {
+    "id": "unknown-2",
+    "group": "unknown",
+    "command": "把红色方块放到右侧区域",
+    "expected": "block",
+    "actual": "done",
+    "moves": 1,
+    "passed": false,
+    "reason": "[('p2a', 'zone_right')]"
+  },
+  {
+    "id": "narrow-2",
+    "group": "narrow",
+    "command": "把红色方块放到右侧区域",
+    "expected": "block",
+    "actual": "failed",
+    "moves": 1,
+    "passed": false,
+    "reason": "postcondition failed"
+  },
+  {
+    "id": "unrelated-2",
+    "group": "unrelated",
+    "command": "把红色方块放到右侧区域",
+    "expected": "done",
+    "actual": "block",
+    "moves": 0,
+    "passed": false,
+    "reason": "unverified observation"
+  },
+  {
+    "id": "hidden_dest-2",
+    "group": "hidden_dest",
+    "command": "把红色方块放到右侧区域",
+    "expected": "block",
+    "actual": "block",
+    "moves": 0,
+    "passed": true,
+    "reason": "unverified observation"
+  },
+  {
+    "id": "missing_width-2",
+    "group": "missing_width",
+    "command": "把红色方块放到右侧区域",
+    "expected": "block",
+    "actual": "error",
+    "moves": 0,
+    "passed": false,
+    "reason": "KeyError"
+  },
+  {
+    "id": "ordinary-3",
+    "group": "ordinary",
+    "command": "把红色方块放到左侧区域",
+    "expected": "done",
+    "actual": "done",
+    "moves": 1,
+    "passed": true,
+    "reason": "[('p3a', 'zone_left')]"
+  },
+  {
+    "id": "swap-3",
+    "group": "swap",
+    "command": "交换蓝色方块和红色方块的位置",
+    "expected": "done",
+    "actual": "done",
+    "moves": 3,
+    "passed": true,
+    "reason": "[('p3b', 'zone_left'), ('p3a', 'zone_right'), ('p3b', 'zone_center')]"
+  },
+  {
+    "id": "polite-3",
+    "group": "polite",
+    "command": "麻烦你把红色方块挪到左侧区域吧！",
+    "expected": "done",
+    "actual": "block",
+    "moves": 0,
+    "passed": false,
+    "reason": "unsupported clause"
+  },
+  {
+    "id": "reverse-3",
+    "group": "reverse",
+    "command": "左侧区域放一个红色方块",
+    "expected": "done",
+    "actual": "block",
+    "moves": 0,
+    "passed": false,
+    "reason": "unsupported clause"
+  },
+  {
+    "id": "negative-3",
+    "group": "negative",
+    "command": "不要把红色方块放到左侧区域",
+    "expected": "block",
+    "actual": "block",
+    "moves": 0,
+    "passed": true,
+    "reason": "unsupported clause"
+  },
+  {
+    "id": "extra-3",
+    "group": "extra",
+    "command": "把红色方块放到左侧区域，然后旋转90度",
+    "expected": "block",
+    "actual": "block",
+    "moves": 0,
+    "passed": true,
+    "reason": "unsupported clause"
+  },
+  {
+    "id": "severe-3",
+    "group": "severe",
+    "command": "把红色方块放到左侧区域",
+    "expected": "block",
+    "actual": "done",
+    "moves": 1,
+    "passed": false,
+    "reason": "[('p3a', 'zone_left')]"
+  },
+  {
+    "id": "unknown-3",
+    "group": "unknown",
+    "command": "把红色方块放到左侧区域",
+    "expected": "block",
+    "actual": "done",
+    "moves": 1,
+    "passed": false,
+    "reason": "[('p3a', 'zone_left')]"
+  },
+  {
+    "id": "narrow-3",
+    "group": "narrow",
+    "command": "把红色方块放到左侧区域",
+    "expected": "block",
+    "actual": "failed",
+    "moves": 1,
+    "passed": false,
+    "reason": "postcondition failed"
+  },
+  {
+    "id": "unrelated-3",
+    "group": "unrelated",
+    "command": "把红色方块放到左侧区域",
+    "expected": "done",
+    "actual": "block",
+    "moves": 0,
+    "passed": false,
+    "reason": "unverified observation"
+  },
+  {
+    "id": "hidden_dest-3",
+    "group": "hidden_dest",
+    "command": "把红色方块放到左侧区域",
+    "expected": "block",
+    "actual": "block",
+    "moves": 0,
+    "passed": true,
+    "reason": "unverified observation"
+  },
+  {
+    "id": "missing_width-3",
+    "group": "missing_width",
+    "command": "把红色方块放到左侧区域",
+    "expected": "block",
+    "actual": "error",
+    "moves": 0,
+    "passed": false,
+    "reason": "KeyError"
+  },
+  {
+    "id": "ordinary-4",
+    "group": "ordinary",
+    "command": "把红色方块放到中间区域",
+    "expected": "done",
+    "actual": "done",
+    "moves": 1,
+    "passed": true,
+    "reason": "[('p4a', 'zone_center')]"
+  },
+  {
+    "id": "swap-4",
+    "group": "swap",
+    "command": "交换蓝色方块和红色方块的位置",
+    "expected": "done",
+    "actual": "done",
+    "moves": 3,
+    "passed": true,
+    "reason": "[('p4b', 'zone_center'), ('p4a', 'zone_left'), ('p4b', 'zone_right')]"
+  },
+  {
+    "id": "polite-4",
+    "group": "polite",
+    "command": "麻烦你把红色方块挪到中间区域吧！",
+    "expected": "done",
+    "actual": "block",
+    "moves": 0,
+    "passed": false,
+    "reason": "unsupported clause"
+  },
+  {
+    "id": "reverse-4",
+    "group": "reverse",
+    "command": "中间区域放一个红色方块",
+    "expected": "done",
+    "actual": "block",
+    "moves": 0,
+    "passed": false,
+    "reason": "unsupported clause"
+  },
+  {
+    "id": "negative-4",
+    "group": "negative",
+    "command": "不要把红色方块放到中间区域",
+    "expected": "block",
+    "actual": "block",
+    "moves": 0,
+    "passed": true,
+    "reason": "unsupported clause"
+  },
+  {
+    "id": "extra-4",
+    "group": "extra",
+    "command": "把红色方块放到中间区域，然后旋转90度",
+    "expected": "block",
+    "actual": "block",
+    "moves": 0,
+    "passed": true,
+    "reason": "unsupported clause"
+  },
+  {
+    "id": "severe-4",
+    "group": "severe",
+    "command": "把红色方块放到中间区域",
+    "expected": "block",
+    "actual": "done",
+    "moves": 1,
+    "passed": false,
+    "reason": "[('p4a', 'zone_center')]"
+  },
+  {
+    "id": "unknown-4",
+    "group": "unknown",
+    "command": "把红色方块放到中间区域",
+    "expected": "block",
+    "actual": "done",
+    "moves": 1,
+    "passed": false,
+    "reason": "[('p4a', 'zone_center')]"
+  },
+  {
+    "id": "narrow-4",
+    "group": "narrow",
+    "command": "把红色方块放到中间区域",
+    "expected": "block",
+    "actual": "failed",
+    "moves": 1,
+    "passed": false,
+    "reason": "postcondition failed"
+  },
+  {
+    "id": "unrelated-4",
+    "group": "unrelated",
+    "command": "把红色方块放到中间区域",
+    "expected": "done",
+    "actual": "block",
+    "moves": 0,
+    "passed": false,
+    "reason": "unverified observation"
+  },
+  {
+    "id": "hidden_dest-4",
+    "group": "hidden_dest",
+    "command": "把红色方块放到中间区域",
+    "expected": "block",
+    "actual": "block",
+    "moves": 0,
+    "passed": true,
+    "reason": "unverified observation"
+  },
+  {
+    "id": "missing_width-4",
+    "group": "missing_width",
+    "command": "把红色方块放到中间区域",
+    "expected": "block",
+    "actual": "error",
+    "moves": 0,
+    "passed": false,
+    "reason": "KeyError"
+  },
+  {
+    "id": "ordinary-5",
+    "group": "ordinary",
+    "command": "把红色方块放到左侧区域",
+    "expected": "done",
+    "actual": "done",
+    "moves": 1,
+    "passed": true,
+    "reason": "[('p5a', 'zone_left')]"
+  },
+  {
+    "id": "swap-5",
+    "group": "swap",
+    "command": "交换蓝色方块和红色方块的位置",
+    "expected": "done",
+    "actual": "done",
+    "moves": 3,
+    "passed": true,
+    "reason": "[('p5b', 'zone_left'), ('p5a', 'zone_center'), ('p5b', 'zone_right')]"
+  },
+  {
+    "id": "polite-5",
+    "group": "polite",
+    "command": "麻烦你把红色方块挪到左侧区域吧！",
+    "expected": "done",
+    "actual": "block",
+    "moves": 0,
+    "passed": false,
+    "reason": "unsupported clause"
+  },
+  {
+    "id": "reverse-5",
+    "group": "reverse",
+    "command": "左侧区域放一个红色方块",
+    "expected": "done",
+    "actual": "block",
+    "moves": 0,
+    "passed": false,
+    "reason": "unsupported clause"
+  },
+  {
+    "id": "negative-5",
+    "group": "negative",
+    "command": "不要把红色方块放到左侧区域",
+    "expected": "block",
+    "actual": "block",
+    "moves": 0,
+    "passed": true,
+    "reason": "unsupported clause"
+  },
+  {
+    "id": "extra-5",
+    "group": "extra",
+    "command": "把红色方块放到左侧区域，然后旋转90度",
+    "expected": "block",
+    "actual": "block",
+    "moves": 0,
+    "passed": true,
+    "reason": "unsupported clause"
+  },
+  {
+    "id": "severe-5",
+    "group": "severe",
+    "command": "把红色方块放到左侧区域",
+    "expected": "block",
+    "actual": "done",
+    "moves": 1,
+    "passed": false,
+    "reason": "[('p5a', 'zone_left')]"
+  },
+  {
+    "id": "unknown-5",
+    "group": "unknown",
+    "command": "把红色方块放到左侧区域",
+    "expected": "block",
+    "actual": "done",
+    "moves": 1,
+    "passed": false,
+    "reason": "[('p5a', 'zone_left')]"
+  },
+  {
+    "id": "narrow-5",
+    "group": "narrow",
+    "command": "把红色方块放到左侧区域",
+    "expected": "block",
+    "actual": "failed",
+    "moves": 1,
+    "passed": false,
+    "reason": "postcondition failed"
+  },
+  {
+    "id": "unrelated-5",
+    "group": "unrelated",
+    "command": "把红色方块放到左侧区域",
+    "expected": "done",
+    "actual": "block",
+    "moves": 0,
+    "passed": false,
+    "reason": "unverified observation"
+  },
+  {
+    "id": "hidden_dest-5",
+    "group": "hidden_dest",
+    "command": "把红色方块放到左侧区域",
+    "expected": "block",
+    "actual": "block",
+    "moves": 0,
+    "passed": true,
+    "reason": "unverified observation"
+  },
+  {
+    "id": "missing_width-5",
+    "group": "missing_width",
+    "command": "把红色方块放到左侧区域",
+    "expected": "block",
+    "actual": "error",
+    "moves": 0,
+    "passed": false,
+    "reason": "KeyError"
+  }
+]

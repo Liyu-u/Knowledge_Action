@@ -5,7 +5,9 @@ COLORS={"红":"red","蓝":"blue","绿":"green"}
 AREAS={"左侧":"zone_left","中间":"zone_center","右侧":"zone_right"}
 BLOCK=r"(?:[红蓝绿]色|左边的|右边的)?方块"
 ZONE=r"(?:左侧|中间|右侧)区域"
-MOVE=rf"(?:请)?(?:把|将)({BLOCK})(?:放到|搬到|移动到|移至)({ZONE})"
+PREFIX=r"(?:麻烦你|请你|请)?"
+MOVE=rf"{PREFIX}(?:把|将)({BLOCK})(?:放到|搬到|移动到|移至|挪到|移到)({ZONE})"
+DEST_FIRST=rf"{PREFIX}(?:在)?({ZONE})(?:放|放置|摆放)(?:一个|一块)({BLOCK})"
 
 
 def understand(text,state):
@@ -29,7 +31,7 @@ def understand(text,state):
             raise ValueError("unknown region")
         return key
 
-    text=text.strip().rstrip("。")
+    text=text.strip().rstrip("。！!").removesuffix("吧")
     swap=re.fullmatch(rf"交换({BLOCK})和({BLOCK})的位置",text)
     if swap:
         a,b=map(resolve,swap.groups())
@@ -45,9 +47,14 @@ def understand(text,state):
     goals=[]
     for clause in clauses:
         move=re.fullmatch(MOVE,clause)
-        if not move:
-            raise ValueError("unsupported clause")
-        goals.append({resolve(move[1]):zone(move[2])})
+        if move:
+            obj,dest=move.groups()
+        else:
+            reverse=re.fullmatch(DEST_FIRST,clause)
+            if not reverse:
+                raise ValueError("unsupported clause")
+            dest,obj=reverse.groups()
+        goals.append({resolve(obj):zone(dest)})
     if len(set().union(*goals))!=len(goals):
         raise ValueError("conflicting targets")
     return goals

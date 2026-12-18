@@ -35,7 +35,7 @@ def search(state, goals, limit=2000):
             if not blocks[obj]["movable"]:
                 continue
             for dest in slots:
-                if dest in layout:
+                if dest in layout or dest not in blocks[obj]["fits"]:
                     continue
                 updated=tuple(dest if name==obj else positions[name] for name in names)
                 queue.append((updated,index,path+[(obj,dest)]))
