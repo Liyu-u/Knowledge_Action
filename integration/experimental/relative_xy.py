@@ -100,7 +100,8 @@ def preview(text, model, scene, axis, right_sign, *, landing=None):
             from .landing_xy import assess_landing
             result = assess_landing(scene, a, b, axis, sign, gap, **landing)
             if result["status"] == "candidate":
-                result.update(target=a, reference=b)
+                result.update(target=a, reference=b,
+                              relation=dict(axis=axis, sign=sign, gap_m=gap))
             return result
         xy = propose(obj, ref, axis, sign, gap)
         return {"status":"candidate", "target":a, "reference":b, "xy":xy}

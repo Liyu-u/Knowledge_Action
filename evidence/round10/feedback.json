@@ -1,0 +1,144 @@
+[
+  {
+    "id": "correct",
+    "expected": "verified",
+    "result": {
+      "status": "verified",
+      "gap_m": 0.020000000000000004,
+      "observations": [
+        "frame-1",
+        "frame-2",
+        "frame-3"
+      ]
+    },
+    "passed": true
+  },
+  {
+    "id": "wrong_side",
+    "expected": "failed",
+    "result": {
+      "status": "failed",
+      "reason": "实际方向或边缘间距不符合指令",
+      "gap_m": -0.12000000000000001
+    },
+    "passed": true
+  },
+  {
+    "id": "wrong_gap",
+    "expected": "failed",
+    "result": {
+      "status": "failed",
+      "reason": "实际方向或边缘间距不符合指令",
+      "gap_m": 0.039999999999999994
+    },
+    "passed": true
+  },
+  {
+    "id": "drift",
+    "expected": "failed",
+    "result": {
+      "status": "failed",
+      "reason": "放置后的物体仍在移动"
+    },
+    "passed": true
+  },
+  {
+    "id": "object_disturbed",
+    "expected": "failed",
+    "result": {
+      "status": "failed",
+      "reason": "其他物体或参照物发生移动"
+    },
+    "passed": true
+  },
+  {
+    "id": "reference_moved",
+    "expected": "failed",
+    "result": {
+      "status": "failed",
+      "reason": "其他物体或参照物发生移动"
+    },
+    "passed": true
+  },
+  {
+    "id": "floating",
+    "expected": "failed",
+    "result": {
+      "status": "failed",
+      "reason": "物体底面与桌面高度不符"
+    },
+    "passed": true
+  },
+  {
+    "id": "stale",
+    "expected": "unverified",
+    "result": {
+      "status": "unverified",
+      "reason": "缺少独立且有序的观测"
+    },
+    "passed": true
+  },
+  {
+    "id": "other_world",
+    "expected": "unverified",
+    "result": {
+      "status": "unverified",
+      "reason": "场景或执行实例不一致"
+    },
+    "passed": true
+  },
+  {
+    "id": "occluded",
+    "expected": "unverified",
+    "result": {
+      "status": "unverified",
+      "reason": "相关位置或其他物体被遮挡"
+    },
+    "passed": true
+  },
+  {
+    "id": "wrong_receipt",
+    "expected": "unverified",
+    "result": {
+      "status": "unverified",
+      "reason": "回执未与放置任务匹配"
+    },
+    "passed": true
+  },
+  {
+    "id": "no_release",
+    "expected": "unverified",
+    "result": {
+      "status": "unverified",
+      "reason": "回执未与放置任务匹配"
+    },
+    "passed": true
+  },
+  {
+    "id": "safe_stop",
+    "expected": "failed",
+    "result": {
+      "status": "failed",
+      "reason": "动作执行失败或发生安全事件"
+    },
+    "passed": true
+  },
+  {
+    "id": "identity_change",
+    "expected": "unverified",
+    "result": {
+      "status": "unverified",
+      "reason": "物体身份或尺寸发生变化"
+    },
+    "passed": true
+  },
+  {
+    "id": "different_clock",
+    "expected": "unverified",
+    "result": {
+      "status": "unverified",
+      "reason": "观测来源不一致"
+    },
+    "passed": true
+  }
+]
