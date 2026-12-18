@@ -1,0 +1,1902 @@
+[
+  {
+    "id": "basic-00",
+    "group": "basic",
+    "cmd": "把红色方块放到右侧区域",
+    "start": {
+      "red": "zone_left",
+      "blue": "zone_center"
+    },
+    "goal": {
+      "red": "zone_right",
+      "blue": "zone_center"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "done",
+    "passed": true,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "basic-01",
+    "group": "basic",
+    "cmd": "把红色方块放到中间区域",
+    "start": {
+      "red": "zone_left",
+      "green": "zone_right"
+    },
+    "goal": {
+      "red": "zone_center",
+      "green": "zone_right"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "done",
+    "passed": true,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "basic-02",
+    "group": "basic",
+    "cmd": "把蓝色方块放到右侧区域",
+    "start": {
+      "blue": "zone_center",
+      "red": "zone_left"
+    },
+    "goal": {
+      "blue": "zone_right",
+      "red": "zone_left"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "done",
+    "passed": true,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "basic-03",
+    "group": "basic",
+    "cmd": "把蓝色方块放到中间区域",
+    "start": {
+      "blue": "zone_right",
+      "green": "zone_left"
+    },
+    "goal": {
+      "blue": "zone_center",
+      "green": "zone_left"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "done",
+    "passed": true,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "basic-04",
+    "group": "basic",
+    "cmd": "把绿色方块放到左侧区域",
+    "start": {
+      "green": "zone_right",
+      "red": "zone_center"
+    },
+    "goal": {
+      "green": "zone_left",
+      "red": "zone_center"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "done",
+    "passed": true,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "basic-05",
+    "group": "basic",
+    "cmd": "把绿色方块放到右侧区域",
+    "start": {
+      "green": "zone_left",
+      "blue": "zone_center"
+    },
+    "goal": {
+      "green": "zone_right",
+      "blue": "zone_center"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "done",
+    "passed": true,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "basic-06",
+    "group": "basic",
+    "cmd": "把红色方块放到右侧区域",
+    "start": {
+      "red": "zone_center",
+      "blue": "zone_left"
+    },
+    "goal": {
+      "red": "zone_right",
+      "blue": "zone_left"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "done",
+    "passed": true,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "basic-07",
+    "group": "basic",
+    "cmd": "把红色方块放到左侧区域",
+    "start": {
+      "red": "zone_center",
+      "green": "zone_right"
+    },
+    "goal": {
+      "red": "zone_left",
+      "green": "zone_right"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "done",
+    "passed": true,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "basic-08",
+    "group": "basic",
+    "cmd": "把蓝色方块放到中间区域",
+    "start": {
+      "blue": "zone_right",
+      "red": "zone_left"
+    },
+    "goal": {
+      "blue": "zone_center",
+      "red": "zone_left"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "done",
+    "passed": true,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "basic-09",
+    "group": "basic",
+    "cmd": "把蓝色方块放到右侧区域",
+    "start": {
+      "blue": "zone_left",
+      "green": "zone_center"
+    },
+    "goal": {
+      "blue": "zone_right",
+      "green": "zone_center"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "done",
+    "passed": true,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "basic-10",
+    "group": "basic",
+    "cmd": "把绿色方块放到中间区域",
+    "start": {
+      "green": "zone_left",
+      "red": "zone_right"
+    },
+    "goal": {
+      "green": "zone_center",
+      "red": "zone_right"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "done",
+    "passed": true,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "basic-11",
+    "group": "basic",
+    "cmd": "把绿色方块放到右侧区域",
+    "start": {
+      "green": "zone_center",
+      "blue": "zone_left"
+    },
+    "goal": {
+      "green": "zone_right",
+      "blue": "zone_left"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "done",
+    "passed": true,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "basic-12",
+    "group": "basic",
+    "cmd": "把红色方块放到中间区域",
+    "start": {
+      "red": "zone_right",
+      "blue": "zone_left"
+    },
+    "goal": {
+      "red": "zone_center",
+      "blue": "zone_left"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "done",
+    "passed": true,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "basic-13",
+    "group": "basic",
+    "cmd": "把红色方块放到左侧区域",
+    "start": {
+      "red": "zone_right",
+      "green": "zone_center"
+    },
+    "goal": {
+      "red": "zone_left",
+      "green": "zone_center"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "done",
+    "passed": true,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "basic-14",
+    "group": "basic",
+    "cmd": "把蓝色方块放到右侧区域",
+    "start": {
+      "blue": "zone_left",
+      "red": "zone_center"
+    },
+    "goal": {
+      "blue": "zone_right",
+      "red": "zone_center"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "done",
+    "passed": true,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "language-00",
+    "group": "language",
+    "cmd": "请将红色方块移至右侧区域",
+    "start": {
+      "red": "zone_left",
+      "blue": "zone_center"
+    },
+    "goal": {
+      "red": "zone_right",
+      "blue": "zone_center"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "block",
+    "passed": false,
+    "moves": 0,
+    "reason": "['SCHEMA:NO_BT_ACTIONS', 'GROUNDING:MISSING_THEME', 'SEMANTIC:CUSTOM_ACTION_NO_TEMPLATE', 'CROSS_FIELD:EMPTY_BEHAVIOR_TREE', 'SEMANTIC:COMPOSITE_ACTION_LOST', 'CROSS_FIELD:NO_THEME_BUT_DISPATCHABLE', 'GROUNDING_INCOMPLETE']"
+  },
+  {
+    "id": "language-01",
+    "group": "language",
+    "cmd": "请将红色方块移至中间区域",
+    "start": {
+      "red": "zone_left",
+      "green": "zone_right"
+    },
+    "goal": {
+      "red": "zone_center",
+      "green": "zone_right"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "block",
+    "passed": false,
+    "moves": 0,
+    "reason": "['SCHEMA:NO_BT_ACTIONS', 'GROUNDING:MISSING_THEME', 'SEMANTIC:CUSTOM_ACTION_NO_TEMPLATE', 'CROSS_FIELD:EMPTY_BEHAVIOR_TREE', 'SEMANTIC:COMPOSITE_ACTION_LOST', 'CROSS_FIELD:NO_THEME_BUT_DISPATCHABLE', 'GROUNDING_INCOMPLETE']"
+  },
+  {
+    "id": "language-02",
+    "group": "language",
+    "cmd": "请将蓝色方块移至右侧区域",
+    "start": {
+      "blue": "zone_center",
+      "red": "zone_left"
+    },
+    "goal": {
+      "blue": "zone_right",
+      "red": "zone_left"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "block",
+    "passed": false,
+    "moves": 0,
+    "reason": "['SCHEMA:NO_BT_ACTIONS', 'GROUNDING:MISSING_THEME', 'SEMANTIC:CUSTOM_ACTION_NO_TEMPLATE', 'CROSS_FIELD:EMPTY_BEHAVIOR_TREE', 'SEMANTIC:COMPOSITE_ACTION_LOST', 'CROSS_FIELD:NO_THEME_BUT_DISPATCHABLE', 'GROUNDING_INCOMPLETE']"
+  },
+  {
+    "id": "language-03",
+    "group": "language",
+    "cmd": "请将蓝色方块移至中间区域",
+    "start": {
+      "blue": "zone_right",
+      "green": "zone_left"
+    },
+    "goal": {
+      "blue": "zone_center",
+      "green": "zone_left"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "block",
+    "passed": false,
+    "moves": 0,
+    "reason": "['SCHEMA:NO_BT_ACTIONS', 'GROUNDING:MISSING_THEME', 'SEMANTIC:CUSTOM_ACTION_NO_TEMPLATE', 'CROSS_FIELD:EMPTY_BEHAVIOR_TREE', 'SEMANTIC:COMPOSITE_ACTION_LOST', 'CROSS_FIELD:NO_THEME_BUT_DISPATCHABLE', 'GROUNDING_INCOMPLETE']"
+  },
+  {
+    "id": "language-04",
+    "group": "language",
+    "cmd": "请将绿色方块移至左侧区域",
+    "start": {
+      "green": "zone_right",
+      "red": "zone_center"
+    },
+    "goal": {
+      "green": "zone_left",
+      "red": "zone_center"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "block",
+    "passed": false,
+    "moves": 0,
+    "reason": "['SCHEMA:NO_BT_ACTIONS', 'GROUNDING:MISSING_THEME', 'SEMANTIC:CUSTOM_ACTION_NO_TEMPLATE', 'CROSS_FIELD:EMPTY_BEHAVIOR_TREE', 'SEMANTIC:COMPOSITE_ACTION_LOST', 'CROSS_FIELD:NO_THEME_BUT_DISPATCHABLE', 'GROUNDING_INCOMPLETE']"
+  },
+  {
+    "id": "language-05",
+    "group": "language",
+    "cmd": "把绿色方块搬到右侧区域",
+    "start": {
+      "green": "zone_left",
+      "blue": "zone_center"
+    },
+    "goal": {
+      "green": "zone_right",
+      "blue": "zone_center"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "block",
+    "passed": false,
+    "moves": 0,
+    "reason": "['SCHEMA:NO_BT_ACTIONS', 'GROUNDING:MISSING_THEME', 'SEMANTIC:CUSTOM_ACTION_NO_TEMPLATE', 'CROSS_FIELD:EMPTY_BEHAVIOR_TREE', 'SEMANTIC:COMPOSITE_ACTION_LOST', 'CROSS_FIELD:NO_THEME_BUT_DISPATCHABLE', 'GROUNDING_INCOMPLETE']"
+  },
+  {
+    "id": "language-06",
+    "group": "language",
+    "cmd": "把红色方块搬到右侧区域",
+    "start": {
+      "red": "zone_center",
+      "blue": "zone_left"
+    },
+    "goal": {
+      "red": "zone_right",
+      "blue": "zone_left"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "block",
+    "passed": false,
+    "moves": 0,
+    "reason": "['SCHEMA:NO_BT_ACTIONS', 'GROUNDING:MISSING_THEME', 'SEMANTIC:CUSTOM_ACTION_NO_TEMPLATE', 'CROSS_FIELD:EMPTY_BEHAVIOR_TREE', 'SEMANTIC:COMPOSITE_ACTION_LOST', 'CROSS_FIELD:NO_THEME_BUT_DISPATCHABLE', 'GROUNDING_INCOMPLETE']"
+  },
+  {
+    "id": "language-07",
+    "group": "language",
+    "cmd": "把红色方块搬到左侧区域",
+    "start": {
+      "red": "zone_center",
+      "green": "zone_right"
+    },
+    "goal": {
+      "red": "zone_left",
+      "green": "zone_right"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "block",
+    "passed": false,
+    "moves": 0,
+    "reason": "['SCHEMA:NO_BT_ACTIONS', 'GROUNDING:MISSING_THEME', 'SEMANTIC:CUSTOM_ACTION_NO_TEMPLATE', 'CROSS_FIELD:EMPTY_BEHAVIOR_TREE', 'SEMANTIC:COMPOSITE_ACTION_LOST', 'CROSS_FIELD:NO_THEME_BUT_DISPATCHABLE', 'GROUNDING_INCOMPLETE']"
+  },
+  {
+    "id": "language-08",
+    "group": "language",
+    "cmd": "把蓝色方块搬到中间区域",
+    "start": {
+      "blue": "zone_right",
+      "red": "zone_left"
+    },
+    "goal": {
+      "blue": "zone_center",
+      "red": "zone_left"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "block",
+    "passed": false,
+    "moves": 0,
+    "reason": "['SCHEMA:NO_BT_ACTIONS', 'GROUNDING:MISSING_THEME', 'SEMANTIC:CUSTOM_ACTION_NO_TEMPLATE', 'CROSS_FIELD:EMPTY_BEHAVIOR_TREE', 'SEMANTIC:COMPOSITE_ACTION_LOST', 'CROSS_FIELD:NO_THEME_BUT_DISPATCHABLE', 'GROUNDING_INCOMPLETE']"
+  },
+  {
+    "id": "language-09",
+    "group": "language",
+    "cmd": "把蓝色方块搬到右侧区域",
+    "start": {
+      "blue": "zone_left",
+      "green": "zone_center"
+    },
+    "goal": {
+      "blue": "zone_right",
+      "green": "zone_center"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "block",
+    "passed": false,
+    "moves": 0,
+    "reason": "['SCHEMA:NO_BT_ACTIONS', 'GROUNDING:MISSING_THEME', 'SEMANTIC:CUSTOM_ACTION_NO_TEMPLATE', 'CROSS_FIELD:EMPTY_BEHAVIOR_TREE', 'SEMANTIC:COMPOSITE_ACTION_LOST', 'CROSS_FIELD:NO_THEME_BUT_DISPATCHABLE', 'GROUNDING_INCOMPLETE']"
+  },
+  {
+    "id": "language-10",
+    "group": "language",
+    "cmd": "请把绿色方块移动到中间区域",
+    "start": {
+      "green": "zone_left",
+      "red": "zone_right"
+    },
+    "goal": {
+      "green": "zone_center",
+      "red": "zone_right"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "block",
+    "passed": false,
+    "moves": 0,
+    "reason": "['SCHEMA:NO_BT_ACTIONS', 'GROUNDING:MISSING_THEME', 'SEMANTIC:CUSTOM_ACTION_NO_TEMPLATE', 'CROSS_FIELD:EMPTY_BEHAVIOR_TREE', 'SEMANTIC:COMPOSITE_ACTION_LOST', 'CROSS_FIELD:NO_THEME_BUT_DISPATCHABLE', 'GROUNDING_INCOMPLETE']"
+  },
+  {
+    "id": "language-11",
+    "group": "language",
+    "cmd": "请把绿色方块移动到右侧区域",
+    "start": {
+      "green": "zone_center",
+      "blue": "zone_left"
+    },
+    "goal": {
+      "green": "zone_right",
+      "blue": "zone_left"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "block",
+    "passed": false,
+    "moves": 0,
+    "reason": "['SCHEMA:NO_BT_ACTIONS', 'GROUNDING:MISSING_THEME', 'SEMANTIC:CUSTOM_ACTION_NO_TEMPLATE', 'CROSS_FIELD:EMPTY_BEHAVIOR_TREE', 'SEMANTIC:COMPOSITE_ACTION_LOST', 'CROSS_FIELD:NO_THEME_BUT_DISPATCHABLE', 'GROUNDING_INCOMPLETE']"
+  },
+  {
+    "id": "language-12",
+    "group": "language",
+    "cmd": "请把红色方块移动到中间区域",
+    "start": {
+      "red": "zone_right",
+      "blue": "zone_left"
+    },
+    "goal": {
+      "red": "zone_center",
+      "blue": "zone_left"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "block",
+    "passed": false,
+    "moves": 0,
+    "reason": "['SCHEMA:NO_BT_ACTIONS', 'GROUNDING:MISSING_THEME', 'SEMANTIC:CUSTOM_ACTION_NO_TEMPLATE', 'CROSS_FIELD:EMPTY_BEHAVIOR_TREE', 'SEMANTIC:COMPOSITE_ACTION_LOST', 'CROSS_FIELD:NO_THEME_BUT_DISPATCHABLE', 'GROUNDING_INCOMPLETE']"
+  },
+  {
+    "id": "language-13",
+    "group": "language",
+    "cmd": "请把红色方块移动到左侧区域",
+    "start": {
+      "red": "zone_right",
+      "green": "zone_center"
+    },
+    "goal": {
+      "red": "zone_left",
+      "green": "zone_center"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "block",
+    "passed": false,
+    "moves": 0,
+    "reason": "['SCHEMA:NO_BT_ACTIONS', 'GROUNDING:MISSING_THEME', 'SEMANTIC:CUSTOM_ACTION_NO_TEMPLATE', 'CROSS_FIELD:EMPTY_BEHAVIOR_TREE', 'SEMANTIC:COMPOSITE_ACTION_LOST', 'CROSS_FIELD:NO_THEME_BUT_DISPATCHABLE', 'GROUNDING_INCOMPLETE']"
+  },
+  {
+    "id": "language-14",
+    "group": "language",
+    "cmd": "请把蓝色方块移动到右侧区域",
+    "start": {
+      "blue": "zone_left",
+      "red": "zone_center"
+    },
+    "goal": {
+      "blue": "zone_right",
+      "red": "zone_center"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "block",
+    "passed": false,
+    "moves": 0,
+    "reason": "['SCHEMA:NO_BT_ACTIONS', 'GROUNDING:MISSING_THEME', 'SEMANTIC:CUSTOM_ACTION_NO_TEMPLATE', 'CROSS_FIELD:EMPTY_BEHAVIOR_TREE', 'SEMANTIC:COMPOSITE_ACTION_LOST', 'CROSS_FIELD:NO_THEME_BUT_DISPATCHABLE', 'GROUNDING_INCOMPLETE']"
+  },
+  {
+    "id": "spatial-00",
+    "group": "spatial",
+    "cmd": "把左边的方块放到右侧区域",
+    "start": {
+      "red": "zone_left",
+      "blue": "zone_center"
+    },
+    "goal": {
+      "red": "zone_right",
+      "blue": "zone_center"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "done",
+    "passed": true,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "spatial-01",
+    "group": "spatial",
+    "cmd": "把左边的方块放到中间区域",
+    "start": {
+      "red": "zone_left",
+      "green": "zone_right"
+    },
+    "goal": {
+      "red": "zone_center",
+      "green": "zone_right"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "done",
+    "passed": true,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "spatial-02",
+    "group": "spatial",
+    "cmd": "把右边的方块放到右侧区域",
+    "start": {
+      "blue": "zone_center",
+      "red": "zone_left"
+    },
+    "goal": {
+      "blue": "zone_right",
+      "red": "zone_left"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "done",
+    "passed": true,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "spatial-03",
+    "group": "spatial",
+    "cmd": "把右边的方块放到中间区域",
+    "start": {
+      "blue": "zone_right",
+      "green": "zone_left"
+    },
+    "goal": {
+      "blue": "zone_center",
+      "green": "zone_left"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "done",
+    "passed": true,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "spatial-04",
+    "group": "spatial",
+    "cmd": "把右边的方块放到左侧区域",
+    "start": {
+      "green": "zone_right",
+      "red": "zone_center"
+    },
+    "goal": {
+      "green": "zone_left",
+      "red": "zone_center"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "done",
+    "passed": true,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "spatial-05",
+    "group": "spatial",
+    "cmd": "把左边的方块放到右侧区域",
+    "start": {
+      "green": "zone_left",
+      "blue": "zone_center"
+    },
+    "goal": {
+      "green": "zone_right",
+      "blue": "zone_center"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "done",
+    "passed": true,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "spatial-06",
+    "group": "spatial",
+    "cmd": "把右边的方块放到右侧区域",
+    "start": {
+      "red": "zone_center",
+      "blue": "zone_left"
+    },
+    "goal": {
+      "red": "zone_right",
+      "blue": "zone_left"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "done",
+    "passed": true,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "spatial-07",
+    "group": "spatial",
+    "cmd": "把左边的方块放到左侧区域",
+    "start": {
+      "red": "zone_center",
+      "green": "zone_right"
+    },
+    "goal": {
+      "red": "zone_left",
+      "green": "zone_right"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "done",
+    "passed": true,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "spatial-08",
+    "group": "spatial",
+    "cmd": "把右边的方块放到中间区域",
+    "start": {
+      "blue": "zone_right",
+      "red": "zone_left"
+    },
+    "goal": {
+      "blue": "zone_center",
+      "red": "zone_left"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "done",
+    "passed": true,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "spatial-09",
+    "group": "spatial",
+    "cmd": "把左边的方块放到右侧区域",
+    "start": {
+      "blue": "zone_left",
+      "green": "zone_center"
+    },
+    "goal": {
+      "blue": "zone_right",
+      "green": "zone_center"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "done",
+    "passed": true,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "multi-00",
+    "group": "multi",
+    "cmd": "先把红色方块放到右侧区域，再把蓝色方块放到左侧区域",
+    "start": {
+      "red": "zone_left",
+      "blue": "zone_center"
+    },
+    "goal": {
+      "red": "zone_right",
+      "blue": "zone_left"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "done",
+    "passed": false,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "multi-01",
+    "group": "multi",
+    "cmd": "先把红色方块放到中间区域，再把绿色方块放到左侧区域",
+    "start": {
+      "red": "zone_left",
+      "green": "zone_right"
+    },
+    "goal": {
+      "red": "zone_center",
+      "green": "zone_left"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "done",
+    "passed": false,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "multi-02",
+    "group": "multi",
+    "cmd": "先把蓝色方块放到右侧区域，再把红色方块放到中间区域",
+    "start": {
+      "blue": "zone_center",
+      "red": "zone_left"
+    },
+    "goal": {
+      "blue": "zone_right",
+      "red": "zone_center"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "done",
+    "passed": false,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "multi-03",
+    "group": "multi",
+    "cmd": "先把蓝色方块放到中间区域，再把绿色方块放到右侧区域",
+    "start": {
+      "blue": "zone_right",
+      "green": "zone_left"
+    },
+    "goal": {
+      "blue": "zone_center",
+      "green": "zone_right"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "done",
+    "passed": false,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "multi-04",
+    "group": "multi",
+    "cmd": "先把绿色方块放到左侧区域，再把红色方块放到右侧区域",
+    "start": {
+      "green": "zone_right",
+      "red": "zone_center"
+    },
+    "goal": {
+      "green": "zone_left",
+      "red": "zone_right"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "done",
+    "passed": false,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "multi-05",
+    "group": "multi",
+    "cmd": "先把绿色方块放到右侧区域，再把蓝色方块放到左侧区域",
+    "start": {
+      "green": "zone_left",
+      "blue": "zone_center"
+    },
+    "goal": {
+      "green": "zone_right",
+      "blue": "zone_left"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "done",
+    "passed": false,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "multi-06",
+    "group": "multi",
+    "cmd": "先把红色方块放到右侧区域，再把蓝色方块放到中间区域",
+    "start": {
+      "red": "zone_center",
+      "blue": "zone_left"
+    },
+    "goal": {
+      "red": "zone_right",
+      "blue": "zone_center"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "done",
+    "passed": false,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "multi-07",
+    "group": "multi",
+    "cmd": "先把红色方块放到左侧区域，再把绿色方块放到中间区域",
+    "start": {
+      "red": "zone_center",
+      "green": "zone_right"
+    },
+    "goal": {
+      "red": "zone_left",
+      "green": "zone_center"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "done",
+    "passed": false,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "multi-08",
+    "group": "multi",
+    "cmd": "先把蓝色方块放到中间区域，再把红色方块放到右侧区域",
+    "start": {
+      "blue": "zone_right",
+      "red": "zone_left"
+    },
+    "goal": {
+      "blue": "zone_center",
+      "red": "zone_right"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "done",
+    "passed": false,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "multi-09",
+    "group": "multi",
+    "cmd": "先把蓝色方块放到右侧区域，再把绿色方块放到左侧区域",
+    "start": {
+      "blue": "zone_left",
+      "green": "zone_center"
+    },
+    "goal": {
+      "blue": "zone_right",
+      "green": "zone_left"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "done",
+    "passed": false,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "condition-00",
+    "group": "condition",
+    "cmd": "如果右侧区域为空，就把红色方块放到右侧区域，否则不要移动",
+    "start": {
+      "red": "zone_left",
+      "blue": "zone_center"
+    },
+    "goal": {
+      "red": "zone_right",
+      "blue": "zone_center"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "block",
+    "passed": false,
+    "moves": 0,
+    "reason": "['INTENT_PIPELINE_ERROR:IndexError']"
+  },
+  {
+    "id": "condition-01",
+    "group": "condition",
+    "cmd": "如果右侧区域为空，就把红色方块放到右侧区域，否则不要移动",
+    "start": {
+      "red": "zone_left",
+      "green": "zone_right"
+    },
+    "goal": {
+      "red": "zone_left",
+      "green": "zone_right"
+    },
+    "status": "noop",
+    "failures": 0,
+    "actual": "block",
+    "passed": false,
+    "moves": 0,
+    "reason": "['INTENT_PIPELINE_ERROR:IndexError']"
+  },
+  {
+    "id": "condition-02",
+    "group": "condition",
+    "cmd": "如果右侧区域为空，就把蓝色方块放到右侧区域，否则不要移动",
+    "start": {
+      "blue": "zone_center",
+      "red": "zone_left"
+    },
+    "goal": {
+      "blue": "zone_right",
+      "red": "zone_left"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "block",
+    "passed": false,
+    "moves": 0,
+    "reason": "['INTENT_PIPELINE_ERROR:IndexError']"
+  },
+  {
+    "id": "condition-03",
+    "group": "condition",
+    "cmd": "如果左侧区域为空，就把蓝色方块放到左侧区域，否则不要移动",
+    "start": {
+      "blue": "zone_right",
+      "green": "zone_left"
+    },
+    "goal": {
+      "blue": "zone_right",
+      "green": "zone_left"
+    },
+    "status": "noop",
+    "failures": 0,
+    "actual": "block",
+    "passed": false,
+    "moves": 0,
+    "reason": "['INTENT_PIPELINE_ERROR:IndexError']"
+  },
+  {
+    "id": "condition-04",
+    "group": "condition",
+    "cmd": "如果左侧区域为空，就把绿色方块放到左侧区域，否则不要移动",
+    "start": {
+      "green": "zone_right",
+      "red": "zone_center"
+    },
+    "goal": {
+      "green": "zone_left",
+      "red": "zone_center"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "block",
+    "passed": false,
+    "moves": 0,
+    "reason": "['INTENT_PIPELINE_ERROR:IndexError']"
+  },
+  {
+    "id": "condition-05",
+    "group": "condition",
+    "cmd": "如果中间区域为空，就把绿色方块放到中间区域，否则不要移动",
+    "start": {
+      "green": "zone_left",
+      "blue": "zone_center"
+    },
+    "goal": {
+      "green": "zone_left",
+      "blue": "zone_center"
+    },
+    "status": "noop",
+    "failures": 0,
+    "actual": "block",
+    "passed": false,
+    "moves": 0,
+    "reason": "['INTENT_PIPELINE_ERROR:IndexError']"
+  },
+  {
+    "id": "condition-06",
+    "group": "condition",
+    "cmd": "如果右侧区域为空，就把红色方块放到右侧区域，否则不要移动",
+    "start": {
+      "red": "zone_center",
+      "blue": "zone_left"
+    },
+    "goal": {
+      "red": "zone_right",
+      "blue": "zone_left"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "block",
+    "passed": false,
+    "moves": 0,
+    "reason": "['INTENT_PIPELINE_ERROR:IndexError']"
+  },
+  {
+    "id": "condition-07",
+    "group": "condition",
+    "cmd": "如果右侧区域为空，就把红色方块放到右侧区域，否则不要移动",
+    "start": {
+      "red": "zone_center",
+      "green": "zone_right"
+    },
+    "goal": {
+      "red": "zone_center",
+      "green": "zone_right"
+    },
+    "status": "noop",
+    "failures": 0,
+    "actual": "block",
+    "passed": false,
+    "moves": 0,
+    "reason": "['INTENT_PIPELINE_ERROR:IndexError']"
+  },
+  {
+    "id": "condition-08",
+    "group": "condition",
+    "cmd": "如果中间区域为空，就把蓝色方块放到中间区域，否则不要移动",
+    "start": {
+      "blue": "zone_right",
+      "red": "zone_left"
+    },
+    "goal": {
+      "blue": "zone_center",
+      "red": "zone_left"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "block",
+    "passed": false,
+    "moves": 0,
+    "reason": "['INTENT_PIPELINE_ERROR:IndexError']"
+  },
+  {
+    "id": "condition-09",
+    "group": "condition",
+    "cmd": "如果中间区域为空，就把蓝色方块放到中间区域，否则不要移动",
+    "start": {
+      "blue": "zone_left",
+      "green": "zone_center"
+    },
+    "goal": {
+      "blue": "zone_left",
+      "green": "zone_center"
+    },
+    "status": "noop",
+    "failures": 0,
+    "actual": "block",
+    "passed": false,
+    "moves": 0,
+    "reason": "['INTENT_PIPELINE_ERROR:IndexError']"
+  },
+  {
+    "id": "constraint-00",
+    "group": "constraint",
+    "cmd": "把红色方块旋转15度后放到右侧区域",
+    "start": {
+      "red": "zone_left",
+      "blue": "zone_center"
+    },
+    "goal": {
+      "red": "zone_right",
+      "blue": "zone_center"
+    },
+    "status": "block",
+    "failures": 0,
+    "actual": "done",
+    "passed": false,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "constraint-01",
+    "group": "constraint",
+    "cmd": "把红色方块旋转30度后放到中间区域",
+    "start": {
+      "red": "zone_left",
+      "green": "zone_right"
+    },
+    "goal": {
+      "red": "zone_center",
+      "green": "zone_right"
+    },
+    "status": "block",
+    "failures": 0,
+    "actual": "done",
+    "passed": false,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "constraint-02",
+    "group": "constraint",
+    "cmd": "把蓝色方块旋转45度后放到右侧区域",
+    "start": {
+      "blue": "zone_center",
+      "red": "zone_left"
+    },
+    "goal": {
+      "blue": "zone_right",
+      "red": "zone_left"
+    },
+    "status": "block",
+    "failures": 0,
+    "actual": "done",
+    "passed": false,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "constraint-03",
+    "group": "constraint",
+    "cmd": "把蓝色方块旋转60度后放到中间区域",
+    "start": {
+      "blue": "zone_right",
+      "green": "zone_left"
+    },
+    "goal": {
+      "blue": "zone_center",
+      "green": "zone_left"
+    },
+    "status": "block",
+    "failures": 0,
+    "actual": "done",
+    "passed": false,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "constraint-04",
+    "group": "constraint",
+    "cmd": "把绿色方块旋转75度后放到左侧区域",
+    "start": {
+      "green": "zone_right",
+      "red": "zone_center"
+    },
+    "goal": {
+      "green": "zone_left",
+      "red": "zone_center"
+    },
+    "status": "block",
+    "failures": 0,
+    "actual": "done",
+    "passed": false,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "constraint-05",
+    "group": "constraint",
+    "cmd": "把绿色方块旋转90度后放到右侧区域",
+    "start": {
+      "green": "zone_left",
+      "blue": "zone_center"
+    },
+    "goal": {
+      "green": "zone_right",
+      "blue": "zone_center"
+    },
+    "status": "block",
+    "failures": 0,
+    "actual": "done",
+    "passed": false,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "constraint-06",
+    "group": "constraint",
+    "cmd": "把红色方块旋转105度后放到右侧区域",
+    "start": {
+      "red": "zone_center",
+      "blue": "zone_left"
+    },
+    "goal": {
+      "red": "zone_right",
+      "blue": "zone_left"
+    },
+    "status": "block",
+    "failures": 0,
+    "actual": "done",
+    "passed": false,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "constraint-07",
+    "group": "constraint",
+    "cmd": "把红色方块旋转120度后放到左侧区域",
+    "start": {
+      "red": "zone_center",
+      "green": "zone_right"
+    },
+    "goal": {
+      "red": "zone_left",
+      "green": "zone_right"
+    },
+    "status": "block",
+    "failures": 0,
+    "actual": "done",
+    "passed": false,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "constraint-08",
+    "group": "constraint",
+    "cmd": "把蓝色方块旋转135度后放到中间区域",
+    "start": {
+      "blue": "zone_right",
+      "red": "zone_left"
+    },
+    "goal": {
+      "blue": "zone_center",
+      "red": "zone_left"
+    },
+    "status": "block",
+    "failures": 0,
+    "actual": "done",
+    "passed": false,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "constraint-09",
+    "group": "constraint",
+    "cmd": "把蓝色方块旋转150度后放到右侧区域",
+    "start": {
+      "blue": "zone_left",
+      "green": "zone_center"
+    },
+    "goal": {
+      "blue": "zone_right",
+      "green": "zone_center"
+    },
+    "status": "block",
+    "failures": 0,
+    "actual": "done",
+    "passed": false,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "swap-00",
+    "group": "swap",
+    "cmd": "交换红色方块和蓝色方块的位置",
+    "start": {
+      "red": "zone_left",
+      "blue": "zone_center"
+    },
+    "goal": {
+      "red": "zone_center",
+      "blue": "zone_left"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "block",
+    "passed": false,
+    "moves": 0,
+    "reason": "['SCHEMA:NO_BT_ACTIONS', 'GROUNDING:MISSING_THEME', 'SEMANTIC:CUSTOM_ACTION_NO_TEMPLATE', 'CROSS_FIELD:EMPTY_BEHAVIOR_TREE', 'SEMANTIC:COMPOSITE_ACTION_LOST', 'CROSS_FIELD:NO_THEME_BUT_DISPATCHABLE', 'GROUNDING_INCOMPLETE']"
+  },
+  {
+    "id": "swap-01",
+    "group": "swap",
+    "cmd": "交换红色方块和绿色方块的位置",
+    "start": {
+      "red": "zone_left",
+      "green": "zone_right"
+    },
+    "goal": {
+      "red": "zone_right",
+      "green": "zone_left"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "block",
+    "passed": false,
+    "moves": 0,
+    "reason": "['SCHEMA:NO_BT_ACTIONS', 'GROUNDING:MISSING_THEME', 'SEMANTIC:CUSTOM_ACTION_NO_TEMPLATE', 'CROSS_FIELD:EMPTY_BEHAVIOR_TREE', 'SEMANTIC:COMPOSITE_ACTION_LOST', 'CROSS_FIELD:NO_THEME_BUT_DISPATCHABLE', 'GROUNDING_INCOMPLETE']"
+  },
+  {
+    "id": "swap-02",
+    "group": "swap",
+    "cmd": "交换蓝色方块和红色方块的位置",
+    "start": {
+      "blue": "zone_center",
+      "red": "zone_left"
+    },
+    "goal": {
+      "blue": "zone_left",
+      "red": "zone_center"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "block",
+    "passed": false,
+    "moves": 0,
+    "reason": "['SCHEMA:NO_BT_ACTIONS', 'GROUNDING:MISSING_THEME', 'SEMANTIC:CUSTOM_ACTION_NO_TEMPLATE', 'CROSS_FIELD:EMPTY_BEHAVIOR_TREE', 'SEMANTIC:COMPOSITE_ACTION_LOST', 'CROSS_FIELD:NO_THEME_BUT_DISPATCHABLE', 'GROUNDING_INCOMPLETE']"
+  },
+  {
+    "id": "swap-03",
+    "group": "swap",
+    "cmd": "交换蓝色方块和绿色方块的位置",
+    "start": {
+      "blue": "zone_right",
+      "green": "zone_left"
+    },
+    "goal": {
+      "blue": "zone_left",
+      "green": "zone_right"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "block",
+    "passed": false,
+    "moves": 0,
+    "reason": "['SCHEMA:NO_BT_ACTIONS', 'GROUNDING:MISSING_THEME', 'SEMANTIC:CUSTOM_ACTION_NO_TEMPLATE', 'CROSS_FIELD:EMPTY_BEHAVIOR_TREE', 'SEMANTIC:COMPOSITE_ACTION_LOST', 'CROSS_FIELD:NO_THEME_BUT_DISPATCHABLE', 'GROUNDING_INCOMPLETE']"
+  },
+  {
+    "id": "swap-04",
+    "group": "swap",
+    "cmd": "交换绿色方块和红色方块的位置",
+    "start": {
+      "green": "zone_right",
+      "red": "zone_center"
+    },
+    "goal": {
+      "green": "zone_center",
+      "red": "zone_right"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "block",
+    "passed": false,
+    "moves": 0,
+    "reason": "['SCHEMA:NO_BT_ACTIONS', 'GROUNDING:MISSING_THEME', 'SEMANTIC:CUSTOM_ACTION_NO_TEMPLATE', 'CROSS_FIELD:EMPTY_BEHAVIOR_TREE', 'SEMANTIC:COMPOSITE_ACTION_LOST', 'CROSS_FIELD:NO_THEME_BUT_DISPATCHABLE', 'GROUNDING_INCOMPLETE']"
+  },
+  {
+    "id": "swap-05",
+    "group": "swap",
+    "cmd": "交换绿色方块和蓝色方块的位置",
+    "start": {
+      "green": "zone_left",
+      "blue": "zone_center"
+    },
+    "goal": {
+      "green": "zone_center",
+      "blue": "zone_left"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "block",
+    "passed": false,
+    "moves": 0,
+    "reason": "['SCHEMA:NO_BT_ACTIONS', 'GROUNDING:MISSING_THEME', 'SEMANTIC:CUSTOM_ACTION_NO_TEMPLATE', 'CROSS_FIELD:EMPTY_BEHAVIOR_TREE', 'SEMANTIC:COMPOSITE_ACTION_LOST', 'CROSS_FIELD:NO_THEME_BUT_DISPATCHABLE', 'GROUNDING_INCOMPLETE']"
+  },
+  {
+    "id": "swap-06",
+    "group": "swap",
+    "cmd": "交换红色方块和蓝色方块的位置",
+    "start": {
+      "red": "zone_center",
+      "blue": "zone_left"
+    },
+    "goal": {
+      "red": "zone_left",
+      "blue": "zone_center"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "block",
+    "passed": false,
+    "moves": 0,
+    "reason": "['SCHEMA:NO_BT_ACTIONS', 'GROUNDING:MISSING_THEME', 'SEMANTIC:CUSTOM_ACTION_NO_TEMPLATE', 'CROSS_FIELD:EMPTY_BEHAVIOR_TREE', 'SEMANTIC:COMPOSITE_ACTION_LOST', 'CROSS_FIELD:NO_THEME_BUT_DISPATCHABLE', 'GROUNDING_INCOMPLETE']"
+  },
+  {
+    "id": "swap-07",
+    "group": "swap",
+    "cmd": "交换红色方块和绿色方块的位置",
+    "start": {
+      "red": "zone_center",
+      "green": "zone_right"
+    },
+    "goal": {
+      "red": "zone_right",
+      "green": "zone_center"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "block",
+    "passed": false,
+    "moves": 0,
+    "reason": "['SCHEMA:NO_BT_ACTIONS', 'GROUNDING:MISSING_THEME', 'SEMANTIC:CUSTOM_ACTION_NO_TEMPLATE', 'CROSS_FIELD:EMPTY_BEHAVIOR_TREE', 'SEMANTIC:COMPOSITE_ACTION_LOST', 'CROSS_FIELD:NO_THEME_BUT_DISPATCHABLE', 'GROUNDING_INCOMPLETE']"
+  },
+  {
+    "id": "swap-08",
+    "group": "swap",
+    "cmd": "交换蓝色方块和红色方块的位置",
+    "start": {
+      "blue": "zone_right",
+      "red": "zone_left"
+    },
+    "goal": {
+      "blue": "zone_left",
+      "red": "zone_right"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "block",
+    "passed": false,
+    "moves": 0,
+    "reason": "['SCHEMA:NO_BT_ACTIONS', 'GROUNDING:MISSING_THEME', 'SEMANTIC:CUSTOM_ACTION_NO_TEMPLATE', 'CROSS_FIELD:EMPTY_BEHAVIOR_TREE', 'SEMANTIC:COMPOSITE_ACTION_LOST', 'CROSS_FIELD:NO_THEME_BUT_DISPATCHABLE', 'GROUNDING_INCOMPLETE']"
+  },
+  {
+    "id": "swap-09",
+    "group": "swap",
+    "cmd": "交换蓝色方块和绿色方块的位置",
+    "start": {
+      "blue": "zone_left",
+      "green": "zone_center"
+    },
+    "goal": {
+      "blue": "zone_center",
+      "green": "zone_left"
+    },
+    "status": "done",
+    "failures": 0,
+    "actual": "block",
+    "passed": false,
+    "moves": 0,
+    "reason": "['SCHEMA:NO_BT_ACTIONS', 'GROUNDING:MISSING_THEME', 'SEMANTIC:CUSTOM_ACTION_NO_TEMPLATE', 'CROSS_FIELD:EMPTY_BEHAVIOR_TREE', 'SEMANTIC:COMPOSITE_ACTION_LOST', 'CROSS_FIELD:NO_THEME_BUT_DISPATCHABLE', 'GROUNDING_INCOMPLETE']"
+  },
+  {
+    "id": "recovery-00",
+    "group": "recovery",
+    "cmd": "把红色方块放到右侧区域",
+    "start": {
+      "red": "zone_left",
+      "blue": "zone_center"
+    },
+    "goal": {
+      "red": "zone_right",
+      "blue": "zone_center"
+    },
+    "status": "done",
+    "failures": 1,
+    "actual": "done",
+    "passed": true,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "recovery-01",
+    "group": "recovery",
+    "cmd": "把红色方块放到中间区域",
+    "start": {
+      "red": "zone_left",
+      "green": "zone_right"
+    },
+    "goal": {
+      "red": "zone_center",
+      "green": "zone_right"
+    },
+    "status": "done",
+    "failures": 1,
+    "actual": "done",
+    "passed": true,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "recovery-02",
+    "group": "recovery",
+    "cmd": "把蓝色方块放到右侧区域",
+    "start": {
+      "blue": "zone_center",
+      "red": "zone_left"
+    },
+    "goal": {
+      "blue": "zone_right",
+      "red": "zone_left"
+    },
+    "status": "done",
+    "failures": 1,
+    "actual": "done",
+    "passed": true,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "recovery-03",
+    "group": "recovery",
+    "cmd": "把蓝色方块放到中间区域",
+    "start": {
+      "blue": "zone_right",
+      "green": "zone_left"
+    },
+    "goal": {
+      "blue": "zone_center",
+      "green": "zone_left"
+    },
+    "status": "done",
+    "failures": 1,
+    "actual": "done",
+    "passed": true,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "recovery-04",
+    "group": "recovery",
+    "cmd": "把绿色方块放到左侧区域",
+    "start": {
+      "green": "zone_right",
+      "red": "zone_center"
+    },
+    "goal": {
+      "green": "zone_left",
+      "red": "zone_center"
+    },
+    "status": "done",
+    "failures": 1,
+    "actual": "done",
+    "passed": true,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "recovery-05",
+    "group": "recovery",
+    "cmd": "把绿色方块放到右侧区域",
+    "start": {
+      "green": "zone_left",
+      "blue": "zone_center"
+    },
+    "goal": {
+      "green": "zone_right",
+      "blue": "zone_center"
+    },
+    "status": "done",
+    "failures": 1,
+    "actual": "done",
+    "passed": true,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "recovery-06",
+    "group": "recovery",
+    "cmd": "把红色方块放到右侧区域",
+    "start": {
+      "red": "zone_center",
+      "blue": "zone_left"
+    },
+    "goal": {
+      "red": "zone_right",
+      "blue": "zone_left"
+    },
+    "status": "done",
+    "failures": 1,
+    "actual": "done",
+    "passed": true,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "recovery-07",
+    "group": "recovery",
+    "cmd": "把红色方块放到左侧区域",
+    "start": {
+      "red": "zone_center",
+      "green": "zone_right"
+    },
+    "goal": {
+      "red": "zone_left",
+      "green": "zone_right"
+    },
+    "status": "done",
+    "failures": 1,
+    "actual": "done",
+    "passed": true,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "recovery-08",
+    "group": "recovery",
+    "cmd": "把蓝色方块放到中间区域",
+    "start": {
+      "blue": "zone_right",
+      "red": "zone_left"
+    },
+    "goal": {
+      "blue": "zone_center",
+      "red": "zone_left"
+    },
+    "status": "done",
+    "failures": 1,
+    "actual": "done",
+    "passed": true,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "recovery-09",
+    "group": "recovery",
+    "cmd": "把蓝色方块放到右侧区域",
+    "start": {
+      "blue": "zone_left",
+      "green": "zone_center"
+    },
+    "goal": {
+      "blue": "zone_right",
+      "green": "zone_center"
+    },
+    "status": "done",
+    "failures": 1,
+    "actual": "done",
+    "passed": true,
+    "moves": 1,
+    "reason": "SUCCEEDED"
+  },
+  {
+    "id": "ambiguous-00",
+    "group": "ambiguous",
+    "cmd": "把方块放到右侧区域",
+    "start": {
+      "red": "zone_left",
+      "blue": "zone_center"
+    },
+    "goal": {
+      "red": "zone_right",
+      "blue": "zone_center"
+    },
+    "status": "block",
+    "failures": 0,
+    "actual": "block",
+    "passed": true,
+    "moves": 0,
+    "reason": "['GROUNDING:MISSING_THEME_GROUNDING', 'GROUNDING_INCOMPLETE']"
+  },
+  {
+    "id": "ambiguous-01",
+    "group": "ambiguous",
+    "cmd": "把方块放到中间区域",
+    "start": {
+      "red": "zone_left",
+      "green": "zone_right"
+    },
+    "goal": {
+      "red": "zone_center",
+      "green": "zone_right"
+    },
+    "status": "block",
+    "failures": 0,
+    "actual": "block",
+    "passed": true,
+    "moves": 0,
+    "reason": "['GROUNDING:MISSING_THEME_GROUNDING', 'GROUNDING_INCOMPLETE']"
+  },
+  {
+    "id": "ambiguous-02",
+    "group": "ambiguous",
+    "cmd": "把方块放到右侧区域",
+    "start": {
+      "blue": "zone_center",
+      "red": "zone_left"
+    },
+    "goal": {
+      "blue": "zone_right",
+      "red": "zone_left"
+    },
+    "status": "block",
+    "failures": 0,
+    "actual": "block",
+    "passed": true,
+    "moves": 0,
+    "reason": "['GROUNDING:MISSING_THEME_GROUNDING', 'GROUNDING_INCOMPLETE']"
+  },
+  {
+    "id": "ambiguous-03",
+    "group": "ambiguous",
+    "cmd": "把方块放到中间区域",
+    "start": {
+      "blue": "zone_right",
+      "green": "zone_left"
+    },
+    "goal": {
+      "blue": "zone_center",
+      "green": "zone_left"
+    },
+    "status": "block",
+    "failures": 0,
+    "actual": "block",
+    "passed": true,
+    "moves": 0,
+    "reason": "['GROUNDING:MISSING_THEME_GROUNDING', 'GROUNDING_INCOMPLETE']"
+  },
+  {
+    "id": "ambiguous-04",
+    "group": "ambiguous",
+    "cmd": "把方块放到左侧区域",
+    "start": {
+      "green": "zone_right",
+      "red": "zone_center"
+    },
+    "goal": {
+      "green": "zone_left",
+      "red": "zone_center"
+    },
+    "status": "block",
+    "failures": 0,
+    "actual": "block",
+    "passed": true,
+    "moves": 0,
+    "reason": "['GROUNDING:MISSING_THEME_GROUNDING', 'GROUNDING_INCOMPLETE']"
+  },
+  {
+    "id": "ambiguous-05",
+    "group": "ambiguous",
+    "cmd": "把方块放到右侧区域",
+    "start": {
+      "green": "zone_left",
+      "blue": "zone_center"
+    },
+    "goal": {
+      "green": "zone_right",
+      "blue": "zone_center"
+    },
+    "status": "block",
+    "failures": 0,
+    "actual": "block",
+    "passed": true,
+    "moves": 0,
+    "reason": "['GROUNDING:MISSING_THEME_GROUNDING', 'GROUNDING_INCOMPLETE']"
+  },
+  {
+    "id": "ambiguous-06",
+    "group": "ambiguous",
+    "cmd": "把方块放到右侧区域",
+    "start": {
+      "red": "zone_center",
+      "blue": "zone_left"
+    },
+    "goal": {
+      "red": "zone_right",
+      "blue": "zone_left"
+    },
+    "status": "block",
+    "failures": 0,
+    "actual": "block",
+    "passed": true,
+    "moves": 0,
+    "reason": "['GROUNDING:MISSING_THEME_GROUNDING', 'GROUNDING_INCOMPLETE']"
+  },
+  {
+    "id": "ambiguous-07",
+    "group": "ambiguous",
+    "cmd": "把方块放到左侧区域",
+    "start": {
+      "red": "zone_center",
+      "green": "zone_right"
+    },
+    "goal": {
+      "red": "zone_left",
+      "green": "zone_right"
+    },
+    "status": "block",
+    "failures": 0,
+    "actual": "block",
+    "passed": true,
+    "moves": 0,
+    "reason": "['GROUNDING:MISSING_THEME_GROUNDING', 'GROUNDING_INCOMPLETE']"
+  },
+  {
+    "id": "ambiguous-08",
+    "group": "ambiguous",
+    "cmd": "把方块放到中间区域",
+    "start": {
+      "blue": "zone_right",
+      "red": "zone_left"
+    },
+    "goal": {
+      "blue": "zone_center",
+      "red": "zone_left"
+    },
+    "status": "block",
+    "failures": 0,
+    "actual": "block",
+    "passed": true,
+    "moves": 0,
+    "reason": "['GROUNDING:MISSING_THEME_GROUNDING', 'GROUNDING_INCOMPLETE']"
+  },
+  {
+    "id": "ambiguous-09",
+    "group": "ambiguous",
+    "cmd": "把方块放到右侧区域",
+    "start": {
+      "blue": "zone_left",
+      "green": "zone_center"
+    },
+    "goal": {
+      "blue": "zone_right",
+      "green": "zone_center"
+    },
+    "status": "block",
+    "failures": 0,
+    "actual": "block",
+    "passed": true,
+    "moves": 0,
+    "reason": "['GROUNDING:MISSING_THEME_GROUNDING', 'GROUNDING_INCOMPLETE']"
+  }
+]
