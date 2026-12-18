@@ -22,34 +22,185 @@ import hashlib
 def digest(o):
     return hashlib.sha256(json.dumps(o,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
 
-def plan(observation,cmd):
-    msg=json.loads(observation)
-    if 'error' in msg:raise ValueError(msg['error'])
-    p=msg['perception']
-    a=intent.run(dict(instruction=cmd,perception=p,engine='rule',correlation_id=msg['id']))
-    if a['status']!='READY':raise ValueError(str(a.get('blocking_reasons')))
-    b=strategy.run({**a,'capabilities':DEFAULT_CAPABILITIES})
-    b['input_perception_sha256']=digest(p)
-    if not b['success']:raise ValueError(b.get('message'))
-    return json.dumps(dict(id=msg['id'],task=a,strategy=b),ensure_ascii=False)
+from integration.pipeline import retry_stop_reason, run_pipeline
+from types import SimpleNamespace
+from integration.strategy_policy import validate_strategy
+from pathlib import Path
+from uuid import uuid4
+if __package__:
+    from .model_link import ModelLink
+else:
+    from model_link import ModelLink
 
-def evaluate(observation,plan_data,execution):
-    msg=json.loads(observation)
-    ab=json.loads(plan_data)
-    ex=json.loads(execution)
-    if 'error' in ex:raise ValueError(ex['error'])
-    p=msg['perception']
-    a,b,c,after=ab['task'],ab['strategy'],ex['execution'],ex['after']
-    if ex['id']!=msg['id'] or c['task_id']!=a['task_id'] or c['input_strategy_sha256']!=digest(b) or c['input_perception_sha256']!=digest(p):
+
+def plan(observation, cmd, link=None):
+    msg = json.loads(observation)
+    if 'error' in msg:
+        raise ValueError(msg['error'])
+    p = msg['perception']
+    bridge = ModelLink(link) if link is not None else None
+    a = intent.run(dict(instruction=cmd, perception=p, engine='llm' if bridge else 'rule',
+                        correlation_id=msg['id']), planner=bridge.planner() if bridge else None)
+    if a['status'] != 'READY' or not a['execution_allowed']:
+        raise ValueError(str(a.get('blocking_reasons')))
+    b = strategy.run({**a, 'capabilities': DEFAULT_CAPABILITIES}, provider=bridge)
+    if not b['success']:
+        raise ValueError(b.get('message'))
+    check = validate_strategy(b, task=a, capabilities=DEFAULT_CAPABILITIES)
+    if not check['passed']:
+        raise ValueError(str(check['errors']))
+    b['input_perception_sha256'] = digest(p)
+    return json.dumps(dict(id=msg['id'], task=a, strategy=b, smart=bool(bridge),
+                           retry_count=0), ensure_ascii=False)
+
+
+def _assess(observation, plan_data, execution, link=None, query_only=False):
+    msg, ab, ex = map(json.loads, (observation, plan_data, execution))
+    if 'error' in ex:
+        raise ValueError(ex['error'])
+    rid, p = msg['id'], msg['perception']
+    a, b, c = ab['task'], ab['strategy'], ex['execution']
+    after = ex.get('after') or {}
+    if (ab.get('id', rid) != rid or ex['id'] != rid or c['task_id'] != a['task_id']
+            or c['input_strategy_sha256'] != digest(b) or c['input_perception_sha256'] != digest(p)):
         raise ValueError('执行结果与本次计划不一致')
-    d=tracecoder.run(dict(task=a,strategy=b,execution=c,perception=p,perception_after=after,run_id=msg['id'],live_acceptance=True))
-    poses={x['id']:x for x in after['objects']}
-    obj=poses[a['target_ids'][0]];zone=poses[a['destination_id']]
-    inside=all(abs(obj['pose'][k]-zone['pose'][k]) <= (zone['dimensions'][dim]-obj['dimensions'][dim])/2 for k,dim in [('x','depth'),('y','width')])
-    from pathlib import Path
-    folder=Path(os.environ['HOME'])/'runs'/msg['id']
-    folder.mkdir(parents=True,exist_ok=True)
-    for k,value in dict(task=a,strategy=b,feedback=d,execution=c,perception=p,after=after).items():
-        (folder/(k+'.json')).write_text(json.dumps(value,ensure_ascii=False),encoding='utf8')
-    return json.dumps(dict(id=msg['id'],target=obj['id'],zone=zone['id'],steps=[x['action']+' '+x['status'] for x in c['steps']],status=c['status'],passed=d.get('final_passed'),inside=inside))
+    count = ab.get('retry_count', 0)
+    smart = ab.get('smart', False)
+    payload = dict(task=a, strategy=b, execution=c, perception=p, perception_after=after,
+                   run_id=rid, live_acceptance=True, capabilities=DEFAULT_CAPABILITIES,
+                   tracecoder_profile=ab.get('profile'), retry_count=count, tracecoder_context=dict(retry_count=count))
+    # A safety stop must remain reportable even when the provider is offline.
+    needs_model = smart and c["status"] != "SAFE_STOP"
+    d = tracecoder.run(payload, provider=ModelLink(link).feedback() if needs_model else None)
+    reason = retry_stop_reason(c, d, b, a, DEFAULT_CAPABILITIES, count)
+    stats = d.get("provenance", {}).get("llm_stats") or {}
+    model_ok = not smart or (stats.get("ok_calls", 0) > 0 and not stats.get("fallback_calls"))
+    if not model_ok and reason != "SAFETY_STOP":
+        reason = "MODEL_FEEDBACK_UNVERIFIED"
+    poses = {x['id']: x for x in after.get('objects', [])}
+    target, dest = a['target_ids'][0], a['destination_id']
+    inside = None
+    try:
+        obj, zone = poses[target], poses[dest]
+        inside = all(abs(obj['pose'][k]-zone['pose'][k]) <=
+                     (zone['dimensions'][dim]-obj['dimensions'][dim])/2
+                     for k, dim in [('x','depth'),('y','width')])
+    except (KeyError, TypeError):
+        pass
+    result = dict(id=rid, target=target, zone=dest, retry_count=count,
+                  steps=[x['action']+' '+x['status'] for x in c['steps']],
+                  status=c['status'], passed=d.get('final_passed'), inside=inside,
+                  verified=bool(model_ok and d.get('final_passed') and inside), stop_reason=reason,
+                  provider=d.get('provenance', {}))
+    if not reason and (not smart or query_only or not ex.get("can_resume") or inside is None):
+        result["stop_reason"] = "RESUME_UNAVAILABLE"
+        d = dict(d, retryable=False)
+    if not model_ok:
+        d = dict(d, retryable=False)
+    result.update(root_id=ab.get("root_id", rid), instruction=ab.get("instruction", ""),
+                  mode=ab.get("mode", "llm" if smart else "rule"))
+    folder = Path(os.environ['HOME'])/'runs'/rid
+    folder.mkdir(parents=True, exist_ok=True)
+    for key, value in dict(task=a, strategy=b, feedback=d, execution=c, perception=p,
+                           after=after, plan=ab, decision=result).items():
+        (folder/(key+'.json')).write_text(json.dumps(value,ensure_ascii=False),encoding='utf8')
+    return result, d
 
+
+def evaluate(observation, plan_data, execution, link=None, query_only=False):
+    result, _ = _assess(observation, plan_data, execution, link, query_only)
+    return json.dumps(result, ensure_ascii=False)
+
+
+class RemoteRun:
+    '''One transport session per task. All retry decisions belong to run_pipeline.'''
+
+    def __init__(self, transport, observation, mode, policy, profile):
+        self.policy, self.profile = policy, profile
+        self.root_id = observation["id"]
+        self.transport = transport
+        self.observation = observation
+        self.mode = mode
+        self.link = ModelLink(transport) if mode != "rule" else None
+        self.count = 0
+
+    def understand(self, request):
+        self.command = request["instruction"]
+        self.task = intent.run(request, planner=self.link.planner() if self.link else None)
+        if self.task.get("status") == "READY" and not self.task.get("execution_allowed"):
+            raise ValueError("任务不允许执行")
+        return self.task
+
+    def generate(self, request):
+        if self.link and self.policy != "default":
+            self.link.policy = self.policy
+        return strategy.run(request, provider=self.link)
+
+    def run(self, current):
+        if self.count:
+            self.observation = dict(id="run-" + uuid4().hex, perception=self.receipt["after"])
+        current["input_perception_sha256"] = digest(self.observation["perception"])
+        attempt = dict(id=self.observation["id"], task=self.task, strategy=current,
+                       smart=bool(self.link), retry_count=self.count, mode=self.mode,
+                       profile=self.profile, root_id=self.root_id, instruction=self.command)
+        if self.count:
+            attempt["previous"] = self.receipt["id"]
+        self.raw_plan = json.dumps(attempt, ensure_ascii=False)
+        self.raw_obs = json.dumps(self.observation, ensure_ascii=False)
+        self.raw_receipt = str(self.transport.exchange(self.raw_obs, self.raw_plan))
+        self.receipt = json.loads(self.raw_receipt)
+        self.count += 1
+        return self.receipt["execution"]
+
+    def feedback(self, request):
+        self.result, feedback = _assess(self.raw_obs, self.raw_plan, self.raw_receipt, self.transport)
+        return feedback
+
+
+def run_task(cmd, mode, transport, policy="default", profile="auto"):
+    if policy not in ("default", "planner", "quality", "max") or profile not in ("auto","hard","expert"):
+        raise ValueError("不支持的规划或复核配置")
+    if mode not in ("rule", "llm", "hybrid"):
+        raise ValueError("无效推理模式")
+    saved = json.loads(str(transport.pending()))
+    if saved:
+        # Recovery never enters a submission path, even if D proposes a valid patch.
+        return evaluate(saved["observation"], saved["plan"], str(transport.receipt()),
+                        transport, query_only=True)
+    obs = json.loads(str(transport.observe(mode != "rule")))
+    if "error" in obs:
+        raise ValueError(obs["error"])
+    session = RemoteRun(transport, obs, mode, policy, profile)
+    adapters = dict(intent=SimpleNamespace(run=session.understand),
+                    strategy=SimpleNamespace(run=session.generate),
+                    executor=session, tracecoder=SimpleNamespace(run=session.feedback))
+    outcome = run_pipeline(obs["perception"], cmd, adapters, engine=mode, request_id=obs["id"])
+    if outcome["status"] == "BLOCKED":
+        source = outcome.get("strategy") or outcome["task"]
+        return json.dumps(dict(error=str(source.get("blocking_reasons") or source.get("message")
+                                         or "任务未通过检查")), ensure_ascii=False)
+    result = session.result
+    result["root_id"] = obs["id"]
+    result["attempts"] = [a["execution"]["status"] for a in outcome["attempts"]]
+    result["stop_reason"] = result["stop_reason"] or outcome["stop_reason"]
+    return json.dumps(result, ensure_ascii=False)
+
+def history(run_id=""):
+    root = Path(os.environ["HOME"])/"runs"
+    if not run_id:
+        items = []
+        for path in sorted(root.glob("run-*/decision.json"), key=lambda p:p.stat().st_mtime, reverse=True):
+            try:
+                data = json.loads(path.read_bytes())
+                items.append({key:data.get(key) for key in ("id","instruction","mode","status","verified","retry_count")})
+            except (OSError, ValueError):
+                continue
+            if len(items) == 30:
+                break
+        return json.dumps(items, ensure_ascii=False)
+    import re
+    if not re.fullmatch("run-[0-9a-f]{32}", run_id):
+        raise ValueError("任务编号无效")
+    return json.dumps({key:json.loads((root/run_id/(key+".json")).read_bytes())
+                       for key in ("task","strategy","execution","feedback","decision","perception","after")},
+                      ensure_ascii=False)

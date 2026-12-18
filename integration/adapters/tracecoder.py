@@ -1013,6 +1013,7 @@ def run(
     input_json: dict,
     *,
     experience_store: ExperienceStore | None = None,
+    provider=None,
 ) -> dict:
     """执行 TraceCoder 修复闭环，返回 feedback.v1。
 
@@ -1078,7 +1079,7 @@ def run(
             "strategy 安全校验失败：" + "; ".join(strategy_validation["errors"])
         )
 
-    llm_mode, llm_provider = _active_llm()
+    llm_mode, llm_provider = ("required", provider) if provider is not None else _active_llm()
     budget, trigger_reasons = _select_tracecoder_budget(input_json, llm_mode)
     if budget is None:
         return _build_skipped_feedback(

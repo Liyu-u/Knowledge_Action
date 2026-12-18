@@ -140,31 +140,11 @@ def run_pipeline(
         if feedback_adapter is None:
             stop_reason = "NO_TRACE_CODER"
             break
-        if execution.get("status") == "SUCCEEDED":
-            stop_reason = "EXECUTION_SUCCEEDED"
+        stop_reason = retry_stop_reason(execution, feedback_out, current_strategy,
+                                        task, capabilities, retry_count, max_retries)
+        if stop_reason:
             break
-        if execution.get("status") == "SAFE_STOP":
-            stop_reason = "SAFETY_STOP"
-            break
-        if not isinstance(feedback_out, dict) or not feedback_out.get("retryable"):
-            stop_reason = "FEEDBACK_NOT_RETRYABLE"
-            break
-        if retry_count >= max_retries:
-            stop_reason = "MAX_RETRIES_EXCEEDED"
-            break
-
-        patch = feedback_out.get("patch")
-        patch_validation = validate_patch(
-            patch,
-            current_strategy=current_strategy,
-            task=task,
-            capabilities=capabilities,
-        )
-        if not patch_validation["passed"]:
-            stop_reason = "PATCH_INVALID:" + "; ".join(patch_validation["errors"])
-            break
-
-        current_strategy = patch
+        current_strategy = feedback_out["patch"]
         retry_count += 1
 
     # ``execution`` is guaranteed to be populated by the loop.  Keeping the
@@ -210,3 +190,20 @@ def _adapter_capabilities(executor: object) -> dict:
     except Exception:
         pass
     return normalize_capabilities(DEFAULT_CAPABILITIES)
+
+def retry_stop_reason(execution, feedback, strategy, task, capabilities,
+                      retry_count, max_retries=DEFAULT_MAX_RETRIES):
+    """Same transition for the synchronous and persisted Android pipelines."""
+    if execution.get("status") == "SUCCEEDED":
+        return "EXECUTION_SUCCEEDED"
+    if execution.get("status") == "SAFE_STOP":
+        return "SAFETY_STOP"
+    if not isinstance(feedback, dict) or not feedback.get("retryable"):
+        return "FEEDBACK_NOT_RETRYABLE"
+    if retry_count >= max_retries:
+        return "MAX_RETRIES_EXCEEDED"
+    validation = validate_patch(feedback.get("patch"), current_strategy=strategy,
+                                task=task, capabilities=capabilities)
+    if not validation["passed"]:
+        return "PATCH_INVALID:" + "; ".join(validation["errors"])
+    return None

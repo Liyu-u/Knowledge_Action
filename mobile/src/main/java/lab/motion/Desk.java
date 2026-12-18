@@ -194,8 +194,42 @@ public class Desk extends Activity {
     JSONArray records(){
         try{return new JSONArray(getPreferences(0).getString("log","[]"));}catch(Exception e){return new JSONArray();}
     }
+    void cloudHistory(String id){
+        if(busy)return;
+        busy=true;
+        worker.execute(()->{
+            try{
+                String raw=Agent.call(this,"history",id);
+                Object data=id.isEmpty()?new JSONArray(raw):new JSONObject(raw);
+                runOnUiThread(()->{
+                    busy=false;reset();
+                    action(root,"返回",false,()->{if(id.isEmpty())history();else cloudHistory("");});
+                    if(data instanceof JSONArray){
+                        JSONArray rows=(JSONArray)data;
+                        text(root,"云端仿真 · 本机最近 30 次执行",19,ink);
+                        if(rows.length()==0)text(root,"暂无新版仿真记录",15,muted);
+                        for(int i=0;i<rows.length();i++){
+                            JSONObject item=rows.optJSONObject(i);
+                            LinearLayout row=card();
+                            text(row,item.optString("instruction"),16,ink);
+                            text(row,item.optString("status")+" · "+(item.optBoolean("verified")?"复核通过":"未通过复核")
+                                +" · 修复 "+item.optInt("retry_count")+" 次",14,muted);
+                            action(row,item.optString("id"),false,()->cloudHistory(item.optString("id")));
+                        }
+                    }else{
+                        JSONObject r=(JSONObject)data;
+                        text(root,id,14,muted);
+                        for(String key:new String[]{"decision","task","strategy","execution","feedback","perception","after"})
+                            details(root,key,r.opt(key));
+                    }
+                });
+            }catch(Exception ex){
+                runOnUiThread(()->{busy=false;Toast.makeText(this,ex.toString(),Toast.LENGTH_LONG).show();});
+            }
+        });
+    }
     void history(){
-        reset();text(root,"运行记录",24,ink);text(root,"本机最近 10 次 · Mock",14,muted);
+        reset();text(root,"运行记录",24,ink);action(root,"查看云端仿真与修复记录",false,()->cloudHistory(""));text(root,"本机最近 10 次 · Mock",14,muted);
         JSONArray list=records();
         if(list.length()==0)text(root,"还没有运行记录",16,muted);
         for(int i=0;i<list.length();i++){

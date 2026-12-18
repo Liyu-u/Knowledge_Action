@@ -84,7 +84,7 @@ def health() -> dict:
         }
 
 
-def run(input_json: dict) -> dict:
+def run(input_json: dict, *, planner=None) -> dict:
     """Run intent understanding and return the repository's task.v1 object."""
 
     # ``task_id`` is a task identity, not a scene/observation identity.  A
@@ -101,7 +101,7 @@ def run(input_json: dict) -> dict:
         return _blocked(task_id, ["instruction 必须是非空字符串"], {"task_id_note": task_id_note})
     if not isinstance(perception, dict):
         return _blocked(task_id, ["perception 必须是 JSON 对象"], {"task_id_note": task_id_note})
-    if perception.get("schema_version") not in {None, "perception.v1", "1.0.0"}:
+    if perception.get("schema_version") not in (None, "perception.v1", "1.0.0"):
         return _blocked(
             task_id,
             ["不支持的 perception schema_version"],
@@ -125,10 +125,10 @@ def run(input_json: dict) -> dict:
         # The core compiler already implements rule/LLM/hybrid fusion.  The
         # integration adapter must provide the optional provider explicitly;
         # otherwise a requested hybrid run silently becomes rule-only.
-        llm_planner = _build_llm_planner(engine)
+        llm_planner = planner or _build_llm_planner(engine)
         strict_llm = (
             engine == "llm"
-            and str(settings.llm_failure_policy or "fallback").strip().lower() == "block"
+            and (planner is not None or str(settings.llm_failure_policy or "fallback").strip().lower() == "block")
         )
         compiled = SemanticCompiler(
             llm_planner=llm_planner,
@@ -458,6 +458,8 @@ def _perception_quality_errors(perception: dict) -> list[str]:
     status = str(quality.get("status") or "").strip().upper()
     if status in {"READY", "OK"}:
         return []
+    if not isinstance(quality.get("reasons", []), list):
+        return ["PERCEPTION_QUALITY_INVALID"]
     reasons = [
         str(item).strip()
         for item in quality.get("reasons", [])

@@ -45,7 +45,7 @@ SUPPORTED_PRIMITIVE_TASK_ACTIONS = {
 CODEARTS_TASK_ACTIONS = frozenset(SUPPORTED_PRIMITIVE_TASK_ACTIONS)
 
 
-def run(input_json: dict) -> dict:
+def run(input_json: dict, *, provider=None) -> dict:
     """
     接收标准 task.v1，输出标准 strategy.v1。
 
@@ -117,8 +117,8 @@ def run(input_json: dict) -> dict:
     task_id = input_json["task_id"]
     target_id = input_json["target_ids"][0]
     destination_id = input_json.get("destination_id")
-    codearts_mode = _codearts_mode()
-    codearts_policy = _codearts_policy()
+    codearts_mode = "required" if provider is not None else _codearts_mode()
+    codearts_policy = provider.policy if provider is not None else _codearts_policy()
     if action not in CODEARTS_TASK_ACTIONS and codearts_mode == "required":
         return _blocked_result(
             task_id,
@@ -126,7 +126,7 @@ def run(input_json: dict) -> dict:
             "当前 CodeArts 策略模板尚未覆盖该动作，未降级执行",
         )
     if action in CODEARTS_TASK_ACTIONS and codearts_mode != "off":
-        client = CodeArtsStrategyClient()
+        client = provider or CodeArtsStrategyClient()
         result = client.generate(input_json)
         if result["success"]:
             quality_result = _run_codearts_critics(

@@ -108,6 +108,7 @@ class LLMConfig:
     # Appended after the legacy fields to preserve positional construction.
     thinking: str = "disabled"  # enabled | disabled
     reasoning_effort: str = "low"  # low | high | max
+    transport: object = None
 
     @classmethod
     def from_env(cls) -> "LLMConfig":
@@ -259,8 +260,11 @@ class LLMProvider:
                 request = urllib.request.Request(
                     endpoint, data=body, headers=headers, method="POST"
                 )
-                with urllib.request.urlopen(request, timeout=cfg.timeout_s) as resp:
-                    raw = resp.read().decode("utf-8")
+                if cfg.transport is not None:
+                    raw = json.dumps(cfg.transport(payload))
+                else:
+                    with urllib.request.urlopen(request, timeout=cfg.timeout_s) as resp:
+                        raw = resp.read().decode("utf-8")
                 latency_ms = (time.time() - started) * 1000.0
                 data = json.loads(raw)
                 choice = (data.get("choices") or [{}])[0]
