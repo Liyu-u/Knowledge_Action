@@ -44,10 +44,40 @@ public class Live extends Activity {
             }
         });
         Button run=new Button(this);run.setText(getSharedPreferences("pending",0).contains("plan")?"查询上次任务":"运行云端仿真");box.addView(run);
+        Button preview=new Button(this);
+        preview.setText("双任务预览 · 历史场景 + 云端模型（不执行）");
+        box.addView(preview);
         TextView result=line("等待提交",16);result.setTextIsSelectable(true);
+        preview.setOnClickListener(v->{
+            if(!run.isEnabled() || getSharedPreferences("pending",0).contains("plan")){
+                result.setText("请先完成或查询当前任务");return;
+            }
+            String cmd=edit.getText().toString().trim();
+            if(cmd.isEmpty())return;
+            run.setEnabled(false);preview.setEnabled(false);edit.setEnabled(false);
+            result.setText("正在用历史初始画面规划两个目标，不会发送动作");
+            new Thread(()->{
+                String message;
+                try(Agent.ModelLink link=new Agent.ModelLink(this)){
+                    JSONObject data=new JSONObject(Agent.call(this,"preview_pair",cmd,link));
+                    JSONArray goals=data.getJSONArray("goals");
+                    StringBuilder lines=new StringBuilder("历史初始画面 · 只读预览");
+                    for(int i=0;i<goals.length();i++){
+                        JSONArray goal=goals.getJSONArray(i);
+                        lines.append("\n").append(i+1).append(". ").append(goal.getString(0))
+                             .append(" → ").append(goal.getString(1));
+                    }
+                    message=lines.append("\n来源 ").append(data.getString("source")).toString();
+                }catch(Exception e){message="预览未完成，未发送动作  "+e.getMessage();}
+                String text=message;
+                runOnUiThread(()->{result.setText(text);run.setEnabled(true);
+                    edit.setEnabled(true);preview.setEnabled(true);});
+            }).start();
+        });
         run.setOnClickListener(v->{
             String cmd=edit.getText().toString().trim();
             if(cmd.isEmpty()||cmd.contains("\n")||cmd.equals("frame"))return;
+            preview.setEnabled(false);
             String review=new String[]{"default","planner","quality","max"}[policy.getSelectedItemPosition()];
             String diagnosis=new String[]{"auto","hard","expert"}[profile.getSelectedItemPosition()];
             getPreferences(0).edit().putInt("mode",smart.getSelectedItemPosition())
@@ -62,7 +92,7 @@ public class Live extends Activity {
                        r.getString("status")+"   ·   TraceCoder "+r.getString("passed")+"\n"+r.getString("target")+" → "+r.getString("zone")+
                        "\nRGB-D 平面落区检查  "+r.optString("inside","无法验证")+"\n综合通过 "+r.getBoolean("verified")+" · 修复 "+r.getInt("retry_count")+" 次\n"+r.optString("stop_reason")+"\n\n"+r.getJSONArray("steps").join("\n").replace("\"","")+"\n\n"+r.getString("id");
                 }catch(Exception e){msg="任务未完成，重试前请核对状态  "+e.getMessage();}
-                String text=msg;runOnUiThread(()->{result.setText(text);run.setText(getSharedPreferences("pending",0).contains("plan")?"查询上次任务":"运行云端仿真");smart.setEnabled(true);profile.setEnabled(true);policy.setEnabled(true);run.setEnabled(true);edit.setEnabled(true);});
+                String text=msg;runOnUiThread(()->{result.setText(text);run.setText(getSharedPreferences("pending",0).contains("plan")?"查询上次任务":"运行云端仿真");smart.setEnabled(true);profile.setEnabled(true);policy.setEnabled(true);run.setEnabled(true);edit.setEnabled(true);preview.setEnabled(true);});
             }).start();
         });
     }

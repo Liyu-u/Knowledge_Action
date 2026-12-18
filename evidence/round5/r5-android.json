@@ -1,0 +1,45 @@
+{
+  "calls": [
+    [
+      "models",
+      null
+    ],
+    [
+      "intent",
+      "bd148f5f-cacb-4ff5-a3c5-36f143270724"
+    ],
+    [
+      "models",
+      null
+    ],
+    [
+      "intent",
+      "a0348270-eb9d-4f64-99a0-2c7cd8df6198"
+    ],
+    [
+      "generate",
+      "be3e3217-c749-4e0f-99d6-666dc4ca26bc"
+    ],
+    [
+      "review",
+      "a664c319-fc81-4c08-ac7a-fc7a6284e31c"
+    ],
+    [
+      "models",
+      null
+    ],
+    [
+      "intent",
+      "f3fee941-a6d5-495c-b8da-803755da820d"
+    ],
+    [
+      "generate",
+      "cf3aacb3-4169-44d2-9790-5c148a6885a5"
+    ],
+    [
+      "review",
+      "271a1678-1a4a-4215-9584-22459ac3e24e"
+    ]
+  ],
+  "result": "INSTRUMENTATION_RESULT: preview={\"source\":\"run-ba03979290a64e41ad7faa80e1d2234d\",\"goals\":[[\"red_cube_left\",\"zone_center\"],[\"blue_cube_right\",\"zone_right\"]],\"preview_only\":true}\r\nINSTRUMENTATION_CODE: -1\r\n"
+}

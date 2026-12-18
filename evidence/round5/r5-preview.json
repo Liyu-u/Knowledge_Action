@@ -1,0 +1,397 @@
+{
+  "preview_only": true,
+  "instruction": "先把左边的红色方块放到中间区域，再把右边的蓝色方块放到右侧区域",
+  "split_request": "2987216e-821a-42ac-be95-4fc2cc195523",
+  "goals": [
+    [
+      "red_cube_left",
+      "zone_center"
+    ],
+    [
+      "blue_cube_right",
+      "zone_right"
+    ]
+  ],
+  "plans": [
+    {
+      "id": "run-e24f962c9f0a4e468b13237740a0e07c",
+      "task": {
+        "schema_version": "task.v1",
+        "task_id": "dbc7dae6-14ee-41ba-bc61-e1f9166e7973",
+        "action": "pick_and_place",
+        "target_ids": [
+          "red_cube_left"
+        ],
+        "target_object": "左边的红色方块",
+        "destination_id": "zone_center",
+        "constraints": [],
+        "status": "READY",
+        "blocking_reasons": [],
+        "execution_allowed": true,
+        "clarification": null,
+        "diagnostics": {
+          "engine": "llm",
+          "requested_engine": "llm",
+          "actual_engine": "HybridSemanticCompiler",
+          "engine_trace": {
+            "requested_engine": "llm",
+            "actual_engine": "HybridSemanticCompiler",
+            "llm_call_attempted": true,
+            "llm_call_succeeded": true,
+            "response_schema_valid": true,
+            "fallback_used": false,
+            "fallback_reason": null,
+            "final_semantics_source": "fused_grounded_graph",
+            "llm_transport_succeeded": true,
+            "llm_json_parsed": true,
+            "llm_candidate_valid": true,
+            "llm_candidate_partially_repaired": true,
+            "llm_cache_hit": false,
+            "llm_network_calls": 1,
+            "llm_candidate_selection": [
+              {
+                "index": 0,
+                "accepted": true,
+                "confidence": 0.95,
+                "evidence_count": 1,
+                "missing_roles": 0,
+                "unresolved_ambiguities": 0,
+                "provider_repairs": 10,
+                "selected": true
+              }
+            ],
+            "llm_attempt_count": 1,
+            "llm_error_class": null,
+            "llm_status_code": null,
+            "llm_request_id": "ebd0dc53-9e7d-4447-b91a-e4b77fee62e7",
+            "llm_request_id_source": "provider_response",
+            "llm_grounded_role_protection": [
+              "event[0].destination:zone_center"
+            ],
+            "semantic_engine": "HybridSemanticCompiler",
+            "semantic_candidate_contract": "semantic-candidate-1.0",
+            "llm_fusion": {
+              "accepted_fields": [
+                "entities.e2",
+                "events.event-1"
+              ],
+              "protected_fields": [
+                "conditions",
+                "constraints",
+                "entity_id",
+                "execution_allowed",
+                "grounding_decisions",
+                "plan_status",
+                "prohibitions",
+                "relations"
+              ],
+              "final_authority": "grounded_semantic_graph"
+            },
+            "llm_candidate_accepted": true,
+            "llm_effective": true,
+            "llm_fields_changed": [
+              "entities.e2",
+              "events.event-1"
+            ],
+            "llm_no_effect": false
+          },
+          "execution_allowed": true,
+          "task_id_note": "generated_uuid",
+          "execution_capability_errors": [],
+          "confidence": {
+            "parse": 0.9,
+            "grounding": 1.0,
+            "constraint": 0.5
+          },
+          "issues": []
+        }
+      },
+      "strategy": {
+        "schema_version": "strategy.v1",
+        "task_id": "dbc7dae6-14ee-41ba-bc61-e1f9166e7973",
+        "steps": [
+          {
+            "step_id": "dbc7dae6-14ee-41ba-bc61-e1f9166e7973-detect",
+            "action": "detect_object",
+            "arguments": {
+              "object_id": "red_cube_left"
+            }
+          },
+          {
+            "step_id": "dbc7dae6-14ee-41ba-bc61-e1f9166e7973-approach",
+            "action": "move_to_object",
+            "arguments": {
+              "object_id": "$dbc7dae6-14ee-41ba-bc61-e1f9166e7973-detect.object_id"
+            }
+          },
+          {
+            "step_id": "dbc7dae6-14ee-41ba-bc61-e1f9166e7973-grasp",
+            "action": "grasp",
+            "arguments": {
+              "object_id": "$dbc7dae6-14ee-41ba-bc61-e1f9166e7973-detect.object_id"
+            },
+            "on_failure": {
+              "max_attempts": 1,
+              "steps": [
+                {
+                  "step_id": "dbc7dae6-14ee-41ba-bc61-e1f9166e7973-retry-grasp",
+                  "action": "grasp",
+                  "arguments": {
+                    "object_id": "$dbc7dae6-14ee-41ba-bc61-e1f9166e7973-detect.object_id"
+                  }
+                }
+              ],
+              "on_exhausted": "stop"
+            }
+          },
+          {
+            "step_id": "dbc7dae6-14ee-41ba-bc61-e1f9166e7973-target",
+            "action": "move_to_target",
+            "arguments": {
+              "destination_id": "zone_center"
+            }
+          },
+          {
+            "step_id": "dbc7dae6-14ee-41ba-bc61-e1f9166e7973-release",
+            "action": "release",
+            "arguments": {}
+          }
+        ],
+        "code": null,
+        "success": true,
+        "blocked": false,
+        "mode": "deepseek",
+        "provenance": {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "request_id": "cd806946-1824-42bd-86fb-ec8b3873517c",
+          "fallback": false,
+          "critics": [
+            {
+              "round": 1,
+              "status": "PASS",
+              "issues": [],
+              "risk_level": "LOW",
+              "trace": {
+                "provider": "deepseek",
+                "model": "deepseek-flash",
+                "request_id": "7306be40-4326-4a78-8b45-edade67206cd",
+                "fallback": false
+              }
+            }
+          ]
+        },
+        "validation": {
+          "passed": true,
+          "errors": []
+        },
+        "strategy_policy": "planner_critic",
+        "critics": [
+          {
+            "round": 1,
+            "status": "PASS",
+            "issues": [],
+            "risk_level": "LOW",
+            "trace": {
+              "provider": "deepseek",
+              "model": "deepseek-flash",
+              "request_id": "7306be40-4326-4a78-8b45-edade67206cd",
+              "fallback": false
+            }
+          }
+        ]
+      },
+      "instruction": "把左边的红色方块放到中间区域"
+    },
+    {
+      "id": "run-2214aba371f54f67861623fdd2362564",
+      "task": {
+        "schema_version": "task.v1",
+        "task_id": "62a32749-bf66-413a-b0b0-0946037346f3",
+        "action": "pick_and_place",
+        "target_ids": [
+          "blue_cube_right"
+        ],
+        "target_object": "右边的蓝色方块",
+        "destination_id": "zone_right",
+        "constraints": [],
+        "status": "READY",
+        "blocking_reasons": [],
+        "execution_allowed": true,
+        "clarification": null,
+        "diagnostics": {
+          "engine": "llm",
+          "requested_engine": "llm",
+          "actual_engine": "HybridSemanticCompiler",
+          "engine_trace": {
+            "requested_engine": "llm",
+            "actual_engine": "HybridSemanticCompiler",
+            "llm_call_attempted": true,
+            "llm_call_succeeded": true,
+            "response_schema_valid": true,
+            "fallback_used": false,
+            "fallback_reason": null,
+            "final_semantics_source": "fused_grounded_graph",
+            "llm_transport_succeeded": true,
+            "llm_json_parsed": true,
+            "llm_candidate_valid": true,
+            "llm_candidate_partially_repaired": true,
+            "llm_cache_hit": false,
+            "llm_network_calls": 1,
+            "llm_candidate_selection": [
+              {
+                "index": 0,
+                "accepted": true,
+                "confidence": 0.95,
+                "evidence_count": 1,
+                "missing_roles": 0,
+                "unresolved_ambiguities": 0,
+                "provider_repairs": 10,
+                "selected": true
+              }
+            ],
+            "llm_attempt_count": 1,
+            "llm_error_class": null,
+            "llm_status_code": null,
+            "llm_request_id": "5cf0c4b3-bb0e-4c5d-a652-54e777846f94",
+            "llm_request_id_source": "provider_response",
+            "llm_grounded_role_protection": [
+              "event[0].destination:zone_right"
+            ],
+            "semantic_engine": "HybridSemanticCompiler",
+            "semantic_candidate_contract": "semantic-candidate-1.0",
+            "llm_fusion": {
+              "accepted_fields": [
+                "entities.e2",
+                "events.event-1"
+              ],
+              "protected_fields": [
+                "conditions",
+                "constraints",
+                "entity_id",
+                "execution_allowed",
+                "grounding_decisions",
+                "plan_status",
+                "prohibitions",
+                "relations"
+              ],
+              "final_authority": "grounded_semantic_graph"
+            },
+            "llm_candidate_accepted": true,
+            "llm_effective": true,
+            "llm_fields_changed": [
+              "entities.e2",
+              "events.event-1"
+            ],
+            "llm_no_effect": false
+          },
+          "execution_allowed": true,
+          "task_id_note": "generated_uuid",
+          "execution_capability_errors": [],
+          "confidence": {
+            "parse": 0.9,
+            "grounding": 1.0,
+            "constraint": 0.5
+          },
+          "issues": []
+        }
+      },
+      "strategy": {
+        "schema_version": "strategy.v1",
+        "task_id": "62a32749-bf66-413a-b0b0-0946037346f3",
+        "steps": [
+          {
+            "step_id": "62a32749-bf66-413a-b0b0-0946037346f3-detect",
+            "action": "detect_object",
+            "arguments": {
+              "object_id": "blue_cube_right"
+            }
+          },
+          {
+            "step_id": "62a32749-bf66-413a-b0b0-0946037346f3-approach",
+            "action": "move_to_object",
+            "arguments": {
+              "object_id": "$62a32749-bf66-413a-b0b0-0946037346f3-detect.object_id"
+            }
+          },
+          {
+            "step_id": "62a32749-bf66-413a-b0b0-0946037346f3-grasp",
+            "action": "grasp",
+            "arguments": {
+              "object_id": "$62a32749-bf66-413a-b0b0-0946037346f3-detect.object_id"
+            },
+            "on_failure": {
+              "max_attempts": 1,
+              "steps": [
+                {
+                  "step_id": "62a32749-bf66-413a-b0b0-0946037346f3-retry-grasp",
+                  "action": "grasp",
+                  "arguments": {
+                    "object_id": "$62a32749-bf66-413a-b0b0-0946037346f3-detect.object_id"
+                  }
+                }
+              ],
+              "on_exhausted": "stop"
+            }
+          },
+          {
+            "step_id": "62a32749-bf66-413a-b0b0-0946037346f3-target",
+            "action": "move_to_target",
+            "arguments": {
+              "destination_id": "zone_right"
+            }
+          },
+          {
+            "step_id": "62a32749-bf66-413a-b0b0-0946037346f3-release",
+            "action": "release",
+            "arguments": {}
+          }
+        ],
+        "code": null,
+        "success": true,
+        "blocked": false,
+        "mode": "deepseek",
+        "provenance": {
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "request_id": "4e7111a8-1cda-4cac-a58a-8936ad840b2f",
+          "fallback": false,
+          "critics": [
+            {
+              "round": 1,
+              "status": "PASS",
+              "issues": [],
+              "risk_level": "LOW",
+              "trace": {
+                "provider": "deepseek",
+                "model": "deepseek-flash",
+                "request_id": "3281314e-afb4-416b-b92a-5c67b067e5e9",
+                "fallback": false
+              }
+            }
+          ]
+        },
+        "validation": {
+          "passed": true,
+          "errors": []
+        },
+        "strategy_policy": "planner_critic",
+        "critics": [
+          {
+            "round": 1,
+            "status": "PASS",
+            "issues": [],
+            "risk_level": "LOW",
+            "trace": {
+              "provider": "deepseek",
+              "model": "deepseek-flash",
+              "request_id": "3281314e-afb4-416b-b92a-5c67b067e5e9",
+              "fallback": false
+            }
+          }
+        ]
+      },
+      "instruction": "把右边的蓝色方块放到右侧区域"
+    }
+  ]
+}

@@ -34,7 +34,32 @@ else:
     from model_link import ModelLink
 
 
+def _single_only(cmd):
+    import re
+    parts = re.split(r"(?:[，,；;。]\s*(?:接着|然后|再)|再把|再将)", cmd)
+    if sum(bool(re.search(r"放到|放入|移到|移至|搬到|挪到|移动到|移动|搬运", part))
+           for part in parts) >= 2:
+        raise ValueError("检测到多次搬运，单任务入口不会只执行第一步。请分开提交或使用双任务预览。")
+
+
+def preview_pair(cmd, link):
+    if __package__:
+        from .paired_preview import preview
+    else:
+        from paired_preview import preview
+    for row in json.loads(history()):
+        if row.get("verified"):
+            saved = json.loads(history(row["id"]))
+            frame = saved["perception"]
+            if frame.get("provenance", {}).get("backend") == "isaac_camera_rgbd":
+                result = json.loads(preview(json.dumps({"perception":frame}),cmd,link))
+                return json.dumps(dict(source=row["id"], goals=result["goals"],
+                                       preview_only=True),ensure_ascii=False)
+    raise ValueError("没有可用的历史仿真相机记录")
+
+
 def plan(observation, cmd, link=None):
+    _single_only(cmd)
     msg = json.loads(observation)
     if 'error' in msg:
         raise ValueError(msg['error'])
@@ -170,6 +195,7 @@ def run_task(cmd, mode, transport, policy="default", profile="auto"):
         # Recovery never enters a submission path, even if D proposes a valid patch.
         return evaluate(saved["observation"], saved["plan"], str(transport.receipt()),
                         transport, query_only=True)
+    _single_only(cmd)
     obs = json.loads(str(transport.observe(mode != "rule")))
     if "error" in obs:
         raise ValueError(obs["error"])

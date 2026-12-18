@@ -7,10 +7,11 @@ import org.json.JSONObject;
 import com.chaquo.python.*;
 
 public class MigrationTest extends Instrumentation {
-    private String live;
+    private String live, preview;
     public void onCreate(Bundle b){
         super.onCreate(b);
         live=b==null?null:b.getString("isaac");
+        preview=b==null?null:b.getString("pairPreview");
         start();
     }
 
@@ -49,9 +50,36 @@ public class MigrationTest extends Instrumentation {
         public String receipt(){return response;}
     }
 
+    // Test-only bridge. No credentials or execution channel on the device.
+    public final class ModelOnly {
+        int count;
+        public String request(String payload) throws Exception {
+            File base=new File(getTargetContext().getFilesDir(),preview+"-"+(++count));
+            File tmp=new File(base+".tmp");
+            try(FileOutputStream out=new FileOutputStream(tmp)){out.write(payload.getBytes("UTF-8"));}
+            if(!tmp.renameTo(new File(base+".req")))throw new IOException("request");
+            File answer=new File(base+".res");
+            for(int i=0;i<600;i++){
+                if(answer.isFile()){
+                    try(BufferedReader r=new BufferedReader(new InputStreamReader(
+                            new FileInputStream(answer),"UTF-8"))){return r.readLine();}
+                }
+                Thread.sleep(200);
+            }
+            throw new IOException("model relay timeout");
+        }
+    }
+
     public void onStart(){
         Bundle b=new Bundle();
         try{
+            if(preview!=null){
+                if(!preview.matches("pair[0-9a-f]{16}"))throw new AssertionError("bad relay id");
+                JSONObject result=new JSONObject(Agent.call(getTargetContext(),"preview_pair",
+                        "先把左边的红色方块放到中间区域，再把右边的蓝色方块放到右侧区域",new ModelOnly()));
+                b.putString("preview",result.toString());
+                finish(result.getBoolean("preview_only")?-1:0,b);return;
+            }
             if(live!=null){
                 if(!"red".equals(live) && !"blue".equals(live))throw new AssertionError("invalid case");
                 if(getTargetContext().getSharedPreferences("pending",0).contains("plan"))
