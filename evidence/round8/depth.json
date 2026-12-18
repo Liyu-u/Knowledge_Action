@@ -1,0 +1,135 @@
+[
+  {
+    "id": "aligned",
+    "result": {
+      "status": "measured",
+      "bounds": [
+        [
+          -0.269103448275862,
+          0.269103448275862
+        ],
+        [
+          -0.17944827586206896,
+          0.17944827586206896
+        ]
+      ],
+      "surface_z": 0,
+      "plane_points": 5160,
+      "edge_inset_m": 0.024,
+      "max_boundary_inset_m": 0.030896551724137966
+    },
+    "expected": "measured",
+    "passed": true
+  },
+  {
+    "id": "yaw_translation",
+    "result": {
+      "status": "measured",
+      "bounds": [
+        [
+          -0.273030449915589,
+          0.27301263723638564
+        ],
+        [
+          -0.18379821605942728,
+          0.1838015106582399
+        ]
+      ],
+      "surface_z": 0,
+      "plane_points": 5298,
+      "edge_inset_m": 0.024,
+      "max_boundary_inset_m": 0.026987362763614353
+    },
+    "expected": "measured",
+    "passed": true
+  },
+  {
+    "id": "center_occluded",
+    "result": {
+      "status": "measured",
+      "bounds": [
+        [
+          -0.269103448275862,
+          0.269103448275862
+        ],
+        [
+          -0.17944827586206896,
+          0.17944827586206896
+        ]
+      ],
+      "surface_z": 0,
+      "plane_points": 4728,
+      "edge_inset_m": 0.024,
+      "max_boundary_inset_m": 0.030896551724137966
+    },
+    "expected": "measured",
+    "passed": true
+  },
+  {
+    "id": "missing_edge",
+    "result": {
+      "status": "unverified",
+      "reason": "桌面边缘缺少连续观测",
+      "edge_axis": 0,
+      "edge_side": 1
+    },
+    "expected": "unverified",
+    "passed": true
+  },
+  {
+    "id": "no_lower_surface",
+    "result": {
+      "status": "unverified",
+      "reason": "支撑平面或边缘外证据不足"
+    },
+    "expected": "unverified",
+    "passed": true
+  },
+  {
+    "id": "wrong_height",
+    "result": {
+      "status": "unverified",
+      "reason": "支撑平面或边缘外证据不足"
+    },
+    "expected": "unverified",
+    "passed": true
+  },
+  {
+    "id": "clipped_by_camera",
+    "result": {
+      "status": "unverified",
+      "reason": "桌面边缘缺少连续观测",
+      "edge_axis": 0,
+      "edge_side": -1
+    },
+    "expected": "unverified",
+    "passed": true
+  },
+  {
+    "id": "invalid_rotation",
+    "result": {
+      "status": "invalid",
+      "reason": "相机标定不可用"
+    },
+    "expected": "invalid",
+    "passed": true
+  },
+  {
+    "id": "wrong_depth_type",
+    "result": {
+      "status": "invalid",
+      "reason": "深度必须为以米计的光轴距离"
+    },
+    "expected": "invalid",
+    "passed": true
+  },
+  {
+    "id": "wrong_unit",
+    "result": {
+      "status": "invalid",
+      "reason": "深度必须为以米计的光轴距离"
+    },
+    "expected": "invalid",
+    "passed": true
+  }
+]

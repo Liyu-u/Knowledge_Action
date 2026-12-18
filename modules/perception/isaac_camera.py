@@ -220,8 +220,10 @@ class IsaacCameraObservationProvider:
         clock: Any = time.time_ns,
         min_depth_valid_ratio: float | None = None,
         min_visible_objects: int | None = None,
+        frame_sink: Any = None,
     ) -> None:
         self.sensor = sensor
+        self.frame_sink = frame_sink
         self.camera_model = deepcopy(camera_model)
         self.scene_id = scene_id
         self.sensor_id = sensor_id
@@ -466,6 +468,11 @@ class IsaacCameraObservationProvider:
             "min_visible_objects": self.min_visible_objects,
             "objects": debug,
         }
+        if self.frame_sink is not None:
+            metadata = dict(self.camera_model, observation_id=observation_id,
+                            timestamp_ns=timestamp, depth_type=self.depth_annotator,
+                            depth_unit="m", sampling="provider_observe")
+            self.frame_sink(rgb.copy(), depth_values.copy(), metadata)
         return observation
 
     def health(self) -> dict[str, Any]:
