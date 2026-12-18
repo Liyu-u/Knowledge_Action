@@ -2,24 +2,28 @@
 from math import isfinite
 
 
-def world(observation):
+def world(observation, *, partial_zones=False):
     try:
-        return _read(observation)
+        return _read(observation, partial_zones)
     except (KeyError, TypeError, AttributeError, OverflowError) as exc:
         raise ValueError("invalid observation") from exc
 
 
-def _read(observation):
+def _read(observation, partial_zones):
     objects=observation["objects"]
     if len({o["id"] for o in objects})!=len(objects):
         raise ValueError("duplicate id")
     quality=observation.get("quality",{})
-    if (quality.get("status")!="READY" or quality.get("occluded_objects")!=[]
+    hidden=quality.get("occluded_objects")
+    if (quality.get("status")!="READY" or not isinstance(hidden,list)
+            or (hidden and not partial_zones)
             or quality.get("severely_occluded_objects",[])!=[]):
         raise ValueError("unverified observation")
     zones=[o for o in objects if o["execution"].get("valid_destination")]
     blocks=[o for o in objects if o not in zones]
     occupied={z["id"]:[] for z in zones}
+    if any(key not in occupied for key in hidden):
+        raise ValueError("unverified observation")
     states={}
     for obj in blocks:
         inside=[]

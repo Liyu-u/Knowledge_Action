@@ -10,6 +10,14 @@ MOVE=rf"{PREFIX}(?:把|将)({BLOCK})(?:放到|搬到|移动到|移至|挪到|移
 DEST_FIRST=rf"{PREFIX}(?:在)?({ZONE})(?:放|放置|摆放)(?:一个|一块)({BLOCK})"
 
 
+def normalize(text):
+    return text.strip().rstrip("。！!").removesuffix("吧")
+
+
+def direct_request(text):
+    return any(re.fullmatch(pattern,normalize(text)) for pattern in (MOVE,DEST_FIRST))
+
+
 def understand(text,state):
     blocks=state["blocks"]
     def resolve(name):
@@ -31,7 +39,7 @@ def understand(text,state):
             raise ValueError("unknown region")
         return key
 
-    text=text.strip().rstrip("。！!").removesuffix("吧")
+    text=normalize(text)
     swap=re.fullmatch(rf"交换({BLOCK})和({BLOCK})的位置",text)
     if swap:
         a,b=map(resolve,swap.groups())

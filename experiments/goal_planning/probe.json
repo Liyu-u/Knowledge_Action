@@ -214,10 +214,10 @@
     "group": "unrelated",
     "command": "把红色方块放到中间区域",
     "expected": "done",
-    "actual": "block",
-    "moves": 0,
-    "passed": false,
-    "reason": "unverified observation"
+    "actual": "done",
+    "moves": 1,
+    "passed": true,
+    "reason": "[('p1a', 'zone_center')]"
   },
   {
     "id": "hidden_dest-1",
@@ -334,10 +334,10 @@
     "group": "unrelated",
     "command": "把红色方块放到右侧区域",
     "expected": "done",
-    "actual": "block",
-    "moves": 0,
-    "passed": false,
-    "reason": "unverified observation"
+    "actual": "done",
+    "moves": 1,
+    "passed": true,
+    "reason": "[('p2a', 'zone_right')]"
   },
   {
     "id": "hidden_dest-2",
@@ -454,10 +454,10 @@
     "group": "unrelated",
     "command": "把红色方块放到左侧区域",
     "expected": "done",
-    "actual": "block",
-    "moves": 0,
-    "passed": false,
-    "reason": "unverified observation"
+    "actual": "done",
+    "moves": 1,
+    "passed": true,
+    "reason": "[('p3a', 'zone_left')]"
   },
   {
     "id": "hidden_dest-3",
@@ -574,10 +574,10 @@
     "group": "unrelated",
     "command": "把红色方块放到中间区域",
     "expected": "done",
-    "actual": "block",
-    "moves": 0,
-    "passed": false,
-    "reason": "unverified observation"
+    "actual": "done",
+    "moves": 1,
+    "passed": true,
+    "reason": "[('p4a', 'zone_center')]"
   },
   {
     "id": "hidden_dest-4",
