@@ -52,7 +52,7 @@ def _resolve(selector, scene, axis, right_sign):
     if rank != expected:
         raise ValueError("方位描述不一致")
     matches = [(key, obj) for key,obj in scene.items()
-               if obj["color"] == selector["color"] and obj["shape"] in ("cube", "cuboid")]
+               if obj.get("color") == selector["color"] and obj.get("shape") in ("cube", "cuboid")]
     if matches and rank != "any":
         ordered = sorted(matches, key=lambda item:item[1]["xy"][axis]*right_sign)
         matches = ordered if rank == "leftmost" else ordered[::-1]
@@ -63,7 +63,7 @@ def _resolve(selector, scene, axis, right_sign):
     return matches[0]
 
 
-def preview(text, model, scene, axis, right_sign):
+def preview(text, model, scene, axis, right_sign, *, landing=None):
     if re.search(r"不要|不许|禁止|然后|接着|否则|如果|除非|再把|再将|搬回来", text):
         return {"status":"unsupported"}
     status = model.get("status")
@@ -95,7 +95,14 @@ def preview(text, model, scene, axis, right_sign):
             q = item["orientation"]
             if abs(q["w"]) != 1 or any(q[k] != 0 for k in ("x","y","z")):
                 raise ValueError("当前只支持轴对齐物体")
-        xy = propose(obj, ref, axis, right_sign if direction[0]=="右" else -right_sign, gap)
+        sign = right_sign if direction[0]=="右" else -right_sign
+        if landing is not None:
+            from .landing_xy import assess_landing
+            result = assess_landing(scene, a, b, axis, sign, gap, **landing)
+            if result["status"] == "candidate":
+                result.update(target=a, reference=b)
+            return result
+        xy = propose(obj, ref, axis, sign, gap)
         return {"status":"candidate", "target":a, "reference":b, "xy":xy}
     except (KeyError, TypeError, IndexError, ValueError) as exc:
         return {"status":"clarify", "reason":str(exc)}

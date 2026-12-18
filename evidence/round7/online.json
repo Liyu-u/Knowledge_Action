@@ -1,0 +1,31 @@
+{
+  "instruction": "在最靠右的蓝色方块左边放置最靠左的红色方块，二者边缘间距为4厘米",
+  "request_id": "41ebdf0b-fbb2-4aae-b364-a026822c94dd",
+  "model": {
+    "status": "goal",
+    "target": {
+      "span": "最靠左的红色方块",
+      "color": "red",
+      "rank": "leftmost"
+    },
+    "reference": {
+      "span": "最靠右的蓝色方块",
+      "color": "blue",
+      "rank": "rightmost"
+    },
+    "direction_span": "左边",
+    "gap_span": "4厘米"
+  },
+  "result": {
+    "status": "candidate",
+    "xy": [
+      0.5797937497496606,
+      0.09690443529324086
+    ],
+    "lateral_shift": 0.0,
+    "target": "instance_1",
+    "reference": "instance_5"
+  },
+  "scored_target": "red_cube_left",
+  "scored_reference": "blue_cube_right"
+}

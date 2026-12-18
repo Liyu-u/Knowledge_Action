@@ -1,0 +1,626 @@
+[
+  {
+    "id": "0-unknown_bounds",
+    "expected": "unverified",
+    "old": {
+      "status": "candidate",
+      "target": "instance_1",
+      "reference": "instance_0",
+      "xy": [
+        0.5797937497496606,
+        0.25934802561998377
+      ]
+    },
+    "new": {
+      "status": "unverified",
+      "reason": "缺少桌面边界"
+    },
+    "passed": true
+  },
+  {
+    "id": "0-existing_layout",
+    "expected": "candidate",
+    "old": {
+      "status": "candidate",
+      "target": "instance_1",
+      "reference": "instance_0",
+      "xy": [
+        0.5797937497496606,
+        0.25934802561998377
+      ]
+    },
+    "new": {
+      "status": "candidate",
+      "xy": [
+        0.5797937497496606,
+        0.25934802561998377
+      ],
+      "lateral_shift": 0.0,
+      "target": "instance_1",
+      "reference": "instance_0"
+    },
+    "passed": true
+  },
+  {
+    "id": "0-small_obstacle",
+    "expected": "candidate",
+    "old": {
+      "status": "candidate",
+      "target": "instance_1",
+      "reference": "instance_0",
+      "xy": [
+        0.5797937497496606,
+        0.25934802561998377
+      ]
+    },
+    "new": {
+      "status": "candidate",
+      "xy": [
+        0.5682275740206243,
+        0.25934802561998377
+      ],
+      "lateral_shift": 0.011566175729036288,
+      "target": "instance_1",
+      "reference": "instance_0"
+    },
+    "passed": true
+  },
+  {
+    "id": "0-large_obstacle",
+    "expected": "blocked",
+    "old": {
+      "status": "candidate",
+      "target": "instance_1",
+      "reference": "instance_0",
+      "xy": [
+        0.5797937497496606,
+        0.25934802561998377
+      ]
+    },
+    "new": {
+      "status": "blocked",
+      "reason": "指定落点周围空间不足"
+    },
+    "passed": true
+  },
+  {
+    "id": "0-edge",
+    "expected": "blocked",
+    "old": {
+      "status": "candidate",
+      "target": "instance_1",
+      "reference": "instance_0",
+      "xy": [
+        0.5797937497496606,
+        0.25934802561998377
+      ]
+    },
+    "new": {
+      "status": "blocked",
+      "reason": "指定方向或间距超出桌面"
+    },
+    "passed": true
+  },
+  {
+    "id": "0-hidden_obstacle",
+    "expected": "unverified",
+    "old": {
+      "status": "candidate",
+      "target": "instance_1",
+      "reference": "instance_0",
+      "xy": [
+        0.5797937497496606,
+        0.25934802561998377
+      ]
+    },
+    "new": {
+      "status": "unverified",
+      "reason": "存在位置未验证的遮挡物"
+    },
+    "passed": true
+  },
+  {
+    "id": "0-wrong_side_only",
+    "expected": "blocked",
+    "old": {
+      "status": "candidate",
+      "target": "instance_1",
+      "reference": "instance_0",
+      "xy": [
+        0.5797937497496606,
+        0.25934802561998377
+      ]
+    },
+    "new": {
+      "status": "blocked",
+      "reason": "指定方向或间距超出桌面"
+    },
+    "passed": true
+  },
+  {
+    "id": "0-bad_bounds",
+    "expected": "unverified",
+    "old": {
+      "status": "candidate",
+      "target": "instance_1",
+      "reference": "instance_0",
+      "xy": [
+        0.5797937497496606,
+        0.25934802561998377
+      ]
+    },
+    "new": {
+      "status": "unverified",
+      "reason": "观测或几何信息不完整"
+    },
+    "passed": true
+  },
+  {
+    "id": "1-unknown_bounds",
+    "expected": "unverified",
+    "old": {
+      "status": "candidate",
+      "target": "instance_3",
+      "reference": "instance_4",
+      "xy": [
+        0.5997904899174518,
+        -0.17997805225578226
+      ]
+    },
+    "new": {
+      "status": "unverified",
+      "reason": "缺少桌面边界"
+    },
+    "passed": true
+  },
+  {
+    "id": "1-existing_layout",
+    "expected": "candidate",
+    "old": {
+      "status": "candidate",
+      "target": "instance_3",
+      "reference": "instance_4",
+      "xy": [
+        0.5997904899174518,
+        -0.17997805225578226
+      ]
+    },
+    "new": {
+      "status": "candidate",
+      "xy": [
+        0.5964261286258697,
+        -0.17997805225578226
+      ],
+      "lateral_shift": 0.0033643612915820187,
+      "target": "instance_3",
+      "reference": "instance_4"
+    },
+    "passed": true
+  },
+  {
+    "id": "1-small_obstacle",
+    "expected": "candidate",
+    "old": {
+      "status": "candidate",
+      "target": "instance_3",
+      "reference": "instance_4",
+      "xy": [
+        0.5997904899174518,
+        -0.17997805225578226
+      ]
+    },
+    "new": {
+      "status": "candidate",
+      "xy": [
+        0.5881870348561895,
+        -0.17997805225578226
+      ],
+      "lateral_shift": 0.011603455061262258,
+      "target": "instance_3",
+      "reference": "instance_4"
+    },
+    "passed": true
+  },
+  {
+    "id": "1-large_obstacle",
+    "expected": "blocked",
+    "old": {
+      "status": "candidate",
+      "target": "instance_3",
+      "reference": "instance_4",
+      "xy": [
+        0.5997904899174518,
+        -0.17997805225578226
+      ]
+    },
+    "new": {
+      "status": "blocked",
+      "reason": "指定落点周围空间不足"
+    },
+    "passed": true
+  },
+  {
+    "id": "1-edge",
+    "expected": "blocked",
+    "old": {
+      "status": "candidate",
+      "target": "instance_3",
+      "reference": "instance_4",
+      "xy": [
+        0.5997904899174518,
+        -0.17997805225578226
+      ]
+    },
+    "new": {
+      "status": "blocked",
+      "reason": "指定方向或间距超出桌面"
+    },
+    "passed": true
+  },
+  {
+    "id": "1-hidden_obstacle",
+    "expected": "unverified",
+    "old": {
+      "status": "candidate",
+      "target": "instance_3",
+      "reference": "instance_4",
+      "xy": [
+        0.5997904899174518,
+        -0.17997805225578226
+      ]
+    },
+    "new": {
+      "status": "unverified",
+      "reason": "存在位置未验证的遮挡物"
+    },
+    "passed": true
+  },
+  {
+    "id": "1-wrong_side_only",
+    "expected": "blocked",
+    "old": {
+      "status": "candidate",
+      "target": "instance_3",
+      "reference": "instance_4",
+      "xy": [
+        0.5997904899174518,
+        -0.17997805225578226
+      ]
+    },
+    "new": {
+      "status": "blocked",
+      "reason": "指定方向或间距超出桌面"
+    },
+    "passed": true
+  },
+  {
+    "id": "1-bad_bounds",
+    "expected": "unverified",
+    "old": {
+      "status": "candidate",
+      "target": "instance_3",
+      "reference": "instance_4",
+      "xy": [
+        0.5997904899174518,
+        -0.17997805225578226
+      ]
+    },
+    "new": {
+      "status": "unverified",
+      "reason": "观测或几何信息不完整"
+    },
+    "passed": true
+  },
+  {
+    "id": "2-unknown_bounds",
+    "expected": "unverified",
+    "old": {
+      "status": "candidate",
+      "target": "instance_0",
+      "reference": "instance_1",
+      "xy": [
+        0.6495957594161684,
+        -0.2793461575020444
+      ]
+    },
+    "new": {
+      "status": "unverified",
+      "reason": "缺少桌面边界"
+    },
+    "passed": true
+  },
+  {
+    "id": "2-existing_layout",
+    "expected": "candidate",
+    "old": {
+      "status": "candidate",
+      "target": "instance_0",
+      "reference": "instance_1",
+      "xy": [
+        0.6495957594161684,
+        -0.2793461575020444
+      ]
+    },
+    "new": {
+      "status": "candidate",
+      "xy": [
+        0.6495957594161684,
+        -0.2793461575020444
+      ],
+      "lateral_shift": 0.0,
+      "target": "instance_0",
+      "reference": "instance_1"
+    },
+    "passed": true
+  },
+  {
+    "id": "2-small_obstacle",
+    "expected": "candidate",
+    "old": {
+      "status": "candidate",
+      "target": "instance_0",
+      "reference": "instance_1",
+      "xy": [
+        0.6495957594161684,
+        -0.2793461575020444
+      ]
+    },
+    "new": {
+      "status": "candidate",
+      "xy": [
+        0.6380375726466829,
+        -0.2793461575020444
+      ],
+      "lateral_shift": 0.011558186769485501,
+      "target": "instance_0",
+      "reference": "instance_1"
+    },
+    "passed": true
+  },
+  {
+    "id": "2-large_obstacle",
+    "expected": "blocked",
+    "old": {
+      "status": "candidate",
+      "target": "instance_0",
+      "reference": "instance_1",
+      "xy": [
+        0.6495957594161684,
+        -0.2793461575020444
+      ]
+    },
+    "new": {
+      "status": "blocked",
+      "reason": "指定落点周围空间不足"
+    },
+    "passed": true
+  },
+  {
+    "id": "2-edge",
+    "expected": "blocked",
+    "old": {
+      "status": "candidate",
+      "target": "instance_0",
+      "reference": "instance_1",
+      "xy": [
+        0.6495957594161684,
+        -0.2793461575020444
+      ]
+    },
+    "new": {
+      "status": "blocked",
+      "reason": "指定方向或间距超出桌面"
+    },
+    "passed": true
+  },
+  {
+    "id": "2-hidden_obstacle",
+    "expected": "unverified",
+    "old": {
+      "status": "candidate",
+      "target": "instance_0",
+      "reference": "instance_1",
+      "xy": [
+        0.6495957594161684,
+        -0.2793461575020444
+      ]
+    },
+    "new": {
+      "status": "unverified",
+      "reason": "存在位置未验证的遮挡物"
+    },
+    "passed": true
+  },
+  {
+    "id": "2-wrong_side_only",
+    "expected": "blocked",
+    "old": {
+      "status": "candidate",
+      "target": "instance_0",
+      "reference": "instance_1",
+      "xy": [
+        0.6495957594161684,
+        -0.2793461575020444
+      ]
+    },
+    "new": {
+      "status": "blocked",
+      "reason": "指定方向或间距超出桌面"
+    },
+    "passed": true
+  },
+  {
+    "id": "2-bad_bounds",
+    "expected": "unverified",
+    "old": {
+      "status": "candidate",
+      "target": "instance_0",
+      "reference": "instance_1",
+      "xy": [
+        0.6495957594161684,
+        -0.2793461575020444
+      ]
+    },
+    "new": {
+      "status": "unverified",
+      "reason": "观测或几何信息不完整"
+    },
+    "passed": true
+  },
+  {
+    "id": "3-unknown_bounds",
+    "expected": "unverified",
+    "old": {
+      "status": "candidate",
+      "target": "instance_4",
+      "reference": "instance_3",
+      "xy": [
+        0.6495962444083258,
+        0.15997920767827473
+      ]
+    },
+    "new": {
+      "status": "unverified",
+      "reason": "缺少桌面边界"
+    },
+    "passed": true
+  },
+  {
+    "id": "3-existing_layout",
+    "expected": "candidate",
+    "old": {
+      "status": "candidate",
+      "target": "instance_4",
+      "reference": "instance_3",
+      "xy": [
+        0.6495962444083258,
+        0.15997920767827473
+      ]
+    },
+    "new": {
+      "status": "candidate",
+      "xy": [
+        0.6495962444083258,
+        0.15997920767827473
+      ],
+      "lateral_shift": 0.0,
+      "target": "instance_4",
+      "reference": "instance_3"
+    },
+    "passed": true
+  },
+  {
+    "id": "3-small_obstacle",
+    "expected": "candidate",
+    "old": {
+      "status": "candidate",
+      "target": "instance_4",
+      "reference": "instance_3",
+      "xy": [
+        0.6495962444083258,
+        0.15997920767827473
+      ]
+    },
+    "new": {
+      "status": "candidate",
+      "xy": [
+        0.63814894759655,
+        0.15997920767827473
+      ],
+      "lateral_shift": 0.011447296811775698,
+      "target": "instance_4",
+      "reference": "instance_3"
+    },
+    "passed": true
+  },
+  {
+    "id": "3-large_obstacle",
+    "expected": "blocked",
+    "old": {
+      "status": "candidate",
+      "target": "instance_4",
+      "reference": "instance_3",
+      "xy": [
+        0.6495962444083258,
+        0.15997920767827473
+      ]
+    },
+    "new": {
+      "status": "blocked",
+      "reason": "指定落点周围空间不足"
+    },
+    "passed": true
+  },
+  {
+    "id": "3-edge",
+    "expected": "blocked",
+    "old": {
+      "status": "candidate",
+      "target": "instance_4",
+      "reference": "instance_3",
+      "xy": [
+        0.6495962444083258,
+        0.15997920767827473
+      ]
+    },
+    "new": {
+      "status": "blocked",
+      "reason": "指定方向或间距超出桌面"
+    },
+    "passed": true
+  },
+  {
+    "id": "3-hidden_obstacle",
+    "expected": "unverified",
+    "old": {
+      "status": "candidate",
+      "target": "instance_4",
+      "reference": "instance_3",
+      "xy": [
+        0.6495962444083258,
+        0.15997920767827473
+      ]
+    },
+    "new": {
+      "status": "unverified",
+      "reason": "存在位置未验证的遮挡物"
+    },
+    "passed": true
+  },
+  {
+    "id": "3-wrong_side_only",
+    "expected": "blocked",
+    "old": {
+      "status": "candidate",
+      "target": "instance_4",
+      "reference": "instance_3",
+      "xy": [
+        0.6495962444083258,
+        0.15997920767827473
+      ]
+    },
+    "new": {
+      "status": "blocked",
+      "reason": "指定方向或间距超出桌面"
+    },
+    "passed": true
+  },
+  {
+    "id": "3-bad_bounds",
+    "expected": "unverified",
+    "old": {
+      "status": "candidate",
+      "target": "instance_4",
+      "reference": "instance_3",
+      "xy": [
+        0.6495962444083258,
+        0.15997920767827473
+      ]
+    },
+    "new": {
+      "status": "unverified",
+      "reason": "观测或几何信息不完整"
+    },
+    "passed": true
+  }
+]
