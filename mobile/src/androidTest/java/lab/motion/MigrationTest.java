@@ -7,7 +7,12 @@ import org.json.JSONObject;
 import com.chaquo.python.*;
 
 public class MigrationTest extends Instrumentation {
-    public void onCreate(Bundle b){ super.onCreate(b); start(); }
+    private String live;
+    public void onCreate(Bundle b){
+        super.onCreate(b);
+        live=b==null?null:b.getString("isaac");
+        start();
+    }
 
     private String asset(String name) throws IOException {
         try(BufferedReader reader=new BufferedReader(new InputStreamReader(
@@ -47,6 +52,17 @@ public class MigrationTest extends Instrumentation {
     public void onStart(){
         Bundle b=new Bundle();
         try{
+            if(live!=null){
+                if(!"red".equals(live) && !"blue".equals(live))throw new AssertionError("invalid case");
+                if(getTargetContext().getSharedPreferences("pending",0).contains("plan"))
+                    throw new AssertionError("pending execution; recover first");
+                String cmd="red".equals(live)?"把左边的红色方块放到中间区域":"把右边的蓝色方块放到右侧区域";
+                JSONObject r=Agent.run(getTargetContext(),cmd,"llm","quality","auto");
+                for(String k:new String[]{"id","status","target","zone","verified","inside","error","stop_reason"})
+                    if(r.has(k))b.putString(k,r.optString(k));
+                finish(r.optBoolean("verified")?-1:0,b);
+                return;
+            }
             String suite=Agent.call(getTargetContext(),"suite");
             if(!"24".equals(suite))throw new AssertionError(suite);
             Replay replay=new Replay();

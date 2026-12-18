@@ -1261,6 +1261,27 @@ class SemanticCompiler:
                 field = f"{role}_ref"
                 current_ref = getattr(fused_event, field, None)
                 if current_ref == rule_ref:
+                    # Provider enrichment can change an entity without changing
+                    # its graph reference. Only restore a lost PLACE destination
+                    # when both descriptions are the same explicit scene label.
+                    if (role == "destination" and normalize_action(rule_event.action) == "PLACE"
+                            and normalize_action(fused_event.action) == "PLACE"):
+                        entity = fused_graph.entity(current_ref)
+                        label = rule_entity.mention
+                        matches = [obj for obj in getattr(scene, "objects", [])
+                                   if getattr(obj, "name", None) == label]
+                        if (entity and label and entity.mention == label and len(matches) == 1
+                                and matches[0].id == rule_entity.entity_id
+                                and entity.spatial_constraints == rule_entity.spatial_constraints
+                                and entity.attributes.get("category") == label
+                                and set(entity.attributes) == {"category"}):
+                            probe, _ = self.grounder.ground_graph(fused_graph.model_copy(deep=True), scene)
+                            candidate = probe.entity(current_ref)
+                            if candidate and not candidate.entity_id:
+                                # Discard only the redundant category filter.
+                                # Final grounding and validation still run below.
+                                entity.attributes.pop("category")
+                                protected.append(f"event[{index}].{role}:{rule_entity.entity_id}")
                     continue
                 if fused_graph.entity(rule_ref) is None:
                     fused_graph.entities.append(rule_entity.model_copy(deep=True))

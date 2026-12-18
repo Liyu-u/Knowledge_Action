@@ -1,0 +1,45 @@
+{
+  "schema_version": "semantic-candidate-1.0",
+  "candidates": [
+    {
+      "events": [
+        {
+          "action": "PLACE",
+          "theme": "e1",
+          "destination": "e2",
+          "evidence_span": "把左边的红色方块放到中间区域"
+        }
+      ],
+      "entities": [
+        {
+          "local_ref": "e1",
+          "description": "左边的红色方块",
+          "candidate_key": "scene-object-1",
+          "attributes": {
+            "color": "red",
+            "shape": "cube",
+            "position": "left"
+          }
+        },
+        {
+          "local_ref": "e2",
+          "description": "中间区域",
+          "candidate_key": "scene-object-8",
+          "attributes": {
+            "category": "中间区域"
+          }
+        }
+      ],
+      "relations": [],
+      "conditions": [],
+      "constraints": [],
+      "prohibitions": [],
+      "coreference_chains": [],
+      "ambiguities": [],
+      "evidence_spans": [
+        "把左边的红色方块放到中间区域"
+      ],
+      "confidence": 0.95
+    }
+  ]
+}

@@ -25,6 +25,7 @@ def digest(o):
 from integration.pipeline import retry_stop_reason, run_pipeline
 from types import SimpleNamespace
 from integration.strategy_policy import validate_strategy
+from integration.transfer_check import check_transfer
 from pathlib import Path
 from uuid import uuid4
 if __package__:
@@ -49,6 +50,7 @@ def plan(observation, cmd, link=None):
     check = validate_strategy(b, task=a, capabilities=DEFAULT_CAPABILITIES)
     if not check['passed']:
         raise ValueError(str(check['errors']))
+    check_transfer(p, a, b)
     b['input_perception_sha256'] = digest(p)
     return json.dumps(dict(id=msg['id'], task=a, strategy=b, smart=bool(bridge),
                            retry_count=0), ensure_ascii=False)
@@ -139,6 +141,7 @@ class RemoteRun:
     def run(self, current):
         if self.count:
             self.observation = dict(id="run-" + uuid4().hex, perception=self.receipt["after"])
+        check_transfer(self.observation["perception"], self.task, current)
         current["input_perception_sha256"] = digest(self.observation["perception"])
         attempt = dict(id=self.observation["id"], task=self.task, strategy=current,
                        smart=bool(self.link), retry_count=self.count, mode=self.mode,
