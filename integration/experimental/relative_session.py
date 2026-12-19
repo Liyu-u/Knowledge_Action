@@ -29,10 +29,13 @@ def _scene_matches(before, current):
 
 def run_relative_session(session, text, model, calibration, feedback_tolerances):
     """Capture, prepare, check the full trajectory, dispatch, and verify."""
-    capture = session.capture_rgbd()
-    before = capture["observation"]
-    prepared = prepare_relative(text, model, before, depth=capture["depth"],
-                                camera=capture["camera"], **calibration)
+    try:
+        capture = session.capture_rgbd()
+        before = capture["observation"]
+        prepared = prepare_relative(text, model, before, depth=capture["depth"],
+                                    camera=capture["camera"], **calibration)
+    except (KeyError, ValueError, TypeError, TimeoutError, OSError, RuntimeError):
+        return {"status": "unverified", "reason": "缺少可用的 Isaac 初始观测"}
     if prepared["status"] != "ready":
         return prepared
 
@@ -59,13 +62,16 @@ def run_relative_session(session, text, model, calibration, feedback_tolerances)
                 or any(refreshed["goal"][key] != prepared["goal"][key]
                        for key in ("target", "reference", "relation"))):
             return {"status": "unverified", "reason": "最新深度观测无法确认原落点"}
-    except (KeyError, ValueError, TypeError, TimeoutError, OSError):
+    except (KeyError, ValueError, TypeError, TimeoutError, OSError, RuntimeError):
         return {"status": "unverified", "reason": "执行前未取得有效的重采观测"}
 
     # The worker is responsible for holding the scene across snapshot
     # validation and trajectory submission. The trajectory is never rebuilt.
     receipt = session.execute_checked_trajectory(trajectory)
     execution = receipt.get("execution", {})
+    if execution.get("status") == "BLOCKED" and execution.get("safety_events") == []:
+        return {"status": "blocked", "reason": execution.get("reason", "无法派发已验证轨迹"),
+                "receipt": receipt}
     if execution.get("status") != "SUCCEEDED" or execution.get("safety_events") != []:
         return {"status": "failed", "reason": "执行失败或发生安全事件", "receipt": receipt}
 
@@ -73,8 +79,10 @@ def run_relative_session(session, text, model, calibration, feedback_tolerances)
         after, settled = session.capture_after_release(receipt)
         if after["timestamp_ns"] <= current["timestamp_ns"]:
             return {"status": "unverified", "reason": "释放后观测早于执行前复核", "receipt": receipt}
-    except (KeyError, TypeError, ValueError, TimeoutError, OSError):
+    except (KeyError, TypeError, ValueError, TimeoutError, OSError, RuntimeError):
         return {"status": "unverified", "reason": "执行后未取得两份观测", "receipt": receipt}
     result = verify_relative(prepared["goal"], before, after, settled, receipt,
                              surface_z=calibration["surface_z"], **feedback_tolerances)
-    return dict(result, receipt=receipt)
+    return dict(result, receipt=receipt, planned_pose=prepared["support"]["pose"],
+                reference_pose=next(obj["pose"] for obj in before["objects"]
+                                    if obj["id"] == prepared["goal"]["reference"]))

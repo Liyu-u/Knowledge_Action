@@ -13,7 +13,7 @@ RUN_ID = "run-" + "a" * 32
 def queue(tmp_path, monkeypatch):
     monkeypatch.setattr(gateway, "ROOT", str(tmp_path))
     monkeypatch.setenv("KA_RELATIVE", "1")
-    for folder in (".mobile-stage", "inbox", "results"):
+    for folder in (".mobile-stage", "relative-inbox", "results"):
         (tmp_path / folder).mkdir()
     return tmp_path
 
@@ -25,7 +25,7 @@ def request(**extra):
 
 def test_relative_queue_and_receipt(queue):
     assert gateway.submit_relative(request()) == {"queued": RUN_ID}
-    queued = queue / "inbox" / f"{RUN_ID}.json"
+    queued = queue / "relative-inbox" / f"{RUN_ID}.json"
     job = json.loads(queued.read_bytes())
     assert job["job_type"] == "ISAAC_RELATIVE"
     assert job["instruction"] == "把红色方块放到蓝色方块左边4厘米"
@@ -50,4 +50,4 @@ def test_relative_gateway_rejects_coordinates_or_disabled_entry(queue, monkeypat
     assert "error" in gateway.submit_relative(request(destination=[0.1, 0.2]))
     monkeypatch.delenv("KA_RELATIVE")
     assert "error" in gateway.submit_relative(request())
-    assert list((queue / "inbox").iterdir()) == []
+    assert list((queue / "relative-inbox").iterdir()) == []

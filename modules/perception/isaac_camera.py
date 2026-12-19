@@ -357,6 +357,7 @@ class IsaacCameraObservationProvider:
             # attach it to the observation object sent to the normalizer.
             "_camera_debug": {
                 "mask_area": mask_area,
+                "observed_z_span_m": float(np.ptp(points[:, 2])),
                 "segmentation_ids": sorted(label_ids),
                 "observed_spans": observed_spans,
                 "rejected_spans": rejected_spans,

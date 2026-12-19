@@ -14,7 +14,8 @@ def job(s,rid,kind,**fields):
     doc=dict(schema_version='cloud-job.v1',run_id=rid,job_id=jid,case_id='mobile-sim',job_type=kind,scene_id='complex_tabletop_v2',**fields)
     tmp=f'{ROOT}/.mobile-stage/{jid}.tmp'
     with s.open(tmp,'w') as f:f.write(json.dumps(doc))
-    s.rename(tmp,f'{ROOT}/inbox/{rid}.json')
+    queue = "relative-inbox" if kind == "ISAAC_RELATIVE" else "inbox"
+    s.rename(tmp,f'{ROOT}/{queue}/{rid}.json')
     if kind in ("ISAAC_EXECUTE", "ISAAC_RELATIVE"):return
     for _ in range(260):
         time.sleep(.35)
@@ -129,8 +130,8 @@ def submit_relative(f):
             if reservation.read_text(encoding="utf-8") != digest(request):
                 return {"error": "动态任务编号已被其他请求使用"}
             return {"queued": rid}
-        if any((Path(ROOT) / folder / path).exists() for folder, path in
-               (("results", rid), ("inbox", rid + ".json"), ("active", rid + ".json"))):
+        if (Path(ROOT) / "results" / rid).exists() or any((Path(ROOT) / folder / path).exists() for folder, path in
+               ((folder, rid + ".json") for folder in ("inbox", "active", "relative-inbox", "relative-active"))):
             return {"error": "任务编号已在使用"}
         with reservation.open("x", encoding="utf-8") as out:
             out.write(digest(request))

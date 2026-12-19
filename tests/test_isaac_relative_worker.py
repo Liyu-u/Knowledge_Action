@@ -1,0 +1,144 @@
+import io
+import json
+from pathlib import Path
+from types import SimpleNamespace
+
+import numpy as np
+import pytest
+
+import gateway
+from experiments.goal_planning.depth_benchmark import frame
+from integration.experimental.isaac_relative_worker import COVERAGE, PHASES, IsaacRelativeSession
+from integration.experimental.relative_worker_queue import process_relative_once
+from modules.perception.isaac_camera import IsaacCameraObservationProvider
+
+
+ONLINE = json.loads(Path("evidence/round7/online.json").read_bytes())
+CALIBRATION = dict(axis=1, right_sign=1, surface_z=0, grid_m=.012,
+                   tolerance_m=.006, margin=.002)
+TOLERANCES = dict(gap_tolerance=.008, support_tolerance=.008,
+                  stability_tolerance=.005, incidental_tolerance=.008)
+
+
+@pytest.mark.parametrize("case", ["first_layout", "moved_reference", "collision",
+                                  "stale", "drift", "no_planner", "state_changed", "safe_stop"])
+def test_worker_queue_uses_rgbd_and_checked_commands(tmp_path, monkeypatch, case):
+    monkeypatch.setattr(gateway, "ROOT", str(tmp_path))
+    monkeypatch.setenv("KA_RELATIVE", "1")
+    for folder in (".mobile-stage", "relative-inbox"):
+        (tmp_path / folder).mkdir()
+    rid = "run-" + "b" * 32
+    request = dict(id=rid, instruction=ONLINE["instruction"])
+    assert gateway.submit_relative(io.BytesIO(json.dumps(request).encode() + b"\n")) == {"queued": rid}
+    depth, camera, xy = frame()
+    world = dict(token=0, red=[-.10, -.12],
+                 blue=[-.10, .08 if case == "moved_reference" else .02], dispatched=0, state=0)
+    manifest = [dict(object_id=color, category="cube", color=color, shape="cube",
+                     geometry_prior=dict(width=.04, depth=.04, height=.04),
+                     segmentation_labels=[color], movable=True, graspable=True, flat_top=True)
+                for color in ("red", "blue")]
+
+    def tick():
+        if case != "stale" or world["token"] < 1:
+            world["token"] += 1
+        if case == "state_changed" and world["token"] == 2:
+            world["state"] = 1
+
+    class Sensor:
+        def get_data(self, name):
+            rgb = np.zeros((*depth.shape, 3), dtype=np.uint8)
+            segmentation = np.zeros(depth.shape, dtype=np.int32)
+            current = depth.copy()
+            for idx, color in enumerate(("red", "blue"), 1):
+                x, y = world[color]
+                if case == "drift" and world["dispatched"] and world["token"] >= 5 and color == "red":
+                    y += .02
+                patch = (abs(xy[:, :, 0] * .96 - x) <= .02) & (abs(xy[:, :, 1] * .96 - y) <= .02)
+                segmentation[patch] = idx
+                current[patch] = .96
+                rgb[patch] = (255, 0, 0) if idx == 1 else (0, 0, 255)
+            return {"rgb": rgb, "distance_to_image_plane": current,
+                    "instance_id_segmentation": (segmentation, {"idToLabels": {1: "red", 2: "blue"}})}[name]
+
+    class Motion:
+        def state_token(self):
+            return world["state"]
+
+        def plan_joint_trajectory(self, plan):
+            self.landing = plan["support"]["pose"]
+            return [dict(phase=phase, samples=[[0.0] * 7]) for phase in PHASES]
+
+        def check_joint_trajectory(self, commands):
+            self.checked = commands
+            return {part: case != "collision" or part != "carried_object" for part in COVERAGE}
+
+        def execute_joint_trajectory(self, commands, *, expected_state):
+            assert commands is self.checked and expected_state == world["state"]
+            world["dispatched"] += 1
+            if case == "safe_stop":
+                return dict(status="SAFE_STOP", safety_events=["CONTACT"], steps=[])
+            world["red"] = [self.landing["x"], self.landing["y"]]
+            return dict(status="SUCCEEDED", safety_events=[], steps=[dict(action="release", status="SUCCESS")])
+
+    class ReplayBridge:
+        def request(self, op):
+            return {"intent": "replay"}
+
+        def create(self, **kwargs):
+            assert kwargs["messages"][-1]["content"] == ONLINE["instruction"]
+            return SimpleNamespace(id="replay", choices=[SimpleNamespace(
+                finish_reason="stop", message=SimpleNamespace(content=json.dumps(ONLINE["model"])))])
+
+    provider = IsaacCameraObservationProvider(Sensor(), camera, manifest=manifest,
+                                              clock=lambda: world["token"], min_visible_objects=2)
+    def build_session(job):
+        return IsaacRelativeSession(
+            run_id=job["run_id"], world_id="world", worker_id="worker", provider=provider,
+            render_tick=tick, frame_token=lambda: world["token"], axis_aligned=lambda _: True,
+            motion=None if case == "no_planner" else Motion(), settle_frames=2, max_top_span_m=.004)
+
+    if case == "safe_stop":
+        with pytest.raises(RuntimeError, match="safety stop"):
+            process_relative_once(tmp_path, build_session, CALIBRATION, TOLERANCES,
+                                  model_bridge=ReplayBridge())
+        result = gateway.receipt(io.BytesIO(rid.encode()))
+        assert result["receipt"]["execution"]["status"] == "SAFE_STOP"
+        assert (tmp_path / "relative-active" / f"{rid}.json").is_file()
+        assert world["dispatched"] == 1
+        return
+
+    assert process_relative_once(tmp_path, build_session, CALIBRATION, TOLERANCES,
+                                 model_bridge=ReplayBridge())
+    result = gateway.receipt(io.BytesIO(rid.encode()))
+    if case in ("first_layout", "moved_reference"):
+        assert result["status"] == "verified", result
+        assert result["reference_pose"]["y"] == pytest.approx(world["blue"][1], abs=.006)
+        assert result["planned_pose"]["y"] == pytest.approx(world["blue"][1] - .08, abs=.014)
+    elif case == "drift":
+        assert result["status"] == "failed", result
+    elif case == "state_changed":
+        assert result["status"] == "blocked", result
+    else:
+        assert result["status"] == "unverified", result
+    assert world["dispatched"] == int(case in ("first_layout", "moved_reference", "drift"))
+    assert not process_relative_once(tmp_path, None, CALIBRATION, TOLERANCES)
+
+
+def test_interrupted_claim_pauses_queue_on_next_tick(tmp_path, monkeypatch):
+    monkeypatch.setattr(gateway, "ROOT", str(tmp_path))
+    monkeypatch.setenv("KA_RELATIVE", "1")
+    for folder in (".mobile-stage", "relative-inbox"):
+        (tmp_path / folder).mkdir()
+    rid = "run-" + "c" * 32
+    request = dict(id=rid, instruction=ONLINE["instruction"])
+    gateway.submit_relative(io.BytesIO(json.dumps(request).encode() + b"\n"))
+
+    def unavailable(job):
+        raise RuntimeError("Isaac world unavailable")
+
+    with pytest.raises(RuntimeError, match="world unavailable"):
+        process_relative_once(tmp_path, unavailable, CALIBRATION, TOLERANCES)
+    assert gateway.receipt(io.BytesIO(rid.encode())) == {"error": "UNVERIFIED_WORKER_STATE"}
+    assert (tmp_path / "relative-active" / f"{rid}.json").is_file()
+    with pytest.raises(RuntimeError, match="inspection"):
+        process_relative_once(tmp_path, None, CALIBRATION, TOLERANCES)
