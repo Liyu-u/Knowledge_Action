@@ -391,6 +391,17 @@ class IsaacCameraObservationProvider:
         return depth_values
 
     def observe(self, *, allow_timestamp_reuse: bool = False) -> dict[str, Any]:
+        observation, _ = self._observe(allow_timestamp_reuse=allow_timestamp_reuse)
+        return observation
+
+    def observe_with_frame(self) -> tuple[dict[str, Any], dict[str, Any]]:
+        """Return the same sampled buffers used to construct this observation.
+
+        The caller must hold the simulator world while sampling the annotators.
+        """
+        return self._observe(include_frame=True)
+
+    def _observe(self, *, allow_timestamp_reuse: bool = False, include_frame: bool = False):
         np = _numpy()
         rgb_raw, _ = _read_sensor(self.sensor, "rgb")
         depth_raw, _ = _read_sensor(self.sensor, self.depth_annotator)
@@ -468,12 +479,16 @@ class IsaacCameraObservationProvider:
             "min_visible_objects": self.min_visible_objects,
             "objects": debug,
         }
-        if self.frame_sink is not None:
+        frame = None
+        if self.frame_sink is not None or include_frame:
             metadata = dict(self.camera_model, observation_id=observation_id,
                             timestamp_ns=timestamp, depth_type=self.depth_annotator,
                             depth_unit="m", sampling="provider_observe")
-            self.frame_sink(rgb.copy(), depth_values.copy(), metadata)
-        return observation
+            if self.frame_sink is not None:
+                self.frame_sink(rgb.copy(), depth_values.copy(), deepcopy(metadata))
+            if include_frame:
+                frame = dict(rgb=rgb.copy(), depth=depth_values.copy(), camera=deepcopy(metadata))
+        return observation, frame
 
     def health(self) -> dict[str, Any]:
         if not self.last_metrics:
