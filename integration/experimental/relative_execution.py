@@ -1,5 +1,6 @@
 """Run a depth-checked relative placement through the local executor."""
 from math import dist
+from copy import deepcopy
 from uuid import uuid4
 
 from integration.adapters import strategy
@@ -12,8 +13,8 @@ from .depth_preview import preview_with_depth
 from .relative_feedback import bind_goal, _geometry
 
 
-def simulate_relative(text, model, observation, *, axis, right_sign, depth, camera,
-                      surface_z, grid_m, tolerance_m, margin, failures=None):
+def prepare_relative(text, model, observation, *, axis, right_sign, depth, camera,
+                     surface_z, grid_m, tolerance_m, margin):
     observation_id = observation["quality"]["observation_id"]
     scene, labels = anonymize(observation, 0)
     candidate = preview_with_depth(
@@ -45,13 +46,35 @@ def simulate_relative(text, model, observation, *, axis, right_sign, depth, came
     if not plan.get("success") or not validate_strategy(
             plan, task=task, capabilities=DEFAULT_CAPABILITIES)["passed"]:
         return {"status": "blocked", "reason": "策略校验失败"}
-    backend = MockBackend(dict(objects, **{destination: support}), failures)
+    return dict(status="ready", goal=goal, candidate=candidate, support=support,
+                task=task, plan=plan, observation=deepcopy(observation))
+
+
+def simulate_relative(text, model, observation, *, failures=None, **calibration):
+    prepared = prepare_relative(text, model, observation, **calibration)
+    return execute_relative_locally(prepared, observation, failures=failures)
+
+
+def execute_relative_locally(prepared, observation, *, failures=None):
+    if prepared["status"] != "ready":
+        return prepared
+    if prepared["observation"] != observation:
+        return {"status": "unverified", "reason": "执行前观测已变化，需重新规划"}
+    goal, candidate, plan = (prepared[key] for key in ("goal", "candidate", "plan"))
+    support = prepared["support"]
+    pose = support["pose"]
+    objects = {obj["id"]: obj for obj in observation["objects"]}
+    if support["id"] in objects or not validate_strategy(
+            plan, task=prepared["task"], capabilities=DEFAULT_CAPABILITIES)["passed"]:
+        return {"status": "blocked", "reason": "执行前策略校验失败"}
+    backend = MockBackend(dict(objects, **{support["id"]: support}), failures)
     receipt = ExecutorAdapter(backend).run(plan)
     state = backend.snapshot()
     placed = state["objects"][goal["target"]]["pose"]
     success = (receipt["status"] == "SUCCEEDED" and not state["safe_stopped"]
                and state["held_id"] is None
-               and dist([placed[k] for k in ("x", "y", "z")], [x, y, pose["z"]]) < 1e-9
+               and dist([placed[k] for k in ("x", "y", "z")],
+                        [pose[k] for k in ("x", "y", "z")]) < 1e-9
                and all(state["objects"][key] == obj for key,obj in objects.items()
                        if key != goal["target"]))
     return dict(status="simulated" if success else "failed", goal=goal,
