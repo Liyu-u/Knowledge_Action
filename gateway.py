@@ -15,7 +15,7 @@ def job(s,rid,kind,**fields):
     tmp=f'{ROOT}/.mobile-stage/{jid}.tmp'
     with s.open(tmp,'w') as f:f.write(json.dumps(doc))
     s.rename(tmp,f'{ROOT}/inbox/{rid}.json')
-    if kind=="ISAAC_EXECUTE":return
+    if kind in ("ISAAC_EXECUTE", "ISAAC_RELATIVE"):return
     for _ in range(260):
         time.sleep(.35)
         try:
@@ -103,6 +103,43 @@ def resume(f):
     latest=plan
     return dict(queued=rid)
 
+def submit_relative(f):
+    if os.getenv("KA_RELATIVE") != "1":
+        return {"error": "动态任务入口尚未启用"}
+    line = f.readline(8192)
+    if not line.endswith(b"\n"):
+        return {"error": "动态任务请求不完整"}
+    try:
+        request = json.loads(line)
+        rid, instruction = request["id"], request["instruction"]
+        if (set(request) != {"id", "instruction"}
+                or not re.fullmatch(r"run-[0-9a-f]{32}", rid)
+                or not isinstance(instruction, str)
+                or not 1 <= len(instruction.strip()) <= 512
+                or any(ord(char) < 32 for char in instruction)):
+            raise ValueError
+    except (KeyError, TypeError, ValueError):
+        return {"error": "动态任务请求无效"}
+
+    # Reserve durably before queue admission. A replay can query the same run,
+    # but cannot dispatch it again after the worker moves the inbox file.
+    reservation = Path(ROOT) / ".mobile-stage" / (rid + ".relative")
+    with lock:
+        if reservation.exists():
+            if reservation.read_text(encoding="utf-8") != digest(request):
+                return {"error": "动态任务编号已被其他请求使用"}
+            return {"queued": rid}
+        if any((Path(ROOT) / folder / path).exists() for folder, path in
+               (("results", rid), ("inbox", rid + ".json"), ("active", rid + ".json"))):
+            return {"error": "任务编号已在使用"}
+        with reservation.open("x", encoding="utf-8") as out:
+            out.write(digest(request))
+            out.flush()
+            os.fsync(out.fileno())
+    job(LocalFiles, rid, "ISAAC_RELATIVE", instruction=instruction.strip())
+    return {"queued": rid}
+
+
 def receipt(f):
     rid=f.readline(64).decode().strip()
     if not re.fullmatch(r'run-[0-9a-f]{32}',rid):raise ValueError("bad id")
@@ -112,6 +149,13 @@ def receipt(f):
         done=read('complete')
     except FileNotFoundError:
         return dict(wait=True)
+    if done['job_type'] == 'ISAAC_RELATIVE':
+        if done['status'] != 'SUCCEEDED':
+            return dict(error=done['status'])
+        result = read('relative')
+        if result.get('id') != rid:
+            raise ValueError("动态任务回执编号不符")
+        return result
     if done['job_type']!='ISAAC_EXECUTE':return dict(wait=True)
     if done['status']!='SUCCEEDED':return dict(error=done['status'])
     return dict(id=rid,execution=read('execution'),after=read('perception_after'),
@@ -164,6 +208,11 @@ class API(socketserver.BaseRequestHandler):
                 if kind==b'model':
                     from model_gateway import serve
                     finish_response(conn, json.dumps(serve(f)).encode()+b'\n')
+                    return
+                if kind == b'relative':
+                    # A transport failure during admission must leave the phone
+                    # tracking the original request instead of inviting a resend.
+                    finish_response(conn, json.dumps(submit_relative(f), ensure_ascii=False).encode()+b'\n')
                     return
                 if kind not in (b'sim4',b'sim5',b'resume'):return
                 if kind==b'resume' and os.getenv('KA_RESUME')!='1':return

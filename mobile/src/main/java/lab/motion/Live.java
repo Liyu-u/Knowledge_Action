@@ -33,14 +33,14 @@ public class Live extends Activity {
         image=new ImageView(this);image.setAdjustViewBounds(true);box.addView(image,-1,-2);
         line("RGB-D 感知   ·   手机规划与验证   ·   Franka",14);
         EditText edit=new EditText(this);edit.setText("把左边的红色方块放到中间区域");box.addView(edit);
-        Spinner smart=choice("mode","规则规划 · 原网关","智能规划 · 云端模型","混合规划 · 规则与云端模型");
+        Spinner smart=choice("mode","规则规划 · 原网关","智能规划 · 云端模型","混合规划 · 规则与云端模型","动态相对放置 · 试用");
         Spinner policy=choice("policy","策略审查 · 跟随服务器","仅生成计划","独立审查一次","独立审查两次");
         Spinner profile=choice("profile","结果复核 · 自动","复杂任务复核","专家复核");
         smart.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener(){
             public void onNothingSelected(AdapterView<?> parent){}
             public void onItemSelected(AdapterView<?> parent,View view,int index,long id){
-                policy.setVisibility(index==0?View.GONE:View.VISIBLE);
-                profile.setVisibility(index==0?View.GONE:View.VISIBLE);
+                policy.setVisibility(index==1 || index==2 ? View.VISIBLE : View.GONE);
+                profile.setVisibility(index==1 || index==2 ? View.VISIBLE : View.GONE);
             }
         });
         Button run=new Button(this);run.setText(getSharedPreferences("pending",0).contains("plan")?"查询上次任务":"运行云端仿真");box.addView(run);
@@ -76,21 +76,29 @@ public class Live extends Activity {
         });
         run.setOnClickListener(v->{
             String cmd=edit.getText().toString().trim();
-            if(cmd.isEmpty()||cmd.contains("\n")||cmd.equals("frame"))return;
+            boolean pending = getSharedPreferences("pending", 0).contains("plan");
+            boolean relative = pending ? Agent.relativePending(this) : smart.getSelectedItemPosition() == 3;
+            if(!pending && (cmd.isEmpty()||cmd.contains("\n")||cmd.equals("frame")))return;
             preview.setEnabled(false);
             String review=new String[]{"default","planner","quality","max"}[policy.getSelectedItemPosition()];
             String diagnosis=new String[]{"auto","hard","expert"}[profile.getSelectedItemPosition()];
             getPreferences(0).edit().putInt("mode",smart.getSelectedItemPosition())
                     .putInt("policy",policy.getSelectedItemPosition()).putInt("profile",profile.getSelectedItemPosition()).apply();
             policy.setEnabled(false);profile.setEnabled(false);
-            String online=new String[]{"rule","llm","hybrid"}[smart.getSelectedItemPosition()];smart.setEnabled(false);run.setEnabled(false);edit.setEnabled(false);result.setText("已提交 · 等待云端观测、执行与复核");
+            String online=new String[]{"rule","llm","hybrid","llm"}[smart.getSelectedItemPosition()];smart.setEnabled(false);run.setEnabled(false);edit.setEnabled(false);result.setText("已提交 · 等待云端观测、执行与复核");
             new Thread(()->{
                 String msg;
                 try{
+                    if (relative) {
+                        JSONObject r = Agent.runRelative(this, cmd);
+                        msg = ("verified".equals(r.getString("status")) ? "动态放置已验证" : r.getString("status"))
+                                + "\n" + r.optString("reason", "") + "\n" + r.getString("id");
+                    } else {
                     JSONObject r=Agent.run(this,cmd,online,review,diagnosis);
                     msg=r.has("error")?"未完成  "+r.getString("error"):
                        r.getString("status")+"   ·   TraceCoder "+r.getString("passed")+"\n"+r.getString("target")+" → "+r.getString("zone")+
                        "\nRGB-D 平面落区检查  "+r.optString("inside","无法验证")+"\n综合通过 "+r.getBoolean("verified")+" · 修复 "+r.getInt("retry_count")+" 次\n"+r.optString("stop_reason")+"\n\n"+r.getJSONArray("steps").join("\n").replace("\"","")+"\n\n"+r.getString("id");
+                    }
                 }catch(Exception e){msg="任务未完成，重试前请核对状态  "+e.getMessage();}
                 String text=msg;runOnUiThread(()->{result.setText(text);run.setText(getSharedPreferences("pending",0).contains("plan")?"查询上次任务":"运行云端仿真");smart.setEnabled(true);profile.setEnabled(true);policy.setEnabled(true);run.setEnabled(true);edit.setEnabled(true);preview.setEnabled(true);});
             }).start();

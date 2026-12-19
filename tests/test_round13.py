@@ -5,7 +5,9 @@ from pathlib import Path
 import pytest
 
 from experiments.goal_planning.depth_benchmark import frame
-from integration.experimental.relative_session import run_relative_session
+from types import SimpleNamespace
+
+from integration.experimental.relative_job import run_relative_job
 
 
 @pytest.mark.parametrize("case,status,calls", [
@@ -79,8 +81,27 @@ def test_relative_session(case,status,calls):
             return frames
 
     record=json.loads(Path("evidence/round7/online.json").read_bytes())
-    result=run_relative_session(Session(),record["instruction"],record["model"],
+    class ModelBridge:
+        def __init__(self):
+            self.calls = 0
+
+        def request(self, op):
+            assert op == "models"
+            return {"intent": "test"}
+
+        def create(self, **kwargs):
+            self.calls += 1
+            assert kwargs["messages"][-1]["content"] == record["instruction"]
+            choice = SimpleNamespace(finish_reason="stop",
+                                     message=SimpleNamespace(content=json.dumps(record["model"])))
+            return SimpleNamespace(choices=[choice], id="test-model-request")
+
+    bridge = ModelBridge()
+    job = dict(job_type="ISAAC_RELATIVE", run_id="run", instruction=record["instruction"])
+    result=run_relative_job(job,Session(),bridge,
         dict(axis=1,right_sign=1,surface_z=0,grid_m=.012,tolerance_m=.006,margin=.002),
         dict(gap_tolerance=.005,support_tolerance=.005,stability_tolerance=.003,incidental_tolerance=.008))
+    assert result["id"] == "run" and result["model_request_id"] == "test-model-request"
+    assert bridge.calls == 1
     assert result["status"]==status
     assert visited==calls

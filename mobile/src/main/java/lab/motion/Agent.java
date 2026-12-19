@@ -104,6 +104,33 @@ public final class Agent {
     }
 
 
+    static boolean relativePending(Context context) {
+        return context.getSharedPreferences("pending", 0).getBoolean("relative", false);
+    }
+
+    static synchronized JSONObject runRelative(Context context, String instruction) throws Exception {
+        try (ModelLink link = new ModelLink(context)) {
+            if (link.state.contains("plan") && !relativePending(context))
+                throw new IOException("请先查询上次固定区域任务");
+            if (!relativePending(context)) {
+                JSONObject request = new JSONObject();
+                request.put("id", "run-" + java.util.UUID.randomUUID().toString().replace("-", ""));
+                request.put("instruction", instruction);
+                try (Socket socket = Cloud.connect(context, "relative")) {
+                    socket.setSoTimeout(15000);
+                    if (!link.state.edit().putBoolean("relative", true)
+                            .putString("plan", request.toString()).commit())
+                        throw new IOException("无法保存动态任务编号");
+                    submit(socket, link.state, "{}", request.toString());
+                }
+            }
+            JSONObject result = new JSONObject(link.receipt());
+            if (!link.state.edit().clear().commit())
+                throw new IOException("未能清除已完成任务");
+            return result;
+        }
+    }
+
     static synchronized JSONObject run(Context context,String cmd,String mode,String policy,String profile) throws Exception {
         try(ModelLink link=new ModelLink(context)){
             JSONObject result=new JSONObject(call(context,"run_task",cmd,mode,link,policy,profile));
