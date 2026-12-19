@@ -7,6 +7,26 @@ from .relative_execution import prepare_relative
 from .relative_feedback import verify_relative
 
 
+def _scene_matches(before, current):
+    def geometry(frame):
+        return sorted(
+            ((obj["id"], obj["pose"], obj["dimensions"], obj["orientation"], obj["execution"])
+             for obj in frame["objects"]), key=lambda item:item[0])
+
+    return (
+        before.get("clock_domain") == current.get("clock_domain")
+        and bool(before.get("clock_domain"))
+        and type(current.get("timestamp_ns")) is int
+        and type(before.get("timestamp_ns")) is int
+        and current["timestamp_ns"] > before["timestamp_ns"]
+        and current["quality"]["observation_id"] != before["quality"]["observation_id"]
+        and all(before["provenance"].get(key)
+                and before["provenance"][key] == current["provenance"].get(key)
+                for key in ("backend", "world_id", "worker_instance_id"))
+        and geometry(before) == geometry(current)
+    )
+
+
 def run_relative_session(session, text, model, calibration, feedback_tolerances):
     """Capture, prepare, check the full trajectory, dispatch, and verify."""
     capture = session.capture_rgbd()
@@ -27,6 +47,21 @@ def run_relative_session(session, text, model, calibration, feedback_tolerances)
             or trajectory.get("observation_id") != before["quality"]["observation_id"]):
         return {"status": "blocked", "reason": "完整轨迹检查未通过"}
 
+    try:
+        fresh = session.capture_rgbd()
+        current = fresh["observation"]
+        if not _scene_matches(before, current):
+            return {"status": "unverified", "reason": "执行前场景已变化或重采帧过期"}
+        refreshed = prepare_relative(text, model, current, depth=fresh["depth"],
+                                     camera=fresh["camera"], **calibration)
+        if (refreshed["status"] != "ready"
+                or refreshed["support"]["pose"] != prepared["support"]["pose"]
+                or any(refreshed["goal"][key] != prepared["goal"][key]
+                       for key in ("target", "reference", "relation"))):
+            return {"status": "unverified", "reason": "最新深度观测无法确认原落点"}
+    except (KeyError, ValueError, TypeError, TimeoutError, OSError):
+        return {"status": "unverified", "reason": "执行前未取得有效的重采观测"}
+
     # The worker is responsible for holding the scene across snapshot
     # validation and trajectory submission. The trajectory is never rebuilt.
     receipt = session.execute_checked_trajectory(trajectory)
@@ -36,7 +71,9 @@ def run_relative_session(session, text, model, calibration, feedback_tolerances)
 
     try:
         after, settled = session.capture_after_release(receipt)
-    except (ValueError, TimeoutError, OSError):
+        if after["timestamp_ns"] <= current["timestamp_ns"]:
+            return {"status": "unverified", "reason": "释放后观测早于执行前复核", "receipt": receipt}
+    except (KeyError, TypeError, ValueError, TimeoutError, OSError):
         return {"status": "unverified", "reason": "执行后未取得两份观测", "receipt": receipt}
     result = verify_relative(prepared["goal"], before, after, settled, receipt,
                              surface_z=calibration["surface_z"], **feedback_tolerances)

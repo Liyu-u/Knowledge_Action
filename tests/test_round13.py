@@ -9,14 +9,16 @@ from integration.experimental.relative_session import run_relative_session
 
 
 @pytest.mark.parametrize("case,status,calls", [
-    ("ok","verified",["capture","plan","execute","feedback"]),
+    ("ok","verified",["capture","plan","capture","execute","feedback"]),
     ("stale","unverified",["capture"]),
     ("no_planner","unverified",["capture","plan"]),
     ("partial","blocked",["capture","plan"]),
     ("collision","blocked",["capture","plan"]),
-    ("stop","failed",["capture","plan","execute"]),
-    ("missing_feedback","unverified",["capture","plan","execute","feedback"]),
-    ("drift","failed",["capture","plan","execute","feedback"]),
+    ("stop","failed",["capture","plan","capture","execute"]),
+    ("missing_feedback","unverified",["capture","plan","capture","execute","feedback"]),
+    ("changed","unverified",["capture","plan","capture"]),
+    ("reused","unverified",["capture","plan","capture"]),
+    ("drift","failed",["capture","plan","capture","execute","feedback"]),
 ])
 def test_relative_session(case,status,calls):
     depth,camera,_ = frame()
@@ -33,7 +35,14 @@ def test_relative_session(case,status,calls):
     class Session:
         def capture_rgbd(self):
             visited.append("capture")
-            return dict(observation=before,depth=depth,camera=camera)
+            if visited == ["capture"] or case=="reused":
+                return dict(observation=before,depth=depth,camera=camera)
+            latest=deepcopy(before)
+            latest["timestamp_ns"]=2
+            latest["quality"]["observation_id"]="frame-2"
+            if case=="changed":
+                latest["objects"][1]["pose"]["x"]+=.01
+            return dict(observation=latest,depth=depth,camera=dict(camera,observation_id="frame-2"))
 
         def plan_full_trajectory(self, prepared):
             visited.append("plan")
@@ -59,12 +68,12 @@ def test_relative_session(case,status,calls):
             if case=="missing_feedback":
                 raise TimeoutError
             frames=[]
-            for i in (2,3):
+            for i in (3,4):
                 obs=deepcopy(before)
                 obs.update(timestamp_ns=i)
                 obs["quality"]["observation_id"]=f"frame-{i}"
                 obs["objects"][0]["pose"]=dict(self.prepared["support"]["pose"])
-                if case=="drift" and i==3:
+                if case=="drift" and i==4:
                     obs["objects"][0]["pose"]["x"]+=.008
                 frames.append(obs)
             return frames
