@@ -111,6 +111,12 @@ class IsaacRelativeSession:
         limits = getattr(self.motion, "joint_limits", None)
         if not callable(limits) or not valid_joint_trajectory(commands, PHASES, limits()):
             return None
+        read_positions = getattr(self.motion, "joint_positions", None)
+        if not callable(read_positions):
+            return None
+        start = commands[0]["samples"][0]["joints"]
+        if tuple(start) != tuple(read_positions()):
+            return None
         command_hash = _digest(commands)
         coverage = self.motion.check_joint_trajectory(commands)
         if (not isinstance(coverage, dict)
@@ -128,7 +134,8 @@ class IsaacRelativeSession:
         plan = self.protected_plan
         self.protected_plan = None
         if (plan is None or ticket is not plan[0] or _digest(ticket) != plan[4]
-                or _digest(plan[1]) != plan[2] or self.motion.state_token() != plan[3]):
+                or _digest(plan[1]) != plan[2] or self.motion.state_token() != plan[3]
+                or tuple(self.motion.joint_positions()) != tuple(plan[1][0]["samples"][0]["joints"])):
             return {"id": self.run_id, "execution": dict(status="BLOCKED", safety_events=[],
                      reason="Isaac start state or checked trajectory changed")}
         # The simulation thread stays in this method through dispatch. The

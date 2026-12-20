@@ -14,6 +14,15 @@ def valid_joint_trajectory(commands, phases, limits):
         if not all(isfinite(a) and isfinite(b) and isfinite(v) and a < b and v > 0
                    for a, b, v in zip(lower, upper, speed)):
             return False
+        # The coupled Panda fingers can report different actor speed limits.
+        # Apply the stricter measured bound to both sides.
+        names = limits.get("names")
+        if names is not None:
+            expected = [f"panda_joint{i}" for i in range(1, 8)]
+            expected.extend(["panda_finger_joint1", "panda_finger_joint2"])
+            if list(names) != expected:
+                return False
+        speed = list(speed[:7]) + [min(speed[7:])] * 2
         previous_time = None
         previous_joints = None
         for phase, command in zip(phases, commands):

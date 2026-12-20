@@ -21,7 +21,7 @@ TOLERANCES = dict(gap_tolerance=.008, support_tolerance=.008,
 
 
 @pytest.mark.parametrize("case", ["first_layout", "moved_reference", "cloud_center", "collision",
-                                  "stale", "drift", "no_planner", "state_changed", "safe_stop",
+                                  "stale", "drift", "no_planner", "state_changed", "bad_start", "safe_stop",
                                   "preview_stable", "preview_moved", "preview_stale", "preview_world_change"])
 def test_worker_queue_uses_rgbd_and_checked_commands(tmp_path, monkeypatch, case):
     monkeypatch.setattr(gateway, "ROOT", str(tmp_path))
@@ -64,6 +64,9 @@ def test_worker_queue_uses_rgbd_and_checked_commands(tmp_path, monkeypatch, case
                     "instance_id_segmentation": (segmentation, {"idToLabels": {1: "red", 2: "blue"}})}[name]
 
     class Motion:
+        def joint_positions(self):
+            return [.1] * 9 if case == "bad_start" else [0.] * 9
+
         def joint_limits(self):
             return dict(lower=[-1] * 9, upper=[1] * 9, speed=[1] * 9)
 

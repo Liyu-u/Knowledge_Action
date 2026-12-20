@@ -25,3 +25,16 @@ def test_trajectory_schedule_checks_between_phases(fault):
         sample["joints"] = [0] * 7
     commands[3]["samples"][0] = sample
     assert valid_joint_trajectory(commands, PHASES, limits) == (fault == "none")
+
+
+def test_coupled_fingers_use_stricter_cloud_limit():
+    import json
+    from pathlib import Path
+
+    limits = json.loads(Path("evidence/round20/physx_joint_sweep.json").read_bytes())["limits"]
+    home = [0., 0., 0., -1., 0., 1., 0., 0., 0.]
+    commands = [dict(phase=phase, samples=[dict(t_s=i * .05, joints=home.copy())])
+                for i, phase in enumerate(PHASES)]
+    assert valid_joint_trajectory(commands, PHASES, limits)
+    commands[1]["samples"][0]["joints"][8] = .03
+    assert not valid_joint_trajectory(commands, PHASES, limits)
