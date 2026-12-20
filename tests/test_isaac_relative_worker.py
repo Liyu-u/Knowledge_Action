@@ -20,7 +20,7 @@ TOLERANCES = dict(gap_tolerance=.008, support_tolerance=.008,
                   stability_tolerance=.005, incidental_tolerance=.008)
 
 
-@pytest.mark.parametrize("case", ["first_layout", "moved_reference", "cloud_center", "collision",
+@pytest.mark.parametrize("case", ["pair", "pair_stop", "pair_switch", "first_layout", "moved_reference", "cloud_center", "collision",
                                   "stale", "drift", "no_planner", "state_changed", "bad_start", "safe_stop",
                                   "replan_once", "replan_twice", "preview_stable", "preview_moved", "preview_stale", "preview_world_change"])
 def test_worker_queue_uses_rgbd_and_checked_commands(tmp_path, monkeypatch, case):
@@ -29,15 +29,20 @@ def test_worker_queue_uses_rgbd_and_checked_commands(tmp_path, monkeypatch, case
     for folder in (".mobile-stage", "relative-inbox"):
         (tmp_path / folder).mkdir()
     rid = "run-" + "b" * 32
-    request = dict(id=rid, instruction=ONLINE["instruction"])
+    pair = case.startswith("pair")
+    records = json.loads(Path("evidence/generalization/pair.json").read_bytes())
+    instruction = "，然后".join(row["text"] for row in records) if pair else ONLINE["instruction"]
+    request = dict(id=rid, instruction=instruction)
     assert gateway.submit_relative(io.BytesIO(json.dumps(request).encode() + b"\n")) == {"queued": rid}
     depth, camera, xy = frame()
     world = dict(token=0, red=[-.10, -.12],
                  blue=[-.10, .08 if case == "moved_reference" else .02], dispatched=0, state=0)
+    colors = ("red", "blue", "green") if pair else ("red", "blue")
+    world["green"] = [.15, .12]
     manifest = [dict(object_id=color, category="cube", color=color, shape="cube",
                      geometry_prior=dict(width=.04, depth=.04, height=.04),
                      segmentation_labels=[color], movable=True, graspable=True, flat_top=True)
-                for color in ("red", "blue")]
+                for color in colors]
 
     def tick():
         if case not in ("stale", "preview_stale") or world["token"] < 1:
@@ -54,16 +59,16 @@ def test_worker_queue_uses_rgbd_and_checked_commands(tmp_path, monkeypatch, case
             rgb = np.zeros((*depth.shape, 3), dtype=np.uint8)
             segmentation = np.zeros(depth.shape, dtype=np.int32)
             current = depth.copy()
-            for idx, color in enumerate(("red", "blue"), 1):
+            for idx, color in enumerate(colors, 1):
                 x, y = world[color]
                 if case == "drift" and world["dispatched"] and world["token"] >= 5 and color == "red":
                     y += .02
                 patch = (abs(xy[:, :, 0] * .96 - x) <= .02) & (abs(xy[:, :, 1] * .96 - y) <= .02)
                 segmentation[patch] = idx
                 current[patch] = .96
-                rgb[patch] = (255, 0, 0) if idx == 1 else (0, 0, 255)
+                rgb[patch] = [(255, 0, 0), (0, 0, 255), (0, 255, 0)][idx-1]
             return {"rgb": rgb, "distance_to_image_plane": current,
-                    "instance_id_segmentation": (segmentation, {"idToLabels": {1: "red", 2: "blue"}})}[name]
+                    "instance_id_segmentation": (segmentation, {"idToLabels": {1: "red", 2: "blue", 3: "green"}})}[name]
 
     class Motion:
         def safe_to_replan_empty(self):
@@ -79,6 +84,8 @@ def test_worker_queue_uses_rgbd_and_checked_commands(tmp_path, monkeypatch, case
             return world["state"]
 
         def plan_joint_trajectory(self, plan):
+            self.target = plan["goal"]["target"]
+            assert 0 < plan["grasp"]["opening_m"] <= .08
             self.landing = plan["support"]["pose"]
             return [dict(phase=phase, samples=[dict(t_s=i, joints=[0.0] * 9)])
                     for i, phase in enumerate(PHASES)]
@@ -90,9 +97,9 @@ def test_worker_queue_uses_rgbd_and_checked_commands(tmp_path, monkeypatch, case
         def execute_joint_trajectory(self, commands, *, expected_state):
             assert commands is self.checked and expected_state == world["state"]
             world["dispatched"] += 1
-            if case == "safe_stop":
+            if case in ("safe_stop", "pair_stop"):
                 return dict(status="SAFE_STOP", safety_events=["CONTACT"], steps=[])
-            world["red"] = [self.landing["x"], self.landing["y"]]
+            world[self.target] = [self.landing["x"], self.landing["y"]]
             return dict(status="SUCCEEDED", safety_events=[], steps=[dict(action="release", status="SUCCESS")])
 
     class ReplayBridge:
@@ -100,6 +107,10 @@ def test_worker_queue_uses_rgbd_and_checked_commands(tmp_path, monkeypatch, case
             return {"intent": "replay"}
 
         def create(self, **kwargs):
+            if pair:
+                row = next(r for r in records if r["text"] == kwargs["messages"][-1]["content"])
+                return SimpleNamespace(id=row["request_id"], choices=[SimpleNamespace(
+                    finish_reason="stop", message=SimpleNamespace(content=json.dumps(row["model"])))])
             assert kwargs["messages"][-1]["content"] == ONLINE["instruction"]
             return SimpleNamespace(id="replay", choices=[SimpleNamespace(
                 finish_reason="stop", message=SimpleNamespace(content=json.dumps(ONLINE["model"])))])
@@ -152,9 +163,31 @@ def test_worker_queue_uses_rgbd_and_checked_commands(tmp_path, monkeypatch, case
             assert result["status"] == "unverified", result
         return
 
-    if case == "safe_stop":
+    if pair and case != "pair_stop":
+        session = build_session(dict(run_id=rid))
+        original = session.capture_rgbd
+
+        def capture():
+            frame_data = original()
+            if case == "pair_switch" and world["token"] >= 8:
+                frame_data["observation"]["provenance"]["world_id"] = "different"
+            return frame_data
+
+        session.capture_rgbd = capture
+        assert process_relative_once(tmp_path, lambda _: session, dict(CALIBRATION, front_sign=1),
+                                     TOLERANCES, model_bridge=ReplayBridge())
+        result = gateway.receipt(io.BytesIO(rid.encode()))
+        if case == "pair_switch":
+            assert result["status"] == "unverified" and world["dispatched"] == 1
+        else:
+            assert result["status"] == "verified", result
+            assert world["dispatched"] == 2
+            assert world["green"][1] == pytest.approx(world["red"][1], abs=.01)
+        return
+
+    if case in ("safe_stop", "pair_stop"):
         with pytest.raises(RuntimeError, match="safety stop"):
-            process_relative_once(tmp_path, build_session, CALIBRATION, TOLERANCES,
+            process_relative_once(tmp_path, build_session, dict(CALIBRATION, front_sign=1), TOLERANCES,
                                   model_bridge=ReplayBridge())
         result = gateway.receipt(io.BytesIO(rid.encode()))
         assert result["receipt"]["execution"]["status"] == "SAFE_STOP"

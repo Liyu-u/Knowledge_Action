@@ -30,3 +30,25 @@ def test_size_intent_with_unregistered_pixels(widths):
         selected = next(r for r in answer["regions"] if r["id"] == answer["target"])
         expected_x = -.17 if widths[0] > widths[1] else -.03
         assert np.mean(selected["observed_bounds"][0]) == pytest.approx(expected_x, abs=.015)
+
+def test_tracking_with_reordered_regions_and_ambiguous_motion():
+    from integration.experimental.rgbd_discovery import track_regions
+
+    def region(key, x):
+        return dict(id=key, color="red", observed_bounds=[[x, x+.03], [0,.04], [.04,.04]])
+
+    previous = dict(status="measured", observation_id="a", candidates=[region("a", 0), region("b", .15)])
+    new = dict(status="measured", observation_id="b", candidates=[region("1", .14), region("2", .02)])
+    tracked = track_regions(previous, new, max_motion_m=.03, size_tolerance_m=.005)
+    assert [r["id"] for r in tracked["candidates"]] == ["b", "a"]
+    ambiguous = track_regions(previous, new, max_motion_m=.2, size_tolerance_m=.005)
+    assert ambiguous["status"] == "unverified"
+
+
+def test_dynamic_gripper_rejects_oversize():
+    from integration.experimental.relative_execution import grasp_candidate
+
+    assert grasp_candidate((.09,.085), .04, .002, .08) is None
+    grasp = grasp_candidate((.07,.03), .05, .002, .08)
+    assert grasp["closing_axis"] == 1
+    assert grasp["opening_m"] == pytest.approx(.034)

@@ -57,8 +57,36 @@ def discover_objects(rgb, depth, camera, *, surface_z, grid_m, tolerance_m):
                             observed_height_m=float(hi[2] - surface_z)))
     return dict(status="measured", observation_id=camera["observation_id"], candidates=regions)
 
+def track_regions(previous, current, *, max_motion_m, size_tolerance_m):
+    """Carry identities only across unique, bidirectional 3D associations."""
+    if (previous["status"] != "measured" or current["status"] != "measured"
+            or previous["observation_id"] == current["observation_id"]
+            or not np.isfinite([max_motion_m, size_tolerance_m]).all()
+            or min(max_motion_m, size_tolerance_m) <= 0):
+        raise ValueError("需要不同的有效观测和已标定的跟踪范围")
+
+    def compatible(old, new):
+        if old["color"] != new["color"]:
+            return False
+        a, b = (np.asarray(item["observed_bounds"]) for item in (old, new))
+        return (np.linalg.norm(a.mean(axis=1) - b.mean(axis=1)) <= max_motion_m
+                and np.max(abs(np.diff(a, axis=1) - np.diff(b, axis=1))) <= size_tolerance_m)
+
+    candidates = [dict(item) for item in current["candidates"]]
+    old_regions = previous["candidates"]
+    for item in candidates:
+        matches = [old for old in old_regions if compatible(old, item)]
+        if len(matches) != 1 or sum(compatible(matches[0], new) for new in candidates) != 1:
+            return dict(status="unverified", reason="目标出现、丢失或身份不唯一", dispatch_allowed=False)
+        item["id"] = matches[0]["id"]
+    if len(candidates) != len(old_regions):
+        return dict(status="unverified", reason="目标数量发生变化", dispatch_allowed=False)
+    return dict(current, candidates=candidates)
+
+
 def preview_discovered_objects(text, model, rgb, depth, camera, *, axis, right_sign,
-                               surface_z, grid_m, tolerance_m, margin):
+                               surface_z, grid_m, tolerance_m, margin, front_sign=None, max_opening_m=None,
+                               previous=None, tracking=None):
     """Read-only anonymous placement proposal based on visible RGB-D extents."""
     from .depth_preview import preview_with_depth
 
@@ -66,6 +94,12 @@ def preview_discovered_objects(text, model, rgb, depth, camera, *, axis, right_s
                               tolerance_m=tolerance_m)
     if result["status"] != "measured":
         return dict(result, dispatch_allowed=False)
+    if previous is not None:
+        if not tracking:
+            return dict(status="unverified", reason="缺少跟踪范围", dispatch_allowed=False)
+        result = track_regions(previous, result, **tracking)
+        if result["status"] != "measured":
+            return result
     scene = {}
     for region in result["candidates"]:
         bounds = region["observed_bounds"][:2]
@@ -76,5 +110,14 @@ def preview_discovered_objects(text, model, rgb, depth, camera, *, axis, right_s
     proposal = preview_with_depth(text, model, scene, axis, right_sign,
                                   observation_id=result["observation_id"], depth=depth,
                                   camera=camera, surface_z=surface_z, grid_m=grid_m,
-                                  tolerance_m=tolerance_m, margin=margin)
+                                  tolerance_m=tolerance_m, margin=margin, front_sign=front_sign)
+    if proposal["status"] == "candidate":
+        from .relative_execution import grasp_candidate
+
+        region = next(r for r in result["candidates"] if r["id"] == proposal["target"])
+        target = scene[region["id"]]
+        grasp = grasp_candidate(target["size"], region["observed_height_m"], margin, max_opening_m)
+        if grasp is None:
+            return dict(status="blocked", reason="候选开度超过夹爪范围", dispatch_allowed=False)
+        proposal["grasp"] = dict(grasp, xy=target["xy"])
     return dict(proposal, dispatch_allowed=False, regions=result["candidates"])

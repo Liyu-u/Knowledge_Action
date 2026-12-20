@@ -107,9 +107,16 @@ class IsaacRelativeSession:
         state = self.motion.state_token()
         if state is None:
             return None
-        commands = self.motion.plan_joint_trajectory(prepared)
         limits = getattr(self.motion, "joint_limits", None)
-        if not callable(limits) or not valid_joint_trajectory(commands, PHASES, limits()):
+        if not callable(limits):
+            return None
+        bounds = limits()
+        if not bounds or len(bounds.get("upper", [])) != 9:
+            return None
+        if prepared["grasp"]["opening_m"] > 2 * min(bounds["upper"][7:9]):
+            return None
+        commands = self.motion.plan_joint_trajectory(prepared)
+        if not valid_joint_trajectory(commands, PHASES, bounds):
             return None
         read_positions = getattr(self.motion, "joint_positions", None)
         if not callable(read_positions):

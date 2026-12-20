@@ -15,7 +15,7 @@ def propose(obj, ref, axis, sign, gap):
     return xy
 
 
-PROMPT = """解析一条桌面搬运指令，仅返回 JSON。范围为把一个物体放到另一个物体左边或右边，
+PROMPT = """解析一条桌面搬运指令，仅返回 JSON。范围为把一个物体放到另一个物体左边、右边、前方或后方，
 且明确给出两个物体边缘间距（米或厘米）。不得遗漏条件、否定、指代或多步动作。
 这些情况返回 {"status":"unsupported"}；仅缺间距返回 {"status":"clarify"}。
 支持时返回如下结构。span 和 gap_span 必须逐字摘录原文。
@@ -81,7 +81,7 @@ def _resolve(selector, scene, axis, right_sign):
     return matches[0]
 
 
-def preview(text, model, scene, axis, right_sign, *, landing=None):
+def preview(text, model, scene, axis, right_sign, *, landing=None, front_sign=None):
     if re.search(r"不要|不许|禁止|然后|接着|否则|如果|除非|再把|再将|搬回来", text):
         return {"status":"unsupported"}
     status = model.get("status")
@@ -94,7 +94,7 @@ def preview(text, model, scene, axis, right_sign, *, landing=None):
         direction, distance = model["direction_span"], model["gap_span"]
         if not all(span and span in text for span in (*spans, direction, distance)):
             raise ValueError("缺少原文证据")
-        if direction not in ("左侧","左边","右侧","右边"):
+        if direction not in ("左侧","左边","右侧","右边","前方","后方","前面","后面","前侧","后侧"):
             raise ValueError("不支持该方向")
         cleaned = text
         for span in (*spans, direction, distance):
@@ -113,7 +113,13 @@ def preview(text, model, scene, axis, right_sign, *, landing=None):
             q = item["orientation"]
             if abs(q["w"]) != 1 or any(q[k] != 0 for k in ("x","y","z")):
                 raise ValueError("当前只支持轴对齐物体")
-        sign = right_sign if direction[0]=="右" else -right_sign
+        if direction[0] in "前后":
+            if front_sign not in (-1, 1):
+                raise ValueError("前后方向尚未标定")
+            axis = 1 - axis
+            sign = front_sign if direction[0] == "前" else -front_sign
+        else:
+            sign = right_sign if direction[0] == "右" else -right_sign
         if landing is not None:
             from .landing_xy import assess_landing
             result = assess_landing(scene, a, b, axis, sign, gap, **landing)

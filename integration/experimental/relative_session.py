@@ -24,7 +24,8 @@ def _fresh_in_same_world(before, current):
 def _scene_matches(before, current):
     def geometry(frame):
         return sorted(
-            ((obj["id"], obj["pose"], obj["dimensions"], obj["orientation"], obj["execution"])
+            ((obj["id"], obj["pose"], obj["dimensions"], obj["orientation"], obj["execution"],
+              obj["attributes"].get("color"), obj["attributes"].get("shape"))
              for obj in frame["objects"]), key=lambda item:item[0])
 
     return _fresh_in_same_world(before, current) and geometry(before) == geometry(current)
@@ -94,7 +95,7 @@ def _only_reference_moved(before, current, reference):
 
 
 def run_relative_session(session, text, model, calibration, feedback_tolerances,
-                         *, _replacement=None):
+                         *, _replacement=None, expected=None):
     """Capture, prepare, check the full trajectory, dispatch, and verify."""
     try:
         capture = session.capture_rgbd() if _replacement is None else _replacement
@@ -106,6 +107,12 @@ def run_relative_session(session, text, model, calibration, feedback_tolerances,
     if prepared["status"] != "ready":
         return prepared
 
+    if expected is not None:
+        prior, target, reference = expected
+        if (not _fresh_in_same_world(prior, before)
+                or ("objects" in prior and not _scene_matches(prior, before))
+                or prepared["goal"]["target"] != target or prepared["goal"]["reference"] != reference):
+            return {"status": "unverified", "reason": "连续任务场景或目标身份变化"}
     trajectory = session.plan_full_trajectory(prepared)
     if trajectory is None:
         return {"status": "unverified", "reason": "缺少完整轨迹的可行性证明"}
@@ -132,7 +139,7 @@ def run_relative_session(session, text, model, calibration, feedback_tolerances,
                                 for k in ("target", "reference", "relation"))
                         and authorize(trajectory) is True):
                     result = run_relative_session(session, text, model, calibration,
-                                                  feedback_tolerances, _replacement=fresh)
+                                                  feedback_tolerances, _replacement=fresh, expected=expected)
                     return dict(result, replans=1, discarded_task=prepared["task"]["task_id"])
             return {"status": "unverified", "reason": "执行前场景已变化或重采帧过期"}
         refreshed = prepare_relative(text, model, current, depth=fresh["depth"],
@@ -163,6 +170,8 @@ def run_relative_session(session, text, model, calibration, feedback_tolerances,
         return {"status": "unverified", "reason": "执行后未取得两份观测", "receipt": receipt}
     result = verify_relative(prepared["goal"], before, after, settled, receipt,
                              surface_z=calibration["surface_z"], **feedback_tolerances)
+    if expected is not None and result["status"] == "verified":
+        result["settled_frame"] = settled
     return dict(result, receipt=receipt, planned_pose=prepared["support"]["pose"],
                 reference_pose=next(obj["pose"] for obj in before["objects"]
                                     if obj["id"] == prepared["goal"]["reference"]))
