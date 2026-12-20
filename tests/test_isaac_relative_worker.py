@@ -64,12 +64,16 @@ def test_worker_queue_uses_rgbd_and_checked_commands(tmp_path, monkeypatch, case
                     "instance_id_segmentation": (segmentation, {"idToLabels": {1: "red", 2: "blue"}})}[name]
 
     class Motion:
+        def joint_limits(self):
+            return dict(lower=[-1] * 9, upper=[1] * 9, speed=[1] * 9)
+
         def state_token(self):
             return world["state"]
 
         def plan_joint_trajectory(self, plan):
             self.landing = plan["support"]["pose"]
-            return [dict(phase=phase, samples=[[0.0] * 7]) for phase in PHASES]
+            return [dict(phase=phase, samples=[dict(t_s=i, joints=[0.0] * 9)])
+                    for i, phase in enumerate(PHASES)]
 
         def check_joint_trajectory(self, commands):
             self.checked = commands

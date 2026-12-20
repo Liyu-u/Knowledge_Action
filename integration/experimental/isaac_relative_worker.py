@@ -7,6 +7,9 @@ from math import isfinite
 from modules.perception.observation_normalizer import normalize_observation
 
 
+from .joint_trajectory_validation import valid_joint_trajectory
+
+
 PHASES = ("approach", "grasp", "lift", "transfer", "lower", "release", "retreat")
 COVERAGE = {"robot_links", "gripper", "carried_object", "self_collision", "joint_limits"}
 
@@ -105,9 +108,8 @@ class IsaacRelativeSession:
         if state is None:
             return None
         commands = self.motion.plan_joint_trajectory(prepared)
-        if (not isinstance(commands, list) or len(commands) != len(PHASES)
-                or tuple(command.get("phase") for command in commands) != PHASES
-                or any(not command.get("samples") for command in commands)):
+        limits = getattr(self.motion, "joint_limits", None)
+        if not callable(limits) or not valid_joint_trajectory(commands, PHASES, limits()):
             return None
         command_hash = _digest(commands)
         coverage = self.motion.check_joint_trajectory(commands)
