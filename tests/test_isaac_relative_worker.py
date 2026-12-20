@@ -20,7 +20,7 @@ TOLERANCES = dict(gap_tolerance=.008, support_tolerance=.008,
                   stability_tolerance=.005, incidental_tolerance=.008)
 
 
-@pytest.mark.parametrize("case", ["first_layout", "moved_reference", "collision",
+@pytest.mark.parametrize("case", ["first_layout", "moved_reference", "cloud_center", "collision",
                                   "stale", "drift", "no_planner", "state_changed", "safe_stop"])
 def test_worker_queue_uses_rgbd_and_checked_commands(tmp_path, monkeypatch, case):
     monkeypatch.setattr(gateway, "ROOT", str(tmp_path))
@@ -91,6 +91,18 @@ def test_worker_queue_uses_rgbd_and_checked_commands(tmp_path, monkeypatch, case
 
     provider = IsaacCameraObservationProvider(Sensor(), camera, manifest=manifest,
                                               clock=lambda: world["token"], min_visible_objects=2)
+    if case == "cloud_center":
+        original_capture = provider.observe_with_frame
+
+        def corrected_capture():
+            observation, frame_data = original_capture()
+            provider.last_metrics["center_correction"] = "top_surface_nadir"
+            for obj in observation["objects"]:
+                obj["pose"]["position"]["z"] -= obj["geometry"]["size"]["height"] / 2
+            return observation, frame_data
+
+        monkeypatch.setattr(provider, "observe_with_frame", corrected_capture)
+
     def build_session(job):
         return IsaacRelativeSession(
             run_id=job["run_id"], world_id="world", worker_id="worker", provider=provider,
@@ -110,7 +122,7 @@ def test_worker_queue_uses_rgbd_and_checked_commands(tmp_path, monkeypatch, case
     assert process_relative_once(tmp_path, build_session, CALIBRATION, TOLERANCES,
                                  model_bridge=ReplayBridge())
     result = gateway.receipt(io.BytesIO(rid.encode()))
-    if case in ("first_layout", "moved_reference"):
+    if case in ("first_layout", "moved_reference", "cloud_center"):
         assert result["status"] == "verified", result
         assert result["reference_pose"]["y"] == pytest.approx(world["blue"][1], abs=.006)
         assert result["planned_pose"]["y"] == pytest.approx(world["blue"][1] - .08, abs=.014)
@@ -120,7 +132,7 @@ def test_worker_queue_uses_rgbd_and_checked_commands(tmp_path, monkeypatch, case
         assert result["status"] == "blocked", result
     else:
         assert result["status"] == "unverified", result
-    assert world["dispatched"] == int(case in ("first_layout", "moved_reference", "drift"))
+    assert world["dispatched"] == int(case in ("first_layout", "moved_reference", "cloud_center", "drift"))
     assert not process_relative_once(tmp_path, None, CALIBRATION, TOLERANCES)
 
 

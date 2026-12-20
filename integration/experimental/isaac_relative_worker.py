@@ -81,7 +81,11 @@ class IsaacRelativeSession:
                     or debug["observed_z_span_m"] > self.max_top_span_m):
                 hidden.append(obj["id"])
             else:
-                obj["pose"]["z"] -= size["height"] / 2
+                correction = self.provider.last_metrics.get("center_correction", "none")
+                if correction == "none":
+                    obj["pose"]["z"] -= size["height"] / 2
+                elif correction != "top_surface_nadir":
+                    raise ValueError("Unknown camera center correction")
         scene.update(timestamp_ns=stamp, clock_domain="isaac_sim",
                      provenance=dict(self.identity, backend="isaac_camera_rgbd"),
                      quality=dict(status=self.provider.last_metrics["quality_status"],
