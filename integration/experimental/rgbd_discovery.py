@@ -47,8 +47,34 @@ def discover_objects(rgb, depth, camera, *, surface_z, grid_m, tolerance_m):
         mask = np.zeros(depth.shape, dtype=bool)
         mask[tuple(pixels[group].T)] = True
         color, _ = _color_name(image, mask, "unknown", camera.get("rgb_channel_order", "rgb"))
+        if color == "unknown" and image.dtype == np.uint8:
+            median = np.median(image[mask, :3], axis=0)
+            if min(median) >= 190 and np.ptp(median) <= 25:
+                color = "white"
         lo, hi = np.min(blob, axis=0), np.max(blob, axis=0)
         regions.append(dict(id=f"region-{len(regions)}", color=color, pixel_count=len(group),
                             observed_bounds=np.column_stack((lo, hi)).tolist(),
                             observed_height_m=float(hi[2] - surface_z)))
     return dict(status="measured", observation_id=camera["observation_id"], candidates=regions)
+
+def preview_discovered_objects(text, model, rgb, depth, camera, *, axis, right_sign,
+                               surface_z, grid_m, tolerance_m, margin):
+    """Read-only anonymous placement proposal based on visible RGB-D extents."""
+    from .depth_preview import preview_with_depth
+
+    result = discover_objects(rgb, depth, camera, surface_z=surface_z, grid_m=grid_m,
+                              tolerance_m=tolerance_m)
+    if result["status"] != "measured":
+        return dict(result, dispatch_allowed=False)
+    scene = {}
+    for region in result["candidates"]:
+        bounds = region["observed_bounds"][:2]
+        scene[region["id"]] = dict(
+            xy=[(lo + hi) / 2 for lo, hi in bounds],
+            size=[hi - lo for lo, hi in bounds], color=region["color"],
+            shape="unknown", visible=True, orientation=dict(x=0, y=0, z=0, w=1))
+    proposal = preview_with_depth(text, model, scene, axis, right_sign,
+                                  observation_id=result["observation_id"], depth=depth,
+                                  camera=camera, surface_z=surface_z, grid_m=grid_m,
+                                  tolerance_m=tolerance_m, margin=margin)
+    return dict(proposal, dispatch_allowed=False, regions=result["candidates"])

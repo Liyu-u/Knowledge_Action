@@ -22,7 +22,7 @@ PROMPT = """解析一条桌面搬运指令，仅返回 JSON。范围为把一个
 {"status":"goal","target":{"span":"最左边的红色方块","color":"red","rank":"leftmost"},
 "reference":{"span":"最右边的蓝色方块","color":"blue","rank":"rightmost"},
 "direction_span":"右侧","gap_span":"2厘米"}。
-rank 可取 leftmost、rightmost、any，其中 any 表示原文未指定最左或最右。颜色用英文。"""
+物体可按颜色和可见占地面积描述。最大和最小分别用 largest 和 smallest。rank 可取 leftmost、rightmost、largest、smallest、any，其中 any 表示原文未指定最左或最右。颜色用英文。"""
 
 
 def interpret(text, bridge):
@@ -44,16 +44,34 @@ def _resolve(selector, scene, axis, right_sign):
     colors = dict(zip("红蓝绿黄白黑", ("red","blue","green","yellow","white","black")))
     span = selector["span"]
     present = {value for char, value in colors.items() if char in span}
-    if present != {selector["color"]} or not any(word in span for word in ("方块", "积木")):
+    generic = any(word in span for word in ("物体", "东西", "物件"))
+    if present != {selector["color"]} or not (generic or any(word in span for word in ("方块", "积木"))):
         raise ValueError("物体描述超出当前范围")
     rank = selector["rank"]
     expected = ("leftmost" if re.search(r"最(?:靠)?左", span) else
                 "rightmost" if re.search(r"最(?:靠)?右", span) else "any")
+    if "最大" in span or "最小" in span:
+        if expected != "any" or ("最大" in span and "最小" in span):
+            raise ValueError("多个排序条件需要澄清")
+        expected = "largest" if "最大" in span else "smallest"
     if rank != expected:
         raise ValueError("方位描述不一致")
     matches = [(key, obj) for key,obj in scene.items()
-               if obj.get("color") == selector["color"] and obj.get("shape") in ("cube", "cuboid")]
-    if matches and rank != "any":
+               if obj.get("color") == selector["color"] and (generic or obj.get("shape") in ("cube", "cuboid"))]
+    if matches and rank in ("largest", "smallest"):
+        if any(not obj["visible"] for _, obj in matches):
+            raise ValueError("存在遮挡，无法可靠比较占地面积")
+        def area(pair):
+            x, y = pair[1]["size"]
+            if not all(isfinite(v) and v > 0 for v in (x, y)):
+                raise ValueError("尺寸不可用")
+            return x * y
+        matches.sort(key=area, reverse=rank == "largest")
+        if len(matches) > 1 and abs(area(matches[0]) - area(matches[1])) <= .1 * max(
+                area(matches[0]), area(matches[1])):
+            raise ValueError("物体尺寸接近，需要确认")
+        matches = matches[:1]
+    elif matches and rank != "any":
         ordered = sorted(matches, key=lambda item:item[1]["xy"][axis]*right_sign)
         matches = ordered if rank == "leftmost" else ordered[::-1]
         if len(matches) < 2 or abs(matches[0][1]["xy"][axis] - matches[1][1]["xy"][axis]) > .005:

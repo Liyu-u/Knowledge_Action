@@ -1,0 +1,1 @@
+{"instruction": "把最大的白色物体放到蓝色物体左边，边缘间距为4厘米", "model": {"status": "goal", "target": {"span": "最大的白色物体", "color": "white", "rank": "largest"}, "reference": {"span": "蓝色物体", "color": "blue", "rank": "any"}, "direction_span": "左边", "gap_span": "4厘米"}, "request_id": "30961e70-cb82-40cd-9189-9166864aadd8"}
