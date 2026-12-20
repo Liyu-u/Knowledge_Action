@@ -130,6 +130,14 @@ class IsaacRelativeSession:
         self.protected_plan = (ticket, commands, command_hash, state, _digest(ticket))
         return ticket
 
+    def discard_for_replan(self, ticket):
+        """Invalidate an unexecuted ticket before a single scene-driven replan."""
+        plan = self.protected_plan
+        self.protected_plan = None
+        can_replan = getattr(self.motion, "safe_to_replan_empty", None)
+        return (plan is not None and plan[0] is ticket and _digest(ticket) == plan[4]
+                and self.receipt is None and callable(can_replan) and can_replan() is True)
+
     def execute_checked_trajectory(self, ticket):
         plan = self.protected_plan
         self.protected_plan = None

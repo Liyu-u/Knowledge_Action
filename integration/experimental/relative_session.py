@@ -77,10 +77,27 @@ def preview_relative_resample(session, text, model, calibration):
         return dict(status="unverified", reason=str(exc), dispatch_allowed=False)
 
 
-def run_relative_session(session, text, model, calibration, feedback_tolerances):
+def _only_reference_moved(before, current, reference):
+    from copy import deepcopy
+
+    adjusted = deepcopy(current)
+    old = next(obj for obj in before["objects"] if obj["id"] == reference)
+    new = next((obj for obj in adjusted["objects"] if obj["id"] == reference), None)
+    if new is None or new["pose"]["z"] != old["pose"]["z"]:
+        return False
+    if new["pose"] == old["pose"] or any(new["attributes"].get(k) != old["attributes"].get(k) for k in ("color", "shape")):
+        return False
+    # The reference footprint is remeasured at its new position during full replanning.
+    new["dimensions"] = old["dimensions"]
+    new["pose"] = old["pose"]
+    return _scene_matches(before, adjusted)
+
+
+def run_relative_session(session, text, model, calibration, feedback_tolerances,
+                         *, _replacement=None):
     """Capture, prepare, check the full trajectory, dispatch, and verify."""
     try:
-        capture = session.capture_rgbd()
+        capture = session.capture_rgbd() if _replacement is None else _replacement
         before = capture["observation"]
         prepared = prepare_relative(text, model, before, depth=capture["depth"],
                                     camera=capture["camera"], **calibration)
@@ -104,6 +121,19 @@ def run_relative_session(session, text, model, calibration, feedback_tolerances)
         fresh = session.capture_rgbd()
         current = fresh["observation"]
         if not _scene_matches(before, current):
+            authorize = getattr(session, "discard_for_replan", None)
+            if (_replacement is None and callable(authorize)
+                    and _fresh_in_same_world(before, current)
+                    and _only_reference_moved(before, current, prepared["goal"]["reference"])):
+                alternative = prepare_relative(text, model, current, depth=fresh["depth"],
+                                               camera=fresh["camera"], **calibration)
+                if (alternative["status"] == "ready"
+                        and all(alternative["goal"][k] == prepared["goal"][k]
+                                for k in ("target", "reference", "relation"))
+                        and authorize(trajectory) is True):
+                    result = run_relative_session(session, text, model, calibration,
+                                                  feedback_tolerances, _replacement=fresh)
+                    return dict(result, replans=1, discarded_task=prepared["task"]["task_id"])
             return {"status": "unverified", "reason": "执行前场景已变化或重采帧过期"}
         refreshed = prepare_relative(text, model, current, depth=fresh["depth"],
                                      camera=fresh["camera"], **calibration)

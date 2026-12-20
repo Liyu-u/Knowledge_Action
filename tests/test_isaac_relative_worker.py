@@ -22,7 +22,7 @@ TOLERANCES = dict(gap_tolerance=.008, support_tolerance=.008,
 
 @pytest.mark.parametrize("case", ["first_layout", "moved_reference", "cloud_center", "collision",
                                   "stale", "drift", "no_planner", "state_changed", "bad_start", "safe_stop",
-                                  "preview_stable", "preview_moved", "preview_stale", "preview_world_change"])
+                                  "replan_once", "replan_twice", "preview_stable", "preview_moved", "preview_stale", "preview_world_change"])
 def test_worker_queue_uses_rgbd_and_checked_commands(tmp_path, monkeypatch, case):
     monkeypatch.setattr(gateway, "ROOT", str(tmp_path))
     monkeypatch.setenv("KA_RELATIVE", "1")
@@ -42,7 +42,9 @@ def test_worker_queue_uses_rgbd_and_checked_commands(tmp_path, monkeypatch, case
     def tick():
         if case not in ("stale", "preview_stale") or world["token"] < 1:
             world["token"] += 1
-        if case == "preview_moved" and world["token"] == 2:
+        if case == "replan_twice" and world["token"] == 3:
+            world["blue"][1] -= .03
+        if case in ("replan_once", "replan_twice", "preview_moved") and world["token"] == 2:
             world["blue"][1] += .06
         if case == "state_changed" and world["token"] == 2:
             world["state"] = 1
@@ -64,6 +66,9 @@ def test_worker_queue_uses_rgbd_and_checked_commands(tmp_path, monkeypatch, case
                     "instance_id_segmentation": (segmentation, {"idToLabels": {1: "red", 2: "blue"}})}[name]
 
     class Motion:
+        def safe_to_replan_empty(self):
+            return world["dispatched"] == 0
+
         def joint_positions(self):
             return [.1] * 9 if case == "bad_start" else [0.] * 9
 
@@ -160,6 +165,11 @@ def test_worker_queue_uses_rgbd_and_checked_commands(tmp_path, monkeypatch, case
     assert process_relative_once(tmp_path, build_session, CALIBRATION, TOLERANCES,
                                  model_bridge=ReplayBridge())
     result = gateway.receipt(io.BytesIO(rid.encode()))
+    if case.startswith("replan_"):
+        assert result.get("replans") == 1, result
+        assert result["status"] == ("verified" if case == "replan_once" else "unverified")
+        assert world["dispatched"] == int(case == "replan_once")
+        return
     if case in ("first_layout", "moved_reference", "cloud_center"):
         assert result["status"] == "verified", result
         assert result["reference_pose"]["y"] == pytest.approx(world["blue"][1], abs=.006)
