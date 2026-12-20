@@ -7,12 +7,7 @@ from .relative_execution import prepare_relative
 from .relative_feedback import verify_relative
 
 
-def _scene_matches(before, current):
-    def geometry(frame):
-        return sorted(
-            ((obj["id"], obj["pose"], obj["dimensions"], obj["orientation"], obj["execution"])
-             for obj in frame["objects"]), key=lambda item:item[0])
-
+def _fresh_in_same_world(before, current):
     return (
         before.get("clock_domain") == current.get("clock_domain")
         and bool(before.get("clock_domain"))
@@ -23,8 +18,63 @@ def _scene_matches(before, current):
         and all(before["provenance"].get(key)
                 and before["provenance"][key] == current["provenance"].get(key)
                 for key in ("backend", "world_id", "worker_instance_id"))
-        and geometry(before) == geometry(current)
     )
+
+
+def _scene_matches(before, current):
+    def geometry(frame):
+        return sorted(
+            ((obj["id"], obj["pose"], obj["dimensions"], obj["orientation"], obj["execution"])
+             for obj in frame["objects"]), key=lambda item:item[0])
+
+    return _fresh_in_same_world(before, current) and geometry(before) == geometry(current)
+
+
+def preview_relative_resample(session, text, model, calibration):
+    """Measure and compare plans without calling any motion interface."""
+    def candidate(capture):
+        return prepare_relative(text, model, capture["observation"], depth=capture["depth"],
+                                camera=capture["camera"], **calibration)
+
+    def evidence(frame, plan):
+        item = dict(observation_id=frame["quality"]["observation_id"],
+                    timestamp_ns=frame["timestamp_ns"], render_frame_id=frame.get("render_frame_id"),
+                    status=plan["status"])
+        if plan["status"] == "ready":
+            goal = plan["goal"]
+            item.update(target=goal["target"], reference=goal["reference"], relation=goal["relation"],
+                        planned_pose=plan["support"]["pose"],
+                        reference_pose=next(obj["pose"] for obj in frame["objects"]
+                                            if obj["id"] == goal["reference"]))
+        return item
+
+    try:
+        initial = session.capture_rgbd()
+        before = initial["observation"]
+        first = candidate(initial)
+        initial_evidence = evidence(before, first)
+        if first["status"] != "ready":
+            return dict(status="unverified", reason=first.get("reason", first["status"]),
+                        initial=initial_evidence, dispatch_allowed=False)
+        fresh = session.capture_rgbd()
+        current = fresh["observation"]
+        if not _fresh_in_same_world(before, current):
+            raise ValueError("重采观测已过期或来自不同场景")
+        second = candidate(fresh)
+        current_evidence = evidence(current, second)
+        if second["status"] != "ready":
+            status = "unverified"
+        elif any(first["goal"][key] != second["goal"][key]
+                 for key in ("target", "reference", "relation")):
+            status = "identity_changed"
+        elif _scene_matches(before, current) and first["support"]["pose"] == second["support"]["pose"]:
+            status = "stable_preview"
+        else:
+            status = "replanned_preview"
+        return dict(status=status, initial=initial_evidence, fresh=current_evidence,
+                    dispatch_allowed=False)
+    except (KeyError, TypeError, ValueError, OSError, RuntimeError) as exc:
+        return dict(status="unverified", reason=str(exc), dispatch_allowed=False)
 
 
 def run_relative_session(session, text, model, calibration, feedback_tolerances):

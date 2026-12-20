@@ -44,10 +44,13 @@ class IsaacRelativeSession:
         self.receipt = None
 
     def capture_rgbd(self):
+        previous = self.frame_token()
+        if self.last_token is not None and (type(previous) is not int or previous < self.last_token):
+            previous = self.last_token
         for _ in range(60):
             self.render_tick()
             token = self.frame_token()
-            if type(token) is int and token >= 0 and (self.last_token is None or token > self.last_token):
+            if type(token) is int and token >= 0 and (type(previous) is not int or token > previous):
                 break
         else:
             raise TimeoutError("Isaac RGB-D render product did not publish a new frame")
@@ -86,13 +89,13 @@ class IsaacRelativeSession:
                     obj["pose"]["z"] -= size["height"] / 2
                 elif correction != "top_surface_nadir":
                     raise ValueError("Unknown camera center correction")
-        scene.update(timestamp_ns=stamp, clock_domain="isaac_sim",
+        scene.update(timestamp_ns=stamp, render_frame_id=token, clock_domain="isaac_sim",
                      provenance=dict(self.identity, backend="isaac_camera_rgbd"),
                      quality=dict(status=self.provider.last_metrics["quality_status"],
                                   observation_id=raw["observation_id"], occluded_objects=hidden,
                                   severely_occluded_objects=hidden))
         self.last_token = token
-        return dict(observation=scene, depth=frame["depth"], camera=frame["camera"])
+        return dict(observation=scene, rgb=frame["rgb"], depth=frame["depth"], camera=frame["camera"])
 
     def plan_full_trajectory(self, prepared):
         self.protected_plan = None

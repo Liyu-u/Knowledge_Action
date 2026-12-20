@@ -39,7 +39,7 @@ def _publish(path, value):
 
 
 def process_relative_once(root, session_factory, calibration, feedback_tolerances,
-                          *, model_bridge=None):
+                          *, model_bridge=None, read_only=False):
     """Process at most one request. Never replay an interrupted active job."""
     root = Path(root)
     inbox, active = root / "relative-inbox", root / "relative-active"
@@ -69,7 +69,8 @@ def process_relative_once(root, session_factory, calibration, feedback_tolerance
             raise ValueError("Invalid Isaac relative job")
         session = session_factory(job)
         model = DeepSeekBridge() if model_bridge is None else model_bridge
-        result = run_relative_job(job, session, model, calibration, feedback_tolerances)
+        result = run_relative_job(job, session, model, calibration, feedback_tolerances,
+                                  read_only=read_only)
         _publish(folder / "relative.json", result)
         status = "SUCCEEDED"
     except Exception:

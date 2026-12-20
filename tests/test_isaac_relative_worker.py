@@ -21,7 +21,8 @@ TOLERANCES = dict(gap_tolerance=.008, support_tolerance=.008,
 
 
 @pytest.mark.parametrize("case", ["first_layout", "moved_reference", "cloud_center", "collision",
-                                  "stale", "drift", "no_planner", "state_changed", "safe_stop"])
+                                  "stale", "drift", "no_planner", "state_changed", "safe_stop",
+                                  "preview_stable", "preview_moved", "preview_stale", "preview_world_change"])
 def test_worker_queue_uses_rgbd_and_checked_commands(tmp_path, monkeypatch, case):
     monkeypatch.setattr(gateway, "ROOT", str(tmp_path))
     monkeypatch.setenv("KA_RELATIVE", "1")
@@ -39,8 +40,10 @@ def test_worker_queue_uses_rgbd_and_checked_commands(tmp_path, monkeypatch, case
                 for color in ("red", "blue")]
 
     def tick():
-        if case != "stale" or world["token"] < 1:
+        if case not in ("stale", "preview_stale") or world["token"] < 1:
             world["token"] += 1
+        if case == "preview_moved" and world["token"] == 2:
+            world["blue"][1] += .06
         if case == "state_changed" and world["token"] == 2:
             world["state"] = 1
 
@@ -108,6 +111,34 @@ def test_worker_queue_uses_rgbd_and_checked_commands(tmp_path, monkeypatch, case
             run_id=job["run_id"], world_id="world", worker_id="worker", provider=provider,
             render_tick=tick, frame_token=lambda: world["token"], axis_aligned=lambda _: True,
             motion=None if case == "no_planner" else Motion(), settle_frames=2, max_top_span_m=.004)
+
+    if case.startswith("preview_"):
+        session = build_session(dict(run_id=rid))
+        # Any accidental access to the motion API fails this test.
+        session.motion = object()
+        if case == "preview_world_change":
+            original = session.capture_rgbd
+
+            def world_switch():
+                capture = original()
+                if world["token"] > 1:
+                    capture["observation"]["provenance"]["world_id"] = "another-world"
+                return capture
+
+            session.capture_rgbd = world_switch
+        assert process_relative_once(tmp_path, lambda _: session, CALIBRATION, TOLERANCES,
+                                     model_bridge=ReplayBridge(), read_only=True)
+        result = gateway.receipt(io.BytesIO(rid.encode()))
+        assert not result["dispatch_allowed"] and not world["dispatched"]
+        if case == "preview_moved":
+            assert result["status"] == "replanned_preview", result
+            delta = result["fresh"]["planned_pose"]["y"] - result["initial"]["planned_pose"]["y"]
+            assert delta == pytest.approx(.06, abs=.01)
+        elif case == "preview_stable":
+            assert result["status"] == "stable_preview", result
+        else:
+            assert result["status"] == "unverified", result
+        return
 
     if case == "safe_stop":
         with pytest.raises(RuntimeError, match="safety stop"):
