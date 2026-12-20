@@ -1,0 +1,54 @@
+{
+  "status": "planned",
+  "source": "isolated Isaac scene",
+  "tracked": [
+    "/World/red_cube_left",
+    "/World/red_cube_right",
+    "/World/blue_cube_left",
+    "/World/blue_cube_right",
+    "/World/green_cube_near",
+    "/World/green_cube_far"
+  ],
+  "start": [
+    0.01200861856341362,
+    -0.5668390989303589,
+    1.8813349242918775e-06,
+    -2.812062978744507,
+    1.4979475054133218e-05,
+    3.0369555950164795,
+    0.7409971952438354
+  ],
+  "interface": [
+    "controlled_joint_names",
+    "directory",
+    "kinematics",
+    "robot_description"
+  ],
+  "model": [
+    "cspace_coord_name",
+    "default_cspace_configuration",
+    "kinematics",
+    "num_cspace_coords",
+    "tool_frame_names"
+  ],
+  "path": [
+    [
+      0.01200861856341362,
+      -0.5668390989303589,
+      1.8813349242918775e-06,
+      -2.812062978744507,
+      1.4979475054133218e-05,
+      3.0369555950164795,
+      0.7409971952438354
+    ],
+    [
+      0.13390169519949685,
+      -0.34534899830951493,
+      0.11404543296927282,
+      -2.6907769678338593,
+      -0.026478642142485995,
+      3.066675030919329,
+      0.7258093283885731
+    ]
+  ]
+}

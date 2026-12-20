@@ -1,0 +1,33 @@
+{
+  "status": "unverified",
+  "source": "isolated Isaac scene",
+  "tracked": [
+    "/World/red_cube_left",
+    "/World/red_cube_right",
+    "/World/blue_cube_left",
+    "/World/blue_cube_right",
+    "/World/green_cube_near",
+    "/World/green_cube_far"
+  ],
+  "start": [
+    0.01200861856341362,
+    -0.5668390989303589,
+    1.8813349242918775e-06,
+    -2.812062978744507,
+    1.4979475054133218e-05,
+    3.0369555950164795,
+    0.7409971952438354
+  ],
+  "controlled_joints": [
+    "panda_joint1",
+    "panda_joint2",
+    "panda_joint3",
+    "panda_joint4",
+    "panda_joint5",
+    "panda_joint6",
+    "panda_joint7"
+  ],
+  "observation_id": "tabletop_rgbd-1797738886216415493",
+  "source_object": "red_cube_left",
+  "error": "Traceback (most recent call last):\n  File \"/tmp/ka-rgbd-nppY72/round20_cumotion.py\", line 45, in main\n    orientation = world.driver._franka.get_downward_orientation().reshape(-1).tolist()\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'list' object has no attribute 'reshape'\n"
+}
