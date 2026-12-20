@@ -36,7 +36,7 @@ def _geometry(item):
 
 
 def verify_relative(goal, before, after, settled, receipt, *, surface_z, gap_tolerance,
-                    support_tolerance, stability_tolerance, incidental_tolerance):
+                    support_tolerance, stability_tolerance, incidental_tolerance, preserve=None):
     """The three observation timestamps are trusted capture metadata in one clock."""
     try:
         if (not all(isfinite(v) for v in (surface_z,gap_tolerance,support_tolerance,
@@ -89,16 +89,22 @@ def verify_relative(goal, before, after, settled, receipt, *, surface_z, gap_tol
                     raise ValueError("物体身份或尺寸发生变化")
                 if key!=target and dist(old_pos,pos)>incidental_tolerance:
                     return {"status":"failed","reason":"其他物体或参照物发生移动"}
-            a,sa=_geometry(observed[target])
-            b,sb=_geometry(observed[reference])
-            delta=(a[axis]-b[axis])*sign
-            edge_gap=delta-(sa[axis]+sb[axis])/2
-            cross=1-axis
-            if delta<=0 or abs(edge_gap-gap)>gap_tolerance or abs(a[cross]-b[cross])>=(sa[cross]+sb[cross])/2:
-                return {"status":"failed","reason":"实际方向或边缘间距不符合指令","gap_m":edge_gap}
-            if abs(a[2]-sa[2]/2-surface_z)>support_tolerance:
-                return {"status":"failed","reason":"物体底面与桌面高度不符"}
-            measured.append(a)
+            for condition in ([preserve, goal] if preserve else [goal]):
+                prefix = "第一步" if condition is preserve else ""
+                relation = condition["relation"]
+                axis, sign, gap = (relation[k] for k in ("axis", "sign", "gap_m"))
+                a, sa = _geometry(observed[condition["target"]])
+                b, sb = _geometry(observed[condition["reference"]])
+                delta = (a[axis] - b[axis]) * sign
+                edge_gap = delta - (sa[axis] + sb[axis]) / 2
+                cross = 1 - axis
+                if (delta <= 0 or abs(edge_gap-gap) > gap_tolerance
+                        or abs(a[cross]-b[cross]) >= (sa[cross]+sb[cross])/2):
+                    return dict(status="failed", reason=prefix+"实际方向或边缘间距不符合指令", gap_m=edge_gap)
+                if abs(a[2]-sa[2]/2-surface_z) > support_tolerance:
+                    return dict(status="failed", reason=prefix+"物体底面与桌面高度不符")
+                if condition is goal:
+                    measured.append(a)
         if dist(*measured)>stability_tolerance:
             return {"status":"failed","reason":"放置后的物体仍在移动"}
         return {"status":"verified","gap_m":edge_gap,"observations":[f["quality"]["observation_id"] for f in frames]}

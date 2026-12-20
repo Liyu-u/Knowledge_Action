@@ -1,0 +1,99 @@
+{
+  "intent": {
+    "instruction": "在最靠右的蓝色方块左边放置最靠左的红色方块，二者边缘间距为4厘米",
+    "model": {
+      "status": "goal",
+      "target": {
+        "span": "最靠左的红色方块",
+        "color": "red",
+        "rank": "leftmost"
+      },
+      "reference": {
+        "span": "最靠右的蓝色方块",
+        "color": "blue",
+        "rank": "rightmost"
+      },
+      "direction_span": "左边",
+      "gap_span": "4厘米"
+    },
+    "request_id": "48757963-bc6e-488d-90f1-3b087fe08daf"
+  },
+  "frames": 40,
+  "ready": 40,
+  "table": [
+    {
+      "token": 3666666666,
+      "observation_id": "tabletop_rgbd-1797760180556368640",
+      "status": "unverified",
+      "dispatch_allowed": false,
+      "reason": "支撑平面或边缘外证据不足"
+    },
+    {
+      "token": 4000000000,
+      "observation_id": "tabletop_rgbd-1797760181190543923",
+      "status": "unverified",
+      "dispatch_allowed": false,
+      "reason": "支撑平面或边缘外证据不足"
+    }
+  ],
+  "ground": [
+    {
+      "token": 3666666666,
+      "observation_id": "tabletop_rgbd-1797760180556368640",
+      "status": "ready",
+      "dispatch_allowed": false,
+      "target": "red_cube_left",
+      "reference": "blue_cube_right",
+      "reference_pose": {
+        "x": 0.5797937497496606,
+        "y": 0.18812479344281283,
+        "z": 0.025747864723205612
+      },
+      "source": {
+        "closing_axis": 0,
+        "opening_m": 0.055357070017944654,
+        "center_height_m": 0.02575,
+        "center": {
+          "x": 0.6495961540666494,
+          "y": -0.18812409289858556,
+          "z": 0.025747030258178757
+        }
+      },
+      "landing": {
+        "x": 0.5797937497496606,
+        "y": 0.0967850858108564,
+        "z": 0.02575
+      }
+    },
+    {
+      "token": 4000000000,
+      "observation_id": "tabletop_rgbd-1797760181190543923",
+      "status": "ready",
+      "dispatch_allowed": false,
+      "target": "red_cube_left",
+      "reference": "blue_cube_right",
+      "reference_pose": {
+        "x": 0.5797937525944277,
+        "y": 0.24601127142255955,
+        "z": 0.025749891281127976
+      },
+      "source": {
+        "closing_axis": 0,
+        "opening_m": 0.055357070017944654,
+        "center_height_m": 0.02575,
+        "center": {
+          "x": 0.6495961540666494,
+          "y": -0.18812409289858556,
+          "z": 0.025747030258178757
+        }
+      },
+      "landing": {
+        "x": 0.5797937525944277,
+        "y": 0.1549103925580328,
+        "z": 0.02575
+      }
+    }
+  ],
+  "reference_pose_delta_m": 0.05788647797974672,
+  "landing_delta_m": 0.05812530674717639
+}

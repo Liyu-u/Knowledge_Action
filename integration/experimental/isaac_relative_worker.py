@@ -43,6 +43,7 @@ class IsaacRelativeSession:
         self.max_top_span_m = max_top_span_m
         self.settle_frames = settle_frames
         self.last_token = None
+        self.calibration = None
         self.protected_plan = None
         self.receipt = None
 
@@ -61,11 +62,19 @@ class IsaacRelativeSession:
         if self.frame_token() != token or raw["observation_id"] != frame["camera"]["observation_id"]:
             raise ValueError("Isaac rendered frame changed during capture")
         stamp = raw["timestamp"]
-        if type(stamp) is not int or stamp <= 0:
+        camera = frame["camera"]
+        calibration = _digest({key: camera[key] for key in (
+            "fx", "fy", "cx", "cy", "world_from_camera", "depth_type", "depth_unit")})
+        if self.calibration is not None and self.calibration != calibration:
+            raise ValueError("Camera calibration changed during the job")
+        if type(stamp) is not int or stamp <= 0 or stamp != camera.get("timestamp_ns"):
             raise ValueError("Isaac observation timestamp unavailable")
         scene = normalize_observation(raw)
         by_id = {entry["object_id"]: entry for entry in self.provider.manifest}
         hidden = sorted(by_id.keys() - {obj["id"] for obj in scene["objects"]})
+        metrics = self.provider.last_metrics
+        for key in ("occluded_objects", "severely_occluded_objects"):
+            hidden.extend(metrics.get(key, []))
         for obj in scene["objects"]:
             entry = by_id[obj["id"]]
             if entry.get("valid_destination") is True:
@@ -84,7 +93,7 @@ class IsaacRelativeSession:
             debug = self.provider.last_metrics["objects"][obj["id"]]
             if (self.axis_aligned(obj["id"]) is not True
                     or entry.get("flat_top") is not True
-                    or debug["observed_z_span_m"] > self.max_top_span_m):
+                    or not 0 <= debug["observed_z_span_m"] <= self.max_top_span_m):
                 hidden.append(obj["id"])
             else:
                 correction = self.provider.last_metrics.get("center_correction", "none")
@@ -97,6 +106,7 @@ class IsaacRelativeSession:
                      quality=dict(status=self.provider.last_metrics["quality_status"],
                                   observation_id=raw["observation_id"], occluded_objects=hidden,
                                   severely_occluded_objects=hidden))
+        self.calibration = calibration
         self.last_token = token
         return dict(observation=scene, rgb=frame["rgb"], depth=frame["depth"], camera=frame["camera"])
 

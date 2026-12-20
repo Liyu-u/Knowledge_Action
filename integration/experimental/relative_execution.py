@@ -27,13 +27,15 @@ def grasp_candidate(footprint, height, margin, max_opening_m):
 
 
 def prepare_relative(text, model, observation, *, axis, right_sign, depth, camera,
-                     surface_z, grid_m, tolerance_m, margin, front_sign=None, max_opening_m=None):
+                     surface_z, grid_m, tolerance_m, margin, front_sign=None, max_opening_m=None,
+                     continuous_ground=False):
     observation_id = observation["quality"]["observation_id"]
     scene, labels = anonymize(observation, 0)
     candidate = preview_with_depth(
         text, model, scene, axis, right_sign, observation_id=observation_id,
         depth=depth, camera=camera, surface_z=surface_z, grid_m=grid_m,
-        tolerance_m=tolerance_m, margin=margin, front_sign=front_sign)
+        tolerance_m=tolerance_m, margin=margin, front_sign=front_sign,
+        continuous_ground=continuous_ground)
     if candidate["status"] != "candidate":
         return candidate
     task_id = str(uuid4())

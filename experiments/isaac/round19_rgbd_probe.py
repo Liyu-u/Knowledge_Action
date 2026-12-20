@@ -11,7 +11,7 @@ from tools.run_live_isaac_worker_stable import (
 from isaac_render_clock import attach_render_clock
 
 
-def main(output):
+def main(output, offset=-.06, save_pair=False):
     cfg = LiveWorldConfig(device="cpu", scene_id="complex_tabletop_v2", stream_view_mode="off")
     app = _simulation_app_factory({"headless": True}, experience=cfg.streaming_experience)
     try:
@@ -29,7 +29,7 @@ def main(output):
                 object_id = "blue_cube_right"
                 pose = cfg.definition.get(object_id).initial_pose
                 world.scene.dynamic_handles[object_id].set_world_poses(
-                    positions=np.array([[pose["x"], pose["y"] - .06, pose["z"]]]),
+                    positions=np.array([[pose["x"], pose["y"] + offset, pose["z"]]]),
                     orientations=np.array([[1., 0., 0., 0.]]))
                 for _ in range(20):
                     app.update()
@@ -50,6 +50,13 @@ def main(output):
                 continue
             if clock() != stamp:
                 continue
+            if save_pair and len(records) in (29, 30):
+                stem = output.parent / str(len(records))
+                np.savez_compressed(str(stem)+".npz",rgb=rgb,depth=depth)
+                stem.with_suffix(".json").write_text(json.dumps(dict(raw=obs,token=stamp,
+                    metrics=provider.last_metrics,manifest=provider.manifest,camera=provider.camera_model,
+                    capabilities=cfg.definition.execution_capabilities(),depth_type=provider.depth_annotator),
+                    default=lambda value:value.tolist() if hasattr(value,"tolist") else str(value)))
             previous = stamp
             objects = {o["object_id"]: o["pose"]["position"] for o in obs["objects"]}
             records.append(dict(layout="moved" if moved else "baseline",
@@ -66,4 +73,10 @@ def main(output):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--offset", type=float, choices=(-.06, .06), default=-.06)
+    parser.add_argument("--save-pair", action="store_true")
+    args = parser.parse_args()
+    main(args.output, args.offset, args.save_pair)

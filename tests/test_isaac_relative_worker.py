@@ -20,7 +20,7 @@ TOLERANCES = dict(gap_tolerance=.008, support_tolerance=.008,
                   stability_tolerance=.005, incidental_tolerance=.008)
 
 
-@pytest.mark.parametrize("case", ["pair", "pair_stop", "pair_switch", "first_layout", "moved_reference", "cloud_center", "collision",
+@pytest.mark.parametrize("case", ["pair", "pair_replan", "pair_drift", "pair_stop", "pair_switch", "first_layout", "moved_reference", "cloud_center", "collision", "calibration_change", "occluded",
                                   "stale", "drift", "no_planner", "state_changed", "bad_start", "safe_stop",
                                   "replan_once", "replan_twice", "preview_stable", "preview_moved", "preview_stale", "preview_world_change"])
 def test_worker_queue_uses_rgbd_and_checked_commands(tmp_path, monkeypatch, case):
@@ -47,10 +47,14 @@ def test_worker_queue_uses_rgbd_and_checked_commands(tmp_path, monkeypatch, case
     def tick():
         if case not in ("stale", "preview_stale") or world["token"] < 1:
             world["token"] += 1
+        if case == "pair_replan" and world["token"] == 3:
+            world["blue"][1] += .06
         if case == "replan_twice" and world["token"] == 3:
             world["blue"][1] -= .03
         if case in ("replan_once", "replan_twice", "preview_moved") and world["token"] == 2:
             world["blue"][1] += .06
+        if case == "calibration_change" and world["token"] == 2:
+            provider.camera_model["fx"] += .01
         if case == "state_changed" and world["token"] == 2:
             world["state"] = 1
 
@@ -100,6 +104,10 @@ def test_worker_queue_uses_rgbd_and_checked_commands(tmp_path, monkeypatch, case
             if case in ("safe_stop", "pair_stop"):
                 return dict(status="SAFE_STOP", safety_events=["CONTACT"], steps=[])
             world[self.target] = [self.landing["x"], self.landing["y"]]
+            if case == "pair_drift" and world["dispatched"] == 2:
+                world["blue"][1] += .007
+                world["red"][1] -= .007
+                world["green"][1] -= .007
             return dict(status="SUCCEEDED", safety_events=[], steps=[dict(action="release", status="SUCCESS")])
 
     class ReplayBridge:
@@ -117,6 +125,15 @@ def test_worker_queue_uses_rgbd_and_checked_commands(tmp_path, monkeypatch, case
 
     provider = IsaacCameraObservationProvider(Sensor(), camera, manifest=manifest,
                                               clock=lambda: world["token"], min_visible_objects=2)
+    if case == "occluded":
+        original_capture = provider.observe_with_frame
+
+        def occluded_capture():
+            capture = original_capture()
+            provider.last_metrics["occluded_objects"] = ["red"]
+            return capture
+
+        monkeypatch.setattr(provider, "observe_with_frame", occluded_capture)
     if case == "cloud_center":
         original_capture = provider.observe_with_frame
 
@@ -177,7 +194,14 @@ def test_worker_queue_uses_rgbd_and_checked_commands(tmp_path, monkeypatch, case
         assert process_relative_once(tmp_path, lambda _: session, dict(CALIBRATION, front_sign=1),
                                      TOLERANCES, model_bridge=ReplayBridge())
         result = gateway.receipt(io.BytesIO(rid.encode()))
-        if case == "pair_switch":
+        if case == "pair_replan":
+            assert result["steps"][0]["replans"] == 1
+            assert world["red"][1] == pytest.approx(0, abs=.01)
+        if case == "pair_drift":
+            assert world["dispatched"] == 2
+            assert result["status"] == "failed", result
+            assert "第一步" in result["reason"]
+        elif case == "pair_switch":
             assert result["status"] == "unverified" and world["dispatched"] == 1
         else:
             assert result["status"] == "verified", result
@@ -207,6 +231,8 @@ def test_worker_queue_uses_rgbd_and_checked_commands(tmp_path, monkeypatch, case
         assert result["status"] == "verified", result
         assert result["reference_pose"]["y"] == pytest.approx(world["blue"][1], abs=.006)
         assert result["planned_pose"]["y"] == pytest.approx(world["blue"][1] - .08, abs=.014)
+    elif case == "occluded":
+        assert result["status"] == "clarify", result
     elif case == "drift":
         assert result["status"] == "failed", result
     elif case == "state_changed":

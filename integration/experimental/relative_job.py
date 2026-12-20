@@ -25,13 +25,15 @@ def _run_pair(session, clauses, bridge, calibration, tolerances, read_only):
     if read_only:
         return dict(result, status="sequence_preview", identities=identities, dispatch_allowed=False)
     prior = initial
+    preserve = None
     for clause, (model, _), (target, reference) in zip(clauses, intents, identities):
         step = run_relative_session(session, clause, model, calibration, tolerances,
-                                    expected=(prior, target, reference))
+                                    expected=(prior, target, reference), preserve=preserve)
         result["steps"].append(step)
         if step["status"] != "verified":
             return dict(result, status=step["status"], reason=step.get("reason", "子任务未通过"),
                         receipt=step.get("receipt", {}))
+        preserve = step["verified_goal"]
         prior = step.pop("settled_frame")
     return dict(result, status="verified")
 

@@ -4,7 +4,7 @@ import numpy as np
 from modules.perception.isaac_camera import _world_points
 
 
-def measure_table(depth, camera, *, surface_z, grid_m, plane_tolerance_m):
+def measure_table(depth, camera, *, surface_z, grid_m, plane_tolerance_m, continuous_ground=False):
     """Return conservative XY bounds when all four edge transitions are visible.
 
     surface_z is the independently calibrated height in robot coordinates.
@@ -35,6 +35,15 @@ def measure_table(depth, camera, *, surface_z, grid_m, plane_tolerance_m):
         return {"status":"unverified","reason":"相机位于支撑平面下方"}
     fraction = (surface_z-camera_origin[2]) / (lower_hits[:,2]-camera_origin[2])
     below = camera_origin[:2] + fraction[:,None]*(lower_hits[:,:2]-camera_origin[:2])
+    # A confirmed Isaac ground plane has no physical edge. Restrict search
+    # to the camera's measured plane envelope. SurfaceEvidence must still
+    # verify every proposed footprint, including the margin, pixel by pixel.
+    if continuous_ground is True and len(planar) >= 100:
+        low, high = np.quantile(planar, [.005, .995], axis=0)
+        if np.all(high-low > 10*grid_m):
+            bounds = np.column_stack((low+2*grid_m, high-2*grid_m))
+            return dict(status="measured", bounds=bounds.tolist(), surface_z=surface_z,
+                        plane_points=len(planar), scope="visible_ground_only")
     if len(planar)<100 or len(below)<100:
         return {"status":"unverified","reason":"支撑平面或边缘外证据不足"}
 

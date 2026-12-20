@@ -1,0 +1,11 @@
+{
+  "status": "blocked",
+  "source": "isolated Isaac scene",
+  "candidate": {
+    "status": "blocked",
+    "reason": "\u6307\u5b9a\u843d\u70b9\u5468\u56f4\u7a7a\u95f4\u4e0d\u8db3",
+    "render_ns": 2133333333,
+    "dispatch_allowed": false,
+    "request_id": "48757963-bc6e-488d-90f1-3b087fe08daf"
+  }
+}

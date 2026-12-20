@@ -5,10 +5,11 @@ from .depth_table import measure_table
 
 
 class SurfaceEvidence:
-    def __init__(self, depth, camera, *, surface_z, grid_m, tolerance_m):
+    def __init__(self, depth, camera, *, surface_z, grid_m, tolerance_m, continuous_ground=False):
         self.depth = np.asarray(depth, dtype=float)
         self.measurement = measure_table(self.depth,camera,surface_z=surface_z,
-                                         grid_m=grid_m,plane_tolerance_m=tolerance_m)
+                                         grid_m=grid_m,plane_tolerance_m=tolerance_m,
+                                         continuous_ground=continuous_ground)
         self.grid_m = grid_m
         self.surface_z = surface_z
         self.tolerance = tolerance_m
