@@ -1,0 +1,429 @@
+[
+  {
+    "run": "A2",
+    "task": "0eb64fff22714a88a9a0aea64c6358f1",
+    "intent": "48757963-bc6e-488d-90f1-3b087fe08daf",
+    "elapsed_s": 40.64,
+    "execution": "SUCCEEDED",
+    "status": "verified",
+    "gap_m": 0.04621516593477944,
+    "observations": [
+      "tabletop_rgbd-1797763272982313562",
+      "tabletop_rgbd-1797763306226895545",
+      "tabletop_rgbd-1797763307244673255"
+    ],
+    "landing_error_m": 0.005740537849305879,
+    "settled_pose": {
+      "x": 0.5791242435574532,
+      "y": 0.09108372314409775,
+      "z": 0.025750010490417526
+    },
+    "reference_y": 0.18812479344281283,
+    "planned_y": 0.0967850858108564,
+    "max_other_shift_m": 0.0004323603577614667
+  },
+  {
+    "run": "A3",
+    "task": "12b0afb9e93e4e2987065a68c00e36c5",
+    "intent": "48757963-bc6e-488d-90f1-3b087fe08daf",
+    "elapsed_s": 43.5,
+    "execution": "SUCCEEDED",
+    "status": "verified",
+    "gap_m": 0.04621516593477944,
+    "observations": [
+      "tabletop_rgbd-1797763397955161945",
+      "tabletop_rgbd-1797763433649774932",
+      "tabletop_rgbd-1797763434836775940"
+    ],
+    "landing_error_m": 0.005740537849305879,
+    "settled_pose": {
+      "x": 0.5791242435574532,
+      "y": 0.09108372314409775,
+      "z": 0.025750010490417526
+    },
+    "reference_y": 0.18812479344281283,
+    "planned_y": 0.0967850858108564,
+    "max_other_shift_m": 0.0004323603577614667
+  },
+  {
+    "run": "B2",
+    "task": "d7969253e150412397eaa408d37738cc",
+    "intent": "48757963-bc6e-488d-90f1-3b087fe08daf",
+    "elapsed_s": 46.1,
+    "execution": "SUCCEEDED",
+    "status": "failed",
+    "reason": "实际方向或边缘间距不符合指令",
+    "gap_m": 0.04818541906096716,
+    "landing_error_m": 0.007702806930810413,
+    "settled_pose": {
+      "x": 0.5788448190689087,
+      "y": 0.1472662768851627,
+      "z": 0.025749772071838425
+    },
+    "reference_y": 0.24601127142255955,
+    "planned_y": 0.15491040926087984,
+    "max_other_shift_m": 2.9652032428588564e-06
+  },
+  {
+    "run": "B3",
+    "task": "9d761dd615be446ebe055ea24b9d6780",
+    "intent": "48757963-bc6e-488d-90f1-3b087fe08daf",
+    "elapsed_s": 46.51,
+    "execution": "SUCCEEDED",
+    "status": "failed",
+    "reason": "实际方向或边缘间距不符合指令",
+    "gap_m": 0.04818541906096716,
+    "landing_error_m": 0.007702806930810413,
+    "settled_pose": {
+      "x": 0.5788448190689087,
+      "y": 0.1472662768851627,
+      "z": 0.025749772071838425
+    },
+    "reference_y": 0.24601127142255955,
+    "planned_y": 0.15491040926087984,
+    "max_other_shift_m": 2.9652032428588564e-06
+  },
+  {
+    "run": "baseline1",
+    "task": null,
+    "intent": "48757963-bc6e-488d-90f1-3b087fe08daf",
+    "elapsed_s": 40.11,
+    "execution": "missing",
+    "status": "unverified",
+    "reason": "'execution'",
+    "error": "KeyError: 'strategy_sha256'",
+    "reference_y": 0.18812479344281283,
+    "planned_y": 0.0967850858108564
+  },
+  {
+    "run": "control",
+    "task": "7c652ebcf9db4362965c2328da684219",
+    "intent": "48757963-bc6e-488d-90f1-3b087fe08daf",
+    "elapsed_s": 39.29,
+    "execution": "SUCCEEDED",
+    "status": "failed",
+    "reason": "实际方向或边缘间距不符合指令",
+    "gap_m": 0.05281423159620979,
+    "landing_error_m": 0.01282243150321576,
+    "settled_pose": {
+      "x": 0.5826010628451,
+      "y": 0.08427374124526978,
+      "z": 0.025749891281127976
+    },
+    "reference_y": 0.18812479344281283,
+    "planned_y": 0.0967850858108564,
+    "max_other_shift_m": 0.0004323603577614667
+  },
+  {
+    "run": "lower1",
+    "task": "7eba5c0d9b704e2c8d28724f6b1e79b9",
+    "intent": "48757963-bc6e-488d-90f1-3b087fe08daf",
+    "elapsed_s": 33.84,
+    "execution": "SAFE_STOP",
+    "status": "failed",
+    "reason": "SAFE_STOP",
+    "stop": {
+      "type": "COLLISION_DETECTED",
+      "severity": "error",
+      "step_id": null,
+      "message": "collision risk along route at {'x': 0.5798218598961831, 'y': 0.09370024050094866, 'z': 0.16269738025665284}"
+    },
+    "reference_y": 0.18812479344281283,
+    "planned_y": 0.0967850858108564
+  },
+  {
+    "run": "lower2",
+    "task": "a8f4b1c6bb744f799dcd135bdb3fd8a4",
+    "intent": "48757963-bc6e-488d-90f1-3b087fe08daf",
+    "elapsed_s": 33.07,
+    "execution": "SAFE_STOP",
+    "status": "failed",
+    "reason": "SAFE_STOP",
+    "stop": {
+      "type": "PAYLOAD_UNVERIFIED",
+      "severity": "error",
+      "step_id": null,
+      "message": "Payload descent obstructed"
+    },
+    "reference_y": 0.18812479344281283,
+    "planned_y": 0.0967850858108564
+  },
+  {
+    "run": "lower3",
+    "task": "0600ceca9f064e3fa2b8216ee192d448",
+    "intent": "48757963-bc6e-488d-90f1-3b087fe08daf",
+    "elapsed_s": 41.86,
+    "execution": "SUCCEEDED",
+    "status": "verified",
+    "gap_m": 0.04621516593477944,
+    "observations": [
+      "tabletop_rgbd-1797763128911304283",
+      "tabletop_rgbd-1797763162737573009",
+      "tabletop_rgbd-1797763164026340674"
+    ],
+    "landing_error_m": 0.005740537849305879,
+    "settled_pose": {
+      "x": 0.5791242435574532,
+      "y": 0.09108372314409775,
+      "z": 0.025750010490417526
+    },
+    "reference_y": 0.18812479344281283,
+    "planned_y": 0.0967850858108564,
+    "max_other_shift_m": 0.0004323603577614667
+  },
+  {
+    "run": "moved1",
+    "task": "207bb09196764cd6b8cfcc91c02d3701",
+    "intent": "48757963-bc6e-488d-90f1-3b087fe08daf",
+    "elapsed_s": 45.95,
+    "execution": "SUCCEEDED",
+    "status": "failed",
+    "reason": "实际方向或边缘间距不符合指令",
+    "gap_m": 0.04818541906096716,
+    "landing_error_m": 0.007702806930810413,
+    "settled_pose": {
+      "x": 0.5788448190689087,
+      "y": 0.1472662768851627,
+      "z": 0.025749772071838425
+    },
+    "reference_y": 0.24601127142255955,
+    "planned_y": 0.15491040926087984,
+    "max_other_shift_m": 2.9652032428588564e-06
+  },
+  {
+    "run": "precise-a1",
+    "task": "4a271da7cfbc416ba5bacab8cfa685f9",
+    "intent": "48757963-bc6e-488d-90f1-3b087fe08daf",
+    "elapsed_s": 48.67,
+    "execution": "SUCCEEDED",
+    "status": "verified",
+    "gap_m": 0.04453673101284287,
+    "observations": [
+      "tabletop_rgbd-1797763701225441325",
+      "tabletop_rgbd-1797763741176085855",
+      "tabletop_rgbd-1797763742296598292"
+    ],
+    "landing_error_m": 0.004346161558332982,
+    "settled_pose": {
+      "x": 0.5780912524461747,
+      "y": 0.0927862580797889,
+      "z": 0.025749891281127976
+    },
+    "reference_y": 0.18812479344281283,
+    "planned_y": 0.0967850858108564,
+    "max_other_shift_m": 0.0004323603577614667
+  },
+  {
+    "run": "precise-a2",
+    "task": "f7513c91563e449d912b5e324023c99b",
+    "intent": "48757963-bc6e-488d-90f1-3b087fe08daf",
+    "elapsed_s": 43.37,
+    "execution": "SUCCEEDED",
+    "status": "verified",
+    "gap_m": 0.04453673101284287,
+    "observations": [
+      "tabletop_rgbd-1797763833432707539",
+      "tabletop_rgbd-1797763870143517779",
+      "tabletop_rgbd-1797763870927491199"
+    ],
+    "landing_error_m": 0.004346161558332982,
+    "settled_pose": {
+      "x": 0.5780912524461747,
+      "y": 0.0927862580797889,
+      "z": 0.025749891281127976
+    },
+    "reference_y": 0.18812479344281283,
+    "planned_y": 0.0967850858108564,
+    "max_other_shift_m": 0.0004323603577614667
+  },
+  {
+    "run": "precise-a3",
+    "task": "22aa77456f3544e98d61e5cf35fa705f",
+    "intent": "48757963-bc6e-488d-90f1-3b087fe08daf",
+    "elapsed_s": 41.26,
+    "execution": "SUCCEEDED",
+    "status": "verified",
+    "gap_m": 0.04453673101284287,
+    "observations": [
+      "tabletop_rgbd-1797763958946128166",
+      "tabletop_rgbd-1797763992743251883",
+      "tabletop_rgbd-1797763993631995673"
+    ],
+    "landing_error_m": 0.004346161558332982,
+    "settled_pose": {
+      "x": 0.5780912524461747,
+      "y": 0.0927862580797889,
+      "z": 0.025749891281127976
+    },
+    "reference_y": 0.18812479344281283,
+    "planned_y": 0.0967850858108564,
+    "max_other_shift_m": 0.0004323603577614667
+  },
+  {
+    "run": "precise-b1",
+    "task": "643907b280cb41f895c98308ad4aca35",
+    "intent": "48757963-bc6e-488d-90f1-3b087fe08daf",
+    "elapsed_s": 46.87,
+    "execution": "SUCCEEDED",
+    "status": "verified",
+    "gap_m": 0.0440639839930968,
+    "observations": [
+      "tabletop_rgbd-1797763635335464201",
+      "tabletop_rgbd-1797763674173563824",
+      "tabletop_rgbd-1797763675016292714"
+    ],
+    "landing_error_m": 0.0043840479999792325,
+    "settled_pose": {
+      "x": 0.5786758801341058,
+      "y": 0.15067127750678494,
+      "z": 0.025749772071838425
+    },
+    "reference_y": 0.24601127142255955,
+    "planned_y": 0.15491040926087984,
+    "max_other_shift_m": 4.011157589428839e-06
+  },
+  {
+    "run": "precise-b2",
+    "task": "b3736641c6b646bcbce52b0edbe864a2",
+    "intent": "48757963-bc6e-488d-90f1-3b087fe08daf",
+    "elapsed_s": 47.36,
+    "execution": "SUCCEEDED",
+    "status": "verified",
+    "gap_m": 0.0440639839930968,
+    "observations": [
+      "tabletop_rgbd-1797763769245929705",
+      "tabletop_rgbd-1797763808277627208",
+      "tabletop_rgbd-1797763809034117247"
+    ],
+    "landing_error_m": 0.0043840479999792325,
+    "settled_pose": {
+      "x": 0.5786758801341058,
+      "y": 0.15067127750678494,
+      "z": 0.025749772071838425
+    },
+    "reference_y": 0.24601127142255955,
+    "planned_y": 0.15491040926087984,
+    "max_other_shift_m": 4.011157589428839e-06
+  },
+  {
+    "run": "precise-b3",
+    "task": "68b8d01d9ff34f94adb3577a0253ad47",
+    "intent": "48757963-bc6e-488d-90f1-3b087fe08daf",
+    "elapsed_s": 45.09,
+    "execution": "SUCCEEDED",
+    "status": "verified",
+    "gap_m": 0.0440639839930968,
+    "observations": [
+      "tabletop_rgbd-1797763895870195365",
+      "tabletop_rgbd-1797763933425883784",
+      "tabletop_rgbd-1797763934081427698"
+    ],
+    "landing_error_m": 0.0043840479999792325,
+    "settled_pose": {
+      "x": 0.5786758801341058,
+      "y": 0.15067127750678494,
+      "z": 0.025749772071838425
+    },
+    "reference_y": 0.24601127142255955,
+    "planned_y": 0.15491040926087984,
+    "max_other_shift_m": 4.011157589428839e-06
+  },
+  {
+    "run": "precise-C",
+    "task": "4caec3f585434287b9d168249c957266",
+    "intent": "48757963-bc6e-488d-90f1-3b087fe08daf",
+    "elapsed_s": 45.83,
+    "execution": "SUCCEEDED",
+    "status": "verified",
+    "gap_m": 0.0440639839930968,
+    "observations": [
+      "tabletop_rgbd-1797764048982705900",
+      "tabletop_rgbd-1797764086250388488",
+      "tabletop_rgbd-1797764087355735437"
+    ],
+    "landing_error_m": 0.0043840479999792325,
+    "settled_pose": {
+      "x": 0.5786758801341058,
+      "y": 0.15067127750678494,
+      "z": 0.025749772071838425
+    },
+    "discarded_y": 0.0967850858108564,
+    "replacement_y": 0.15491038902239365,
+    "reference_y": 0.24601127142255955,
+    "planned_y": 0.15491040926087984,
+    "max_other_shift_m": 4.011157589428839e-06
+  },
+  {
+    "run": "precise-C2",
+    "task": "7382cb2998794abdb2a01b32ca9e0aec",
+    "intent": "48757963-bc6e-488d-90f1-3b087fe08daf",
+    "elapsed_s": 46.01,
+    "execution": "SUCCEEDED",
+    "status": "verified",
+    "gap_m": 0.0440639839930968,
+    "observations": [
+      "tabletop_rgbd-1797764262839957511",
+      "tabletop_rgbd-1797764300411125572",
+      "tabletop_rgbd-1797764301308499932"
+    ],
+    "landing_error_m": 0.0043840479999792325,
+    "settled_pose": {
+      "x": 0.5786758801341058,
+      "y": 0.15067127750678494,
+      "z": 0.025749772071838425
+    },
+    "discarded_y": 0.0967850858108564,
+    "replacement_y": 0.15491038902239365,
+    "reference_y": 0.24601127142255955,
+    "planned_y": 0.15491040926087984,
+    "max_other_shift_m": 4.011157589428839e-06
+  },
+  {
+    "run": "precise-D",
+    "task": null,
+    "intent": "48757963-bc6e-488d-90f1-3b087fe08daf",
+    "elapsed_s": 6.52,
+    "execution": "missing",
+    "status": "blocked",
+    "reason": "指定落点周围空间不足"
+  },
+  {
+    "run": "precise-E",
+    "task": "755a31047ed74399a9c1564b374367f8",
+    "intent": "48757963-bc6e-488d-90f1-3b087fe08daf",
+    "elapsed_s": 44.96,
+    "execution": "SUCCEEDED",
+    "status": "failed",
+    "reason": "实际方向或边缘间距不符合指令",
+    "gap_m": 0.06781784217466005,
+    "landing_error_m": 0.02784169043454708,
+    "settled_pose": {
+      "x": 0.5791327568888665,
+      "y": 0.0689512428370389,
+      "z": 0.025750010490417526
+    },
+    "injected_shift_m": -0.025,
+    "reference_y": 0.18812479344281283,
+    "planned_y": 0.0967850858108564,
+    "max_other_shift_m": 0.0004323603577614667
+  },
+  {
+    "run": "tolerance-only",
+    "task": "9b3aaf18811846b5b1a481a1d7508c19",
+    "intent": "48757963-bc6e-488d-90f1-3b087fe08daf",
+    "elapsed_s": 45.23,
+    "execution": "SUCCEEDED",
+    "status": "failed",
+    "reason": "实际方向或边缘间距不符合指令",
+    "gap_m": 0.04843722610311072,
+    "landing_error_m": 0.007689898288673408,
+    "settled_pose": {
+      "x": 0.578956160247326,
+      "y": 0.14726626282388514,
+      "z": 0.025749891281127976
+    },
+    "reference_y": 0.24601127142255955,
+    "planned_y": 0.15491040926087984,
+    "max_other_shift_m": 2.9652032428588564e-06
+  }
+]
